@@ -1,0 +1,1304 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Smokeywood Initiative</title>
+    <link rel="stylesheet" href="https://js.arcgis.com/4.30/esri/themes/light/main.css" />
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #18211f;
+        --muted: #5b6863;
+        --paper: #f5f1e8;
+        --panel: rgba(250, 248, 241, 0.94);
+        --line: rgba(24, 33, 31, 0.16);
+        --accent: #b84e35;
+        --teal: #2f746a;
+        --blue: #255b86;
+        --gold: #bb8a36;
+        --violet: #6a5b93;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        color: var(--ink);
+        background: var(--paper);
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .hero {
+        min-height: 100svh;
+        display: grid;
+        grid-template-columns: minmax(340px, 0.72fr) minmax(0, 1fr);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .hero-copy {
+        position: relative;
+        z-index: 4;
+        padding: clamp(24px, 5vw, 56px);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 32px;
+        background:
+          linear-gradient(135deg, rgba(245, 241, 232, 0.98), rgba(245, 241, 232, 0.83)),
+          linear-gradient(180deg, rgba(184, 78, 53, 0.13), rgba(47, 116, 106, 0.08));
+        border-right: 1px solid var(--line);
+      }
+
+      .kicker {
+        margin: 0 0 12px;
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        max-width: 760px;
+        font-size: clamp(42px, 8vw, 96px);
+        line-height: 0.9;
+        letter-spacing: 0;
+      }
+
+      .subtitle {
+        max-width: 620px;
+        margin: 20px 0 0;
+        color: var(--muted);
+        font-size: clamp(16px, 1.55vw, 21px);
+        line-height: 1.42;
+      }
+
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1px;
+        background: var(--line);
+        border: 1px solid var(--line);
+      }
+
+      .metric {
+        min-height: 86px;
+        padding: 16px;
+        background: rgba(250, 248, 241, 0.82);
+      }
+
+      .metric strong {
+        display: block;
+        font-size: clamp(24px, 4vw, 42px);
+        line-height: 1;
+      }
+
+      .metric span {
+        display: block;
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.3;
+      }
+
+      .map-wrap {
+        position: relative;
+        min-height: 100svh;
+      }
+
+      #viewDiv {
+        position: absolute;
+        inset: 0;
+      }
+
+      .map-tools {
+        position: absolute;
+        z-index: 5;
+        top: 18px;
+        right: 18px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 8px;
+        max-width: min(520px, calc(100vw - 36px));
+      }
+
+      .mode-button {
+        appearance: none;
+        border: 1px solid rgba(24, 33, 31, 0.2);
+        background: rgba(250, 248, 241, 0.94);
+        color: var(--ink);
+        padding: 9px 12px;
+        font: inherit;
+        font-size: 12px;
+        font-weight: 800;
+        cursor: pointer;
+        box-shadow: 0 12px 32px rgba(24, 33, 31, 0.12);
+      }
+
+      .mode-button[aria-pressed="true"] {
+        color: white;
+        background: var(--ink);
+        border-color: var(--ink);
+      }
+
+      .map-status {
+        position: absolute;
+        z-index: 5;
+        right: 18px;
+        bottom: 18px;
+        max-width: min(430px, calc(100vw - 36px));
+        padding: 14px 16px;
+        color: var(--muted);
+        background: var(--panel);
+        border: 1px solid var(--line);
+        box-shadow: 0 18px 50px rgba(24, 33, 31, 0.15);
+        font-size: 12px;
+        line-height: 1.42;
+      }
+
+      .map-status strong {
+        color: var(--ink);
+      }
+
+      .section {
+        padding: clamp(42px, 7vw, 88px) clamp(20px, 6vw, 76px);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .section.tight {
+        padding-top: clamp(34px, 5vw, 58px);
+      }
+
+      .section-grid {
+        display: grid;
+        grid-template-columns: minmax(220px, 0.34fr) minmax(0, 1fr);
+        gap: clamp(28px, 5vw, 72px);
+        align-items: start;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: clamp(28px, 4vw, 52px);
+        line-height: 0.98;
+        letter-spacing: 0;
+      }
+
+      h3 {
+        margin: 0;
+        font-size: 20px;
+        line-height: 1.1;
+        letter-spacing: 0;
+      }
+
+      p {
+        line-height: 1.58;
+      }
+
+      .body-copy {
+        max-width: 860px;
+        color: #293531;
+        font-size: 17px;
+      }
+
+      .body-copy p:first-child {
+        margin-top: 0;
+      }
+
+      .split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(340px, 0.9fr);
+        gap: clamp(24px, 4vw, 54px);
+        align-items: start;
+      }
+
+      .chart-box,
+      .qa-box,
+      .table-shell {
+        border: 1px solid var(--line);
+        background: rgba(250, 248, 241, 0.68);
+      }
+
+      .chart-box {
+        padding: clamp(18px, 3vw, 28px);
+      }
+
+      .chart-title {
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        align-items: baseline;
+        margin-bottom: 18px;
+      }
+
+      .chart-title span,
+      .note {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.35;
+      }
+
+      .map-inventory {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1px;
+        background: var(--line);
+        border: 1px solid var(--line);
+      }
+
+      .map-card {
+        min-height: 214px;
+        padding: 18px;
+        background: rgba(250, 248, 241, 0.82);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .map-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.42;
+      }
+
+      .tag-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: auto;
+      }
+
+      .tag {
+        display: inline-flex;
+        border: 1px solid rgba(24, 33, 31, 0.18);
+        padding: 5px 7px;
+        font-size: 11px;
+        color: var(--muted);
+        background: rgba(255, 255, 255, 0.42);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+        font-size: 13px;
+        line-height: 1.35;
+      }
+
+      th {
+        color: var(--ink);
+        background: rgba(24, 33, 31, 0.06);
+        font-size: 12px;
+      }
+
+      td {
+        color: #303c38;
+      }
+
+      .qa-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1px;
+        background: var(--line);
+        border: 1px solid var(--line);
+      }
+
+      .qa-box {
+        padding: 18px;
+        border: 0;
+        min-height: 128px;
+      }
+
+      .qa-box strong {
+        display: block;
+        font-size: 34px;
+        line-height: 1;
+      }
+
+      .qa-box span {
+        display: block;
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.35;
+      }
+
+      .generated-list {
+        columns: 2;
+        column-gap: clamp(28px, 4vw, 70px);
+        margin: 20px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .generated-list li {
+        break-inside: avoid;
+        margin: 0 0 11px;
+        padding-left: 20px;
+        position: relative;
+        color: #303c38;
+        font-size: 14px;
+        line-height: 1.4;
+      }
+
+      .generated-list li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.58em;
+        width: 8px;
+        height: 8px;
+        background: var(--teal);
+      }
+
+      .source-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .source-list li {
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+        color: #303c38;
+        line-height: 1.45;
+      }
+
+      .source-list strong {
+        display: block;
+        color: var(--ink);
+      }
+
+      .section-card {
+        padding: 22px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .section-card p {
+        max-width: 900px;
+        color: #303c38;
+      }
+
+      .section-card small {
+        display: block;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+
+      .footer {
+        padding: 28px clamp(20px, 6vw, 76px);
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .hero {
+        position: relative;
+        min-height: 100vh;
+        display: block;
+        overflow: hidden;
+        background: #111815;
+        border-bottom: 1px solid rgba(244, 239, 228, 0.14);
+      }
+
+      .map-wrap {
+        position: absolute;
+        inset: 0;
+        min-height: 100vh;
+      }
+
+      #viewDiv {
+        position: absolute;
+        inset: 0;
+      }
+
+      .map-scrim {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+        background:
+          linear-gradient(90deg, rgba(11, 17, 15, 0.82) 0%, rgba(11, 17, 15, 0.48) 31%, rgba(11, 17, 15, 0.06) 61%),
+          linear-gradient(180deg, rgba(11, 17, 15, 0.08), rgba(11, 17, 15, 0.26));
+      }
+
+      .hero-panel {
+        position: relative;
+        z-index: 4;
+        width: min(455px, calc(100vw - 56px));
+        min-height: 100vh;
+        padding: 28px 30px 22px;
+        color: #f6f0e5;
+        background:
+          linear-gradient(180deg, rgba(17, 24, 21, 0.96), rgba(17, 24, 21, 0.9)),
+          rgba(17, 24, 21, 0.92);
+        border-right: 1px solid rgba(244, 239, 228, 0.16);
+        box-shadow: 28px 0 70px rgba(0, 0, 0, 0.28);
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        overflow-y: auto;
+      }
+
+      .hero-panel .kicker {
+        color: #d39a3a;
+      }
+
+      .hero-panel h1 {
+        max-width: 390px;
+        font-size: 40px;
+        line-height: 0.96;
+      }
+
+      .hero-panel .subtitle {
+        max-width: 370px;
+        margin-top: 12px;
+        color: rgba(246, 240, 229, 0.74);
+        font-size: 14px;
+        line-height: 1.48;
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .primary-link,
+      .secondary-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 38px;
+        padding: 0 13px;
+        border: 1px solid rgba(246, 240, 229, 0.22);
+        color: #f6f0e5;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .primary-link {
+        background: #d45b3f;
+        border-color: #d45b3f;
+        color: #fffaf2;
+      }
+
+      .secondary-link {
+        background: rgba(246, 240, 229, 0.08);
+      }
+
+      .decision-summary {
+        padding-top: 14px;
+        border-top: 1px solid rgba(246, 240, 229, 0.16);
+      }
+
+      .decision-summary h2 {
+        color: #f6f0e5;
+        font-size: 20px;
+        line-height: 1.08;
+      }
+
+      .decision-summary p {
+        color: rgba(246, 240, 229, 0.72);
+        font-size: 12px;
+        line-height: 1.48;
+      }
+
+      .hero-metrics {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1px;
+        background: rgba(246, 240, 229, 0.16);
+        border: 1px solid rgba(246, 240, 229, 0.16);
+      }
+
+      .hero-metric {
+        min-height: 62px;
+        padding: 11px 13px;
+        background: rgba(246, 240, 229, 0.07);
+      }
+
+      .hero-metric strong {
+        display: block;
+        color: #fffaf2;
+        font-size: 25px;
+        line-height: 1;
+      }
+
+      .hero-metric span {
+        display: block;
+        margin-top: 6px;
+        color: rgba(246, 240, 229, 0.66);
+        font-size: 11px;
+        line-height: 1.3;
+      }
+
+      .legend-stack {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 7px;
+      }
+
+      .legend-row {
+        display: grid;
+        grid-template-columns: 25px 1fr;
+        gap: 10px;
+        align-items: center;
+        color: rgba(246, 240, 229, 0.76);
+        font-size: 11px;
+        line-height: 1.25;
+      }
+
+      .legend-row strong {
+        display: block;
+        color: #fffaf2;
+        font-size: 11px;
+      }
+
+      .legend-symbol {
+        width: 18px;
+        height: 18px;
+        justify-self: center;
+        border: 2px solid rgba(255, 255, 255, 0.88);
+        background: #d45b3f;
+      }
+
+      .legend-symbol.medium {
+        width: 15px;
+        height: 15px;
+        transform: rotate(45deg);
+        background: #2f6f9f;
+      }
+
+      .legend-symbol.risk {
+        width: 22px;
+        height: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.42);
+        background: rgba(212, 91, 63, 0.42);
+      }
+
+      .legend-symbol.access {
+        width: 24px;
+        height: 0;
+        border: 0;
+        border-top: 3px dashed #4b9cc9;
+        background: transparent;
+      }
+
+      .legend-symbol.fire {
+        width: 15px;
+        height: 15px;
+        transform: rotate(45deg);
+        background: #d39a3a;
+      }
+
+      .caveat-strip {
+        margin-top: 0;
+        padding-top: 12px;
+        border-top: 1px solid rgba(246, 240, 229, 0.16);
+        color: rgba(246, 240, 229, 0.62);
+        font-size: 10.5px;
+        line-height: 1.42;
+      }
+
+      .map-tools {
+        top: 20px;
+        right: 20px;
+        z-index: 5;
+      }
+
+      .mode-button {
+        border-color: rgba(17, 24, 21, 0.14);
+        background: rgba(255, 250, 242, 0.92);
+        box-shadow: 0 18px 46px rgba(0, 0, 0, 0.18);
+      }
+
+      .mode-button[aria-pressed="true"] {
+        background: #111815;
+        border-color: #111815;
+      }
+
+      .map-status {
+        left: 485px;
+        right: auto;
+        bottom: 20px;
+        z-index: 5;
+        max-width: 450px;
+        background: rgba(255, 250, 242, 0.92);
+      }
+
+      @media (max-width: 980px) {
+        .hero,
+        .section-grid,
+        .split {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-copy,
+        .map-wrap {
+          min-height: 62svh;
+        }
+
+        .map-inventory,
+        .qa-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 640px) {
+        .metrics,
+        .map-inventory,
+        .qa-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .generated-list {
+          columns: 1;
+        }
+
+        .map-tools {
+          left: 10px;
+          right: 10px;
+          top: 10px;
+          justify-content: flex-start;
+        }
+
+        .map-status {
+          left: 10px;
+          right: 10px;
+          bottom: 10px;
+          max-width: none;
+        }
+
+        th,
+        td {
+          padding: 10px;
+        }
+      }
+    </style>
+    <script src="https://js.arcgis.com/4.30/"></script>
+  </head>
+  <body>
+    <main>
+      <section class="hero" aria-label="Unified Smokeywood ArcGIS planning map">
+        <div class="map-wrap">
+          <div id="viewDiv" aria-label="Unified ArcGIS map showing wildfire risk, access corridors, fire history, key places, and proposed tank sites"></div>
+          <div class="map-scrim" aria-hidden="true"></div>
+          <nav class="map-tools" aria-label="Map focus controls">
+            <button class="mode-button" type="button" data-mode="overview" aria-pressed="true">All layers</button>
+            <button class="mode-button" type="button" data-mode="tanks" aria-pressed="false">Tank priority</button>
+            <button class="mode-button" type="button" data-mode="risk" aria-pressed="false">Risk surface</button>
+            <button class="mode-button" type="button" data-mode="access" aria-pressed="false">Access plan</button>
+          </nav>
+          <aside class="map-status" id="mapStatus">
+            <strong>Loading unified planning map...</strong><br />
+            The preview shows the same all-layer hierarchy as the ArcGIS draft without forcing a private-item sign-in.
+          </aside>
+        </div>
+        <aside class="hero-panel" aria-label="Smokeywood map decision panel">
+          <div>
+            <p class="kicker">Emergency planning draft</p>
+            <h1>The Smokeywood Initiative</h1>
+            <p class="subtitle">Mapping wildfire risk and prevention around Gatlinburg, Dollywood, and the Great Smoky Mountains</p>
+            <div class="hero-actions">
+              <a class="primary-link" href="https://www.arcgis.com/home/item.html?id=1f99eee9ad1c418483bf5e16909b8b5f" target="_blank" rel="noreferrer">Open ArcGIS map</a>
+              <a class="secondary-link" href="#arcgis-items">View item IDs</a>
+            </div>
+          </div>
+          <div class="decision-summary">
+            <h2>What this map is trying to prove</h2>
+            <p>Use a single operational map to compare draft wildfire risk, response access, known fire context, tourism anchors, and the 12 proposed rainwater-harvesting tank sites.</p>
+          </div>
+          <div class="hero-metrics" aria-label="Planning map metrics">
+            <div class="hero-metric"><strong>12</strong><span>proposed tank sites</span></div>
+            <div class="hero-metric"><strong>5</strong><span>layer groups in one map</span></div>
+            <div class="hero-metric"><strong>10</strong><span>ArcGIS draft web maps</span></div>
+            <div class="hero-metric"><strong>30</strong><span>production map slots</span></div>
+          </div>
+          <div>
+            <p class="kicker">Layer hierarchy</p>
+            <ul class="legend-stack" aria-label="Unified map legend summary">
+              <li class="legend-row"><span class="legend-symbol"></span><span><strong>Tank sites</strong>Primary recommendation; strongest marker layer.</span></li>
+              <li class="legend-row"><span class="legend-symbol risk"></span><span><strong>Risk surface</strong>Soft transparent overlay; supports the site logic.</span></li>
+              <li class="legend-row"><span class="legend-symbol access"></span><span><strong>Access corridors</strong>Dashed blue lines for response and maintenance feasibility.</span></li>
+              <li class="legend-row"><span class="legend-symbol fire"></span><span><strong>Fire history</strong>Smaller amber markers for context, not dominance.</span></li>
+              <li class="legend-row"><span class="legend-symbol medium"></span><span><strong>Key places</strong>Subdued reference anchors for Gatlinburg, Dollywood, and the park edge.</span></li>
+            </ul>
+          </div>
+          <p class="caveat-strip">Draft demo data. Final publication requires verified public GIS layers, ADA/WCAG review, and manual ArcGIS StoryMap QA. Unified item ID: 1f99eee9ad1c418483bf5e16909b8b5f.</p>
+        </aside>
+      </section>
+
+      <section class="section tight">
+        <div class="section-grid">
+          <div>
+            <p class="kicker">What changed</p>
+            <h2>From one map to a StoryMap factory demo</h2>
+          </div>
+          <div class="body-copy">
+            <p>A reusable ArcGIS StoryMap automation demo showing how a template can be filled with project-specific maps, narrative text, charts, tables, citations, alt text, and accessibility review tasks. Smokeywood is the proof of concept for the broader county StoryMap factory.</p>
+            <ul class="generated-list">
+              <li>Multiple ArcGIS map modes now show locator, risk, fire history, access, and tank-site views.</li>
+              <li>The visible page includes the generated StoryMap narrative structure, not only a standalone map.</li>
+              <li>The drought trend and tank-site table make the time and recommendation pieces inspectable.</li>
+              <li>The risk grid and tank sites are generated by a repeatable suitability model.</li>
+              <li>The accessibility section surfaces alt text, source caveats, and ADA review tasks.</li>
+              <li>The production checklist keeps the original 30-map-per-county automation requirement visible.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="media">
+        <div class="section-grid">
+          <div>
+            <p class="kicker">Photos and media</p>
+            <h2>Real media slots are now visible</h2>
+            <p class="note">The preview uses an NPS fire-context image when available and keeps caption and alt text visible.</p>
+          </div>
+          <div>
+            <figure class="chart-box" style="margin:0;"><img src="../data/smokeywood/chimney_tops_fire_nps.jpg" alt="NPS photograph of the Chimney Tops 2 wildfire area used as visual context for the Smokeywood wildfire resilience StoryMap preview." style="width:100%;display:block;aspect-ratio:16/9;object-fit:cover;" /><figcaption class="note" style="margin-top:12px;">NPS fire-context image downloaded from the Chimney Tops 2 Fire page for demo media placement. Source: National Park Service Chimney Tops 2 Fire page.</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="risk-time">
+        <div class="split">
+          <div>
+            <p class="kicker">Risk over time</p>
+            <h2>Drought context is now visible</h2>
+            <p class="body-copy">The chart below is generated from the demo drought CSV. It is intentionally labeled as demo data so the final version can swap in NOAA Climate at a Glance values without changing the StoryMap structure.</p>
+          </div>
+          <div class="chart-box">
+            <div class="chart-title">
+              <h3>Palmer Drought Severity Index trend</h3>
+              <span>Demo values. Replace with NOAA before publishing.</span>
+            </div>
+            
+            <svg viewBox="0 0 720 300" role="img" aria-labelledby="droughtTitle droughtDesc">
+              <title id="droughtTitle">Demo drought trend chart</title>
+              <desc id="droughtDesc">Line chart of demo Palmer Drought Severity Index values. Negative values indicate drier conditions.</desc>
+              <rect x="0" y="0" width="720" height="300" fill="transparent" />
+              <line x1="52" x2="698" y1="98.7" y2="98.7" stroke="#8a948f" stroke-dasharray="4 5" />
+              <line x1="52" x2="698" y1="177.3" y2="177.3" stroke="#b84e35" stroke-dasharray="3 6" />
+              <path d="M52.0,71.1 L141.7,145.9 L231.4,55.4 L321.2,130.1 L410.9,181.3 L518.6,232.4 L590.3,90.8 L644.2,157.7 L698.0,200.9" fill="none" stroke="#18211f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+              <circle cx="52.0" cy="71.1" r="5" fill="#2f746a"><title>1990: 0.7 Near normal</title></circle><circle cx="141.7" cy="145.9" r="5" fill="#bb8a36"><title>1995: -1.2 Mild drought</title></circle><circle cx="231.4" cy="55.4" r="5" fill="#2f746a"><title>2000: 1.1 Moist</title></circle><circle cx="321.2" cy="130.1" r="5" fill="#bb8a36"><title>2005: -0.8 Near normal to dry</title></circle><circle cx="410.9" cy="181.3" r="5" fill="#b84e35"><title>2010: -2.1 Moderate drought</title></circle><circle cx="518.6" cy="232.4" r="5" fill="#b84e35"><title>2016: -3.4 Severe drought</title></circle><circle cx="590.3" cy="90.8" r="5" fill="#2f746a"><title>2020: 0.2 Near normal</title></circle><circle cx="644.2" cy="157.7" r="5" fill="#bb8a36"><title>2023: -1.5 Mild drought</title></circle><circle cx="698.0" cy="200.9" r="5" fill="#b84e35"><title>2026: -2.6 Moderate drought</title></circle>
+              <text x="14" y="94.7">0</text>
+              <text x="14" y="173.3">dry</text>
+              <text x="52.0" y="284" text-anchor="middle">1990</text><text x="518.6" y="284" text-anchor="middle">2016</text><text x="698.0" y="284" text-anchor="middle">2026</text>
+            </svg>
+            <p class="note">Negative values are the dry side of the index. The final StoryMap should replace these demo rows with verified NOAA values.</p>
+
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="maps">
+        <div class="section-grid">
+          <div>
+            <p class="kicker">Automated maps</p>
+            <h2>Demo slots plus production scale</h2>
+            <p class="note">The visible demo uses 9 maps. The generated production file lists 30 slots for the original county workflow.</p>
+          </div>
+          <div class="map-inventory">
+            <article class="map-card"><h3>Locator: Gatlinburg, Dollywood, Pigeon Forge, and the Great Smoky Mountains</h3><p>Locator map for the Gatlinburg and Dollywood wildfire-prevention study area.</p><p><strong>Alt text:</strong> Map of eastern Tennessee showing Gatlinburg, Pigeon Forge, Dollywood, Sevier County, and the nearby Great Smoky Mountains National Park study area.</p><div class="tag-row"><span class="tag">demo_ready_with_public_basemap</span><span class="tag">verified_public_basemap_plus_manual_points</span></div></article>
+<article class="map-card"><h3>Historical Wildfire Context</h3><p>Historical fire context around Gatlinburg and the surrounding southern Appalachian region.</p><p><strong>Alt text:</strong> Map showing known wildfire history and the Gatlinburg study area, emphasizing that the 2016 wildfire is the key historical event motivating the prevention strategy.</p><div class="tag-row"><span class="tag">requires_verified_layer</span><span class="tag">hybrid_report_narrative_plus_public_fire_data</span></div></article>
+<article class="map-card"><h3>Drought Risk Over Time</h3><p>Drought conditions are a fire-risk input because dry vegetation can increase ignition and spread potential.</p><p><strong>Alt text:</strong> Chart and context map for Tennessee Climate Division 1 drought conditions, intended to show periods when dryness increased wildfire concern around Gatlinburg.</p><div class="tag-row"><span class="tag">chart_map_hybrid</span><span class="tag">verified_public_noaa_for_final</span></div></article>
+<article class="map-card"><h3>Wind And Fire Spread Risk</h3><p>Wind is one of the risk inputs because high wind can accelerate fire spread through valleys and developed corridors.</p><p><strong>Alt text:</strong> Map slot for wind-speed risk around Gatlinburg, showing where stronger wind corridors could increase wildfire spread potential once verified weather data is added.</p><div class="tag-row"><span class="tag">requires_verified_layer</span><span class="tag">method_slot_needs_weather_data</span></div></article>
+<article class="map-card"><h3>Road Access And Maintenance Feasibility</h3><p>Tank locations need to be close enough to roads for installation, maintenance, and emergency access.</p><p><strong>Alt text:</strong> Map showing road access around Gatlinburg and the proposed tank planning area, highlighting that closer road access improves feasibility for maintenance and firefighting use.</p><div class="tag-row"><span class="tag">demo_ready_with_public_roads</span><span class="tag">verified_public_roads_for_final</span></div></article>
+<article class="map-card"><h3>Surface Runoff And Dryness Proxy</h3><p>Runoff is used as a proxy for areas where water may leave the surface quickly instead of remaining available to vegetation and soils.</p><p><strong>Alt text:</strong> Map slot for surface runoff and dryness around Gatlinburg, intended to identify places where hydrology conditions may contribute to wildfire susceptibility.</p><div class="tag-row"><span class="tag">requires_modeled_layer</span><span class="tag">method_slot_needs_hydrology_inputs</span></div></article>
+<article class="map-card"><h3>Evaporation And Dry-Fuel Potential</h3><p>Evaporation is used as a dryness input because higher water loss can contribute to drier vegetation and fuels.</p><p><strong>Alt text:</strong> Map slot showing estimated evaporation or dry-fuel potential around Gatlinburg, with higher values marking places that may dry faster during fire season.</p><div class="tag-row"><span class="tag">requires_verified_layer</span><span class="tag">method_slot_needs_weather_or_climate_data</span></div></article>
+<article class="map-card"><h3>Combined Wildfire Risk Index</h3><p>Combined risk index created from the five mapped inputs; final weights should be documented before publication.</p><p><strong>Alt text:</strong> Map showing a combined wildfire-risk index around Gatlinburg, with higher-risk areas concentrated near the forested edge and access corridors once the weighted model is finalized.</p><div class="tag-row"><span class="tag">demo_model_needs_final_weights</span><span class="tag">modeled_overlay</span></div></article>
+<article class="map-card"><h3>Recommended Rainwater Harvesting Tank Sites</h3><p>Draft locations for 12 rainwater harvesting tanks that could support firefighting access and dry-season prevention.</p><p><strong>Alt text:</strong> Map showing 12 proposed rainwater harvesting tank locations southeast of Dollywood and around Gatlinburg, forming a draft protective ring near high-risk and accessible areas.</p><div class="tag-row"><span class="tag">demo_ready_with_proposed_points</span><span class="tag">demo_proposed_points_needing_field_review</span></div></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="arcgis-items">
+        <div class="section-grid">
+          <div>
+            <p class="kicker">ArcGIS Online drafts</p>
+            <h2>Live item handoff</h2>
+            <p class="note">These links are generated from the latest ArcGIS publish result. Item access depends on the ArcGIS account's sharing settings.</p>
+          </div>
+          <div class="table-shell">
+            <table>
+<thead><tr><th>ArcGIS item</th><th>Type</th><th>Item ID</th></tr></thead>
+<tbody>
+<tr><td><a href="https://www.arcgis.com/home/item.html?id=bc2c324318154670a7d8fceeb2727755" target="_blank" rel="noreferrer">Smokeywood - Locator: Gatlinburg, Dollywood, Pigeon Forge, and the Great Smoky Mountains</a><br><span class="note">Map slot: locator_context</span></td><td>Web Map draft</td><td><code>bc2c324318154670a7d8fceeb2727755</code></td></tr>
+<tr><td><a href="https://www.arcgis.com/home/item.html?id=fce56dca9c09463e80c6776b2e016927" target="_blank" rel="noreferrer">Smokeywood - Historical Wildfire Context</a><br><span class="note">Map slot: historical_wildfires</span></td><td>Web Map draft</td><td><code>fce56dca9c09463e80c6776b2e016927</code></td></tr>
+<tr><td><a href="https://www.arcgis.com/home/item.html?id=ce4ffae633f94778bbd8565c2d121d8b" target="_blank" rel="noreferrer">Smokeywood - Drought Risk Over Time</a><br><span class="note">Map slot: drought_trend</span></td><td>Web Map draft</td><td><code>ce4ffae633f94778bbd8565c2d121d8b</code></td></tr>
+<tr><td><a href="https://www.arcgis.com/home/item.html?id=0fe84f6a02174c4b846fb33b3ce4b581" target="_blank" rel="noreferrer">Smokeywood - Wind And Fire Spread Risk</a><br><span class="note">Map slot: wind_spread_risk</span></td><td>Web Map draft</td><td><code>0fe84f6a02174c4b846fb33b3ce4b581</code></td></tr>
+<tr><td><a href="https://www.arcgis.com/home/item.html?id=d8e5d761ed8443e1b8583d6a0817a243" target="_blank" rel="noreferrer">Smokeywood - Road Access And Maintenance Feasibility</a><br><span class="note">Map slot: road_access</span></td><td>Web Map draft</td><td><code>d8e5d761ed8443e1b8583d6a0817a243</code></td></tr>
+<tr><td><a href="https://www.arcgis.com/home/item.html?id=ba41fae8c8024379a7cc151932b220e7" target="_blank" rel="noreferrer">Smokeywood - Surface Runoff And Dryness Proxy</a><br><span class="note">Map slot: runoff_dryness</span></td><td>Web Map draft</td><td><code>ba41fae8c8024379a7cc151932b220e7</code></td></tr>
+<tr><td><a href="https://www.arcgis.com/home/item.html?id=8b308e7a3c22461aaaf03840a0e4a39a" target="_blank" rel="noreferrer">Smokeywood - Evaporation And Dry-Fuel Potential</a><br><span class="note">Map slot: evaporation_dryness</span></td><td>Web Map draft</td><td><code>8b308e7a3c22461aaaf03840a0e4a39a</code></td></tr>
+<tr><td><a href="https://www.arcgis.com/home/item.html?id=05e814e9cc9344cea8a5a1bed58277f1" target="_blank" rel="noreferrer">Smokeywood - Combined Wildfire Risk Index</a><br><span class="note">Map slot: combined_risk_index</span></td><td>Web Map draft</td><td><code>05e814e9cc9344cea8a5a1bed58277f1</code></td></tr>
+<tr><td><a href="https://www.arcgis.com/home/item.html?id=014a15fb52cf4a1ab0a93307f1829db1" target="_blank" rel="noreferrer">Smokeywood - Recommended Rainwater Harvesting Tank Sites</a><br><span class="note">Map slot: tank_recommendations</span></td><td>Web Map draft</td><td><code>014a15fb52cf4a1ab0a93307f1829db1</code></td></tr>
+<tr><td><a href="https://www.arcgis.com/home/item.html?id=1f99eee9ad1c418483bf5e16909b8b5f" target="_blank" rel="noreferrer">Smokeywood - Unified Wildfire Risk and Tank Infrastructure Map</a><br><span class="note">Map slot: unified_wildfire_prevention</span></td><td>Web Map draft</td><td><code>1f99eee9ad1c418483bf5e16909b8b5f</code></td></tr>
+<tr><td><a href="https://www.arcgis.com/home/item.html?id=bf2fb6a34c5d45338d1d5eaa9ea2aa61" target="_blank" rel="noreferrer">County_Profile_Smokeywood_Gatlinburg</a><br><span class="note">Template clone created; manual map placement may still be needed if the StoryMap API does not expose editable JSON.</span></td><td>StoryMap draft</td><td><code>bf2fb6a34c5d45338d1d5eaa9ea2aa61</code></td></tr>
+</tbody>
+</table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="tank-table">
+        <div class="section-grid">
+          <div>
+            <p class="kicker">Recommendation</p>
+            <h2>Tank locations are now inspectable</h2>
+            <p class="note">These are draft planning points for the demo, not final engineered locations.</p>
+          </div>
+          <div class="table-shell">
+            <table>
+<thead><tr><th>Site</th><th>Score</th><th>Rationale</th><th>Purpose</th><th>Review status</th></tr></thead>
+<tbody>
+<tr><td><strong>T01</strong><br>Roaring Fork Interface</td><td><strong>79.0</strong><br><span class="note">High priority</span></td><td>High combined risk, strong access, close to fire-history context, elevated runoff/dryness proxy.<br><span class="note">Risk 78.5 / Access 88.0</span></td><td>Main corridor emergency refill and helicopter support<br><span class="note">Strong modeled corridor access; confirm right-of-way and traffic operations.</span></td><td>Generated by demo suitability model; field review required</td></tr>
+<tr><td><strong>T02</strong><br>Roaring Fork Interface</td><td><strong>78.2</strong><br><span class="note">Medium priority</span></td><td>High combined risk, strong access, close to fire-history context, elevated runoff/dryness proxy.<br><span class="note">Risk 77.8 / Access 87.1</span></td><td>Road-corridor staging and maintenance access<br><span class="note">Strong modeled corridor access; confirm right-of-way and traffic operations.</span></td><td>Generated by demo suitability model; field review required</td></tr>
+<tr><td><strong>T03</strong><br>Roaring Fork Interface</td><td><strong>77.0</strong><br><span class="note">Medium priority</span></td><td>High combined risk, strong access, close to fire-history context.<br><span class="note">Risk 76.0 / Access 92.0</span></td><td>Road-corridor staging and maintenance access<br><span class="note">Strong modeled corridor access; confirm right-of-way and traffic operations.</span></td><td>Generated by demo suitability model; field review required</td></tr>
+<tr><td><strong>T04</strong><br>Cherokee Orchard Approach</td><td><strong>74.2</strong><br><span class="note">Medium priority</span></td><td>Strong access, elevated runoff/dryness proxy.<br><span class="note">Risk 71.2 / Access 97.6</span></td><td>Road-corridor staging and maintenance access<br><span class="note">Strong modeled corridor access; confirm right-of-way and traffic operations.</span></td><td>Generated by demo suitability model; field review required</td></tr>
+<tr><td><strong>T05</strong><br>Gatlinburg West Access</td><td><strong>73.7</strong><br><span class="note">Medium priority</span></td><td>Strong access, elevated runoff/dryness proxy.<br><span class="note">Risk 72.7 / Access 87.0</span></td><td>Road-corridor staging and maintenance access<br><span class="note">Strong modeled corridor access; confirm right-of-way and traffic operations.</span></td><td>Generated by demo suitability model; field review required</td></tr>
+<tr><td><strong>T06</strong><br>Roaring Fork Interface</td><td><strong>73.5</strong><br><span class="note">Medium priority</span></td><td>Strong access, close to fire-history context, elevated runoff/dryness proxy.<br><span class="note">Risk 73.8 / Access 78.2</span></td><td>Road-corridor staging and maintenance access<br><span class="note">Moderate modeled access; verify grade, ownership, and vehicle approach.</span></td><td>Generated by demo suitability model; field review required</td></tr>
+<tr><td><strong>T07</strong><br>Park Boundary South</td><td><strong>72.7</strong><br><span class="note">Medium priority</span></td><td>Strong access, elevated runoff/dryness proxy.<br><span class="note">Risk 70.7 / Access 87.3</span></td><td>Road-corridor staging and maintenance access<br><span class="note">Strong modeled corridor access; confirm right-of-way and traffic operations.</span></td><td>Generated by demo suitability model; field review required</td></tr>
+<tr><td><strong>T08</strong><br>Cherokee Orchard Approach</td><td><strong>72.7</strong><br><span class="note">Medium priority</span></td><td>Strong access, elevated runoff/dryness proxy.<br><span class="note">Risk 72.1 / Access 85.3</span></td><td>Road-corridor staging and maintenance access<br><span class="note">Strong modeled corridor access; confirm right-of-way and traffic operations.</span></td><td>Generated by demo suitability model; field review required</td></tr>
+<tr><td><strong>T09</strong><br>Cherokee Orchard Approach</td><td><strong>71.4</strong><br><span class="note">Medium priority</span></td><td>Strong access, elevated runoff/dryness proxy.<br><span class="note">Risk 70.1 / Access 90.7</span></td><td>Road-corridor staging and maintenance access<br><span class="note">Strong modeled corridor access; confirm right-of-way and traffic operations.</span></td><td>Generated by demo suitability model; field review required</td></tr>
+<tr><td><strong>T10</strong><br>Cherokee Orchard Approach</td><td><strong>71.2</strong><br><span class="note">Medium priority</span></td><td>Strong access, elevated runoff/dryness proxy.<br><span class="note">Risk 68.3 / Access 94.0</span></td><td>Road-corridor staging and maintenance access<br><span class="note">Strong modeled corridor access; confirm right-of-way and traffic operations.</span></td><td>Generated by demo suitability model; field review required</td></tr>
+<tr><td><strong>T11</strong><br>Cherokee Orchard Approach</td><td><strong>70.6</strong><br><span class="note">Medium priority</span></td><td>Elevated runoff/dryness proxy.<br><span class="note">Risk 71.2 / Access 72.1</span></td><td>Regional coverage and scenario comparison<br><span class="note">Moderate modeled access; verify grade, ownership, and vehicle approach.</span></td><td>Generated by demo suitability model; field review required</td></tr>
+<tr><td><strong>T12</strong><br>Gatlinburg West Access</td><td><strong>69.9</strong><br><span class="note">Medium priority</span></td><td>Strong access.<br><span class="note">Risk 69.6 / Access 80.0</span></td><td>Road-corridor staging and maintenance access<br><span class="note">Moderate modeled access; verify grade, ownership, and vehicle approach.</span></td><td>Generated by demo suitability model; field review required</td></tr>
+</tbody>
+</table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="economics">
+        <div class="section-grid">
+          <div>
+            <p class="kicker">Economic evidence</p>
+            <h2>Cost and exposure table</h2>
+            <p class="note">Planning numbers are separated from official context values so the demo does not overclaim.</p>
+          </div>
+          <div class="table-shell">
+            <table>
+<thead><tr><th>Metric</th><th>Value</th><th>Source status</th></tr></thead>
+<tbody>
+<tr><td><strong>Draft 12-tank program cost low</strong><br><span class="note">Smokeywood report planning estimate</span></td><td>$500,000</td><td>Needs professional cost review</td></tr>
+<tr><td><strong>Draft 12-tank program cost high</strong><br><span class="note">Smokeywood report planning estimate</span></td><td>$600,000</td><td>Needs professional cost review</td></tr>
+<tr><td><strong>2016 property damage cited in report</strong><br><span class="note">Smokeywood report cites regional property damage</span></td><td>$2,000,000,000</td><td>Needs source verification</td></tr>
+<tr><td><strong>Insurance claims cited in report</strong><br><span class="note">Smokeywood report cites claim total</span></td><td>$1,000,000,000</td><td>Needs source verification</td></tr>
+<tr><td><strong>NPS park area burned in Chimney Tops 2 Fire</strong><br><span class="note">NPS Chimney Tops 2 Fire page</span></td><td>11,000 acres</td><td>Official context source</td></tr>
+<tr><td><strong>Outside-park burned area cited by NPS</strong><br><span class="note">NPS Chimney Tops 2 Fire FAQ</span></td><td>6,000 acres</td><td>Official context source</td></tr>
+</tbody>
+</table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="story">
+        <div class="section-grid">
+          <div>
+            <p class="kicker">StoryMap sections</p>
+            <h2>Narrative and content wiring</h2>
+          </div>
+          <div>
+            <article class="section-card"><p class="kicker">Section 1</p><h3>The Smokeywood Initiative</h3><p>This StoryMap draft introduces a wildfire prevention concept for the Gatlinburg and Dollywood tourism corridor. The goal is to show how map automation can turn a repeatable template into a project-specific story with maps, charts, narrative text, alt text, and review tasks already organized.</p><small>Maps: Locator: Gatlinburg, Dollywood, Pigeon Forge, and the Great Smoky Mountains | Accessibility: Hero imagery should include short alt text that names Gatlinburg, Dollywood, and the surrounding mountain setting without overstating conditions shown in the image.</small></article>
+<article class="section-card"><p class="kicker">Section 2</p><h3>Why Wildfire Risk Matters Here</h3><p>The Gatlinburg area combines steep terrain, forested land, heavy tourism activity, employee housing, lodging, roads, and major visitor destinations. The 2016 wildfire showed that a fast-moving fire can damage communities, interrupt tourism, and strain emergency response. This section frames the issue as a resilience and access problem, not only an environmental problem.</p><small>Maps: Locator: Gatlinburg, Dollywood, Pigeon Forge, and the Great Smoky Mountains, Historical Wildfire Context | Accessibility: Use plain language for fire history and avoid relying only on red symbols to show severe impacts.</small></article>
+<article class="section-card"><p class="kicker">Section 3</p><h3>Risk Over Time</h3><p>Drought and wind conditions shape how fire risk changes over time. The demo uses the report narrative with public-source placeholders so the final version can connect to NOAA drought indicators and verified fire-weather data before publication.</p><small>Maps: Drought Risk Over Time, Wind And Fire Spread Risk | Accessibility: The drought chart needs a text summary that explains whether values are above or below normal and what that means for fire risk.</small></article>
+<article class="section-card"><p class="kicker">Section 4</p><h3>GIS Method</h3><p>The report evaluates five major risk inputs: wind speed, fire density, road proximity, surface runoff, and evaporation. In the reusable framework, each input is represented as a map slot with a source, status, caption, alt text, and manual review task.</p><small>Maps: Road Access And Maintenance Feasibility, Surface Runoff And Dryness Proxy, Evaporation And Dry-Fuel Potential | Accessibility: Each method map needs a short caption explaining the variable and a longer alt-text description for readers who cannot inspect the map visually.</small></article>
+<article class="section-card"><p class="kicker">Section 5</p><h3>Where Risk Concentrates</h3><p>The combined risk index brings the GIS inputs together to show where wildfire risk and response constraints overlap. For the demo, the index is labeled as a modeled planning layer until every input is replaced with verified public or local data.</p><small>Maps: Combined Wildfire Risk Index | Accessibility: The combined index should use a color ramp with enough contrast and labels that explain low, medium, and high risk.</small></article>
+<article class="section-card"><p class="kicker">Section 6</p><h3>Recommended Tank Locations</h3><p>The Smokeywood recommendation is to place 12 rainwater harvesting tanks in locations that can support suppression, irrigation, and emergency water access. The demo tank sites are draft planning points and must be replaced or confirmed before professional use.</p><small>Maps: Recommended Rainwater Harvesting Tank Sites | Accessibility: Tank sites need clear labels, not just point colors, and the table must repeat the same information visible on the map.</small></article>
+<article class="section-card"><p class="kicker">Section 7</p><h3>The Economic Case For Prevention</h3><p>Wildfire prevention can protect visitor activity, employee housing, lodging assets, local businesses, and insurance stability. The economic section explains why mitigation can be less costly than response and recovery.</p><small>Accessibility: Any dollar estimates must be labeled as draft, estimated, or sourced, and chart values must also appear in text or table form.</small></article>
+<article class="section-card"><p class="kicker">Section 8</p><h3>Accessibility And Review</h3><p>The final step is a human review pass. The automation prepares alt text, source notes, captions, and a checklist, but a person still needs to verify ADA compliance, data caveats, map readability, and final publishing settings.</p><small>Accessibility: This section should state that automation supports ADA review but does not replace final compliance review.</small></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="ada">
+        <div class="section-grid">
+          <div>
+            <p class="kicker">ADA and QA proof</p>
+            <h2>Accessibility is now part of the demo</h2>
+            <p class="note">Automation prepares the evidence. A human reviewer still signs off before publishing.</p>
+          </div>
+          <div>
+            <div class="qa-grid" aria-label="Accessibility automation summary">
+              <div class="qa-box"><strong>9</strong><span>map alt-text drafts</span></div>
+              <div class="qa-box"><strong>2</strong><span>chart descriptions</span></div>
+              <div class="qa-box"><strong>2</strong><span>table summaries</span></div>
+              <div class="qa-box"><strong>0</strong><span>open package warnings</span></div>
+            </div>
+            <ul class="generated-list">
+              <li>Every map slot has alt text in the generated `alt_text.csv` file.</li>
+              <li>Every map row has a caption and manual review task.</li>
+              <li>The page labels demo and simulated data before any publication use.</li>
+              <li>The generated ADA checklist still requires final software review.</li>
+            </ul>
+            <p class="note">No package validation warnings were generated.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="sources">
+        <div class="section-grid">
+          <div>
+            <p class="kicker">Sources and caveats</p>
+            <h2>Data trust is visible</h2>
+          </div>
+          <ul class="source-list">
+            <li><strong>NOAA Climate at a Glance PDSI</strong>Drought trend chart and drought-risk context<br><span class="note">Status: Needed before publication. Download Tennessee Climate Division 1 final values before presenting as verified data</span></li>
+<li><strong>Census TIGERweb boundaries</strong>County and state context layers<br><span class="note">Status: Ready for context. Appropriate for county boundaries but not site-level ownership decisions</span></li>
+<li><strong>NIFC or USFS fire incident/perimeter data</strong>Historical wildfire map<br><span class="note">Status: Needed before publication. Use to replace draft fire-history rows and verify incident extents</span></li>
+<li><strong>TDOT or local road centerlines</strong>Road access and tank feasibility map<br><span class="note">Status: Preferred before publication. Use over open roads if available from client or agency</span></li>
+<li><strong>USDA curve number method and soil/land-cover inputs</strong>Surface runoff and dryness proxy<br><span class="note">Status: Needed before publication. Document all inputs if runoff layer is modeled</span></li>
+<li><strong>Smokeywood draft report</strong>Narrative structure and draft recommendations<br><span class="note">Status: Draft only. Report includes AI-assisted/simulated figure content that must be labeled or replaced</span></li>
+<li><strong>NPS Chimney Tops 2 Fire page</strong>Fire history facts and visual media context<br><span class="note">Status: Ready for cited context. Official NPS page documents the 2016 fire summary and park-area burned acreage</span></li>
+<li><strong>Esri ArcGIS StoryMaps accessibility guidance</strong>StoryMap alt text and accessibility checklist reference<br><span class="note">Status: Ready for workflow guidance. Use for map alt text expectations and StoryMap accessibility review</span></li>
+<li><strong>WebAIM WAVE accessibility evaluation tool</strong>External ADA review target<br><span class="note">Status: Requires public URL or browser extension. Use after publishing a reviewable URL or with the browser extension for local/private drafts</span></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">Generated from storymap_projects/smokeywood_gatlinburg.json. Draft preview only. Do not publish until ArcGIS item IDs, final datasets, and ADA review are complete.</footer>
+
+    <script>
+      window.SMOKEYWOOD_PREVIEW_DATA = {"tankSites": [{"site_id": "T01", "site_name": "Roaring Fork Interface", "latitude": "35.7025", "longitude": "-83.4925", "priority": "High", "risk_score": "78.5", "access_score": "88.0", "suitability_score": "79.0", "rationale": "High combined risk, strong access, close to fire-history context, elevated runoff/dryness proxy.", "purpose": "Main corridor emergency refill and helicopter support", "access_note": "Strong modeled corridor access; confirm right-of-way and traffic operations.", "review_status": "Generated by demo suitability model; field review required", "source_mode": "generated_demo_model"}, {"site_id": "T02", "site_name": "Roaring Fork Interface", "latitude": "35.7025", "longitude": "-83.5275", "priority": "Medium", "risk_score": "77.8", "access_score": "87.1", "suitability_score": "78.2", "rationale": "High combined risk, strong access, close to fire-history context, elevated runoff/dryness proxy.", "purpose": "Road-corridor staging and maintenance access", "access_note": "Strong modeled corridor access; confirm right-of-way and traffic operations.", "review_status": "Generated by demo suitability model; field review required", "source_mode": "generated_demo_model"}, {"site_id": "T03", "site_name": "Roaring Fork Interface", "latitude": "35.7375", "longitude": "-83.5275", "priority": "Medium", "risk_score": "76.0", "access_score": "92.0", "suitability_score": "77.0", "rationale": "High combined risk, strong access, close to fire-history context.", "purpose": "Road-corridor staging and maintenance access", "access_note": "Strong modeled corridor access; confirm right-of-way and traffic operations.", "review_status": "Generated by demo suitability model; field review required", "source_mode": "generated_demo_model"}, {"site_id": "T04", "site_name": "Cherokee Orchard Approach", "latitude": "35.6675", "longitude": "-83.4575", "priority": "Medium", "risk_score": "71.2", "access_score": "97.6", "suitability_score": "74.2", "rationale": "Strong access, elevated runoff/dryness proxy.", "purpose": "Road-corridor staging and maintenance access", "access_note": "Strong modeled corridor access; confirm right-of-way and traffic operations.", "review_status": "Generated by demo suitability model; field review required", "source_mode": "generated_demo_model"}, {"site_id": "T05", "site_name": "Gatlinburg West Access", "latitude": "35.7025", "longitude": "-83.5625", "priority": "Medium", "risk_score": "72.7", "access_score": "87.0", "suitability_score": "73.7", "rationale": "Strong access, elevated runoff/dryness proxy.", "purpose": "Road-corridor staging and maintenance access", "access_note": "Strong modeled corridor access; confirm right-of-way and traffic operations.", "review_status": "Generated by demo suitability model; field review required", "source_mode": "generated_demo_model"}, {"site_id": "T06", "site_name": "Roaring Fork Interface", "latitude": "35.7375", "longitude": "-83.4925", "priority": "Medium", "risk_score": "73.8", "access_score": "78.2", "suitability_score": "73.5", "rationale": "Strong access, close to fire-history context, elevated runoff/dryness proxy.", "purpose": "Road-corridor staging and maintenance access", "access_note": "Moderate modeled access; verify grade, ownership, and vehicle approach.", "review_status": "Generated by demo suitability model; field review required", "source_mode": "generated_demo_model"}, {"site_id": "T07", "site_name": "Park Boundary South", "latitude": "35.6675", "longitude": "-83.4925", "priority": "Medium", "risk_score": "70.7", "access_score": "87.3", "suitability_score": "72.7", "rationale": "Strong access, elevated runoff/dryness proxy.", "purpose": "Road-corridor staging and maintenance access", "access_note": "Strong modeled corridor access; confirm right-of-way and traffic operations.", "review_status": "Generated by demo suitability model; field review required", "source_mode": "generated_demo_model"}, {"site_id": "T08", "site_name": "Cherokee Orchard Approach", "latitude": "35.7375", "longitude": "-83.4575", "priority": "Medium", "risk_score": "72.1", "access_score": "85.3", "suitability_score": "72.7", "rationale": "Strong access, elevated runoff/dryness proxy.", "purpose": "Road-corridor staging and maintenance access", "access_note": "Strong modeled corridor access; confirm right-of-way and traffic operations.", "review_status": "Generated by demo suitability model; field review required", "source_mode": "generated_demo_model"}, {"site_id": "T09", "site_name": "Cherokee Orchard Approach", "latitude": "35.7375", "longitude": "-83.4225", "priority": "Medium", "risk_score": "70.1", "access_score": "90.7", "suitability_score": "71.4", "rationale": "Strong access, elevated runoff/dryness proxy.", "purpose": "Road-corridor staging and maintenance access", "access_note": "Strong modeled corridor access; confirm right-of-way and traffic operations.", "review_status": "Generated by demo suitability model; field review required", "source_mode": "generated_demo_model"}, {"site_id": "T10", "site_name": "Cherokee Orchard Approach", "latitude": "35.6675", "longitude": "-83.4225", "priority": "Medium", "risk_score": "68.3", "access_score": "94.0", "suitability_score": "71.2", "rationale": "Strong access, elevated runoff/dryness proxy.", "purpose": "Road-corridor staging and maintenance access", "access_note": "Strong modeled corridor access; confirm right-of-way and traffic operations.", "review_status": "Generated by demo suitability model; field review required", "source_mode": "generated_demo_model"}, {"site_id": "T11", "site_name": "Cherokee Orchard Approach", "latitude": "35.7025", "longitude": "-83.4575", "priority": "Medium", "risk_score": "71.2", "access_score": "72.1", "suitability_score": "70.6", "rationale": "Elevated runoff/dryness proxy.", "purpose": "Regional coverage and scenario comparison", "access_note": "Moderate modeled access; verify grade, ownership, and vehicle approach.", "review_status": "Generated by demo suitability model; field review required", "source_mode": "generated_demo_model"}, {"site_id": "T12", "site_name": "Gatlinburg West Access", "latitude": "35.7375", "longitude": "-83.5625", "priority": "Medium", "risk_score": "69.6", "access_score": "80.0", "suitability_score": "69.9", "rationale": "Strong access.", "purpose": "Road-corridor staging and maintenance access", "access_note": "Moderate modeled access; verify grade, ownership, and vehicle approach.", "review_status": "Generated by demo suitability model; field review required", "source_mode": "generated_demo_model"}], "drought": [{"year": "1990", "pdsi_demo_value": "0.7", "condition_label": "Near normal", "source_mode": "demo_placeholder", "note": "Replace with NOAA Climate Division 1 PDSI before publication"}, {"year": "1995", "pdsi_demo_value": "-1.2", "condition_label": "Mild drought", "source_mode": "demo_placeholder", "note": "Replace with NOAA Climate Division 1 PDSI before publication"}, {"year": "2000", "pdsi_demo_value": "1.1", "condition_label": "Moist", "source_mode": "demo_placeholder", "note": "Replace with NOAA Climate Division 1 PDSI before publication"}, {"year": "2005", "pdsi_demo_value": "-0.8", "condition_label": "Near normal to dry", "source_mode": "demo_placeholder", "note": "Replace with NOAA Climate Division 1 PDSI before publication"}, {"year": "2010", "pdsi_demo_value": "-2.1", "condition_label": "Moderate drought", "source_mode": "demo_placeholder", "note": "Replace with NOAA Climate Division 1 PDSI before publication"}, {"year": "2016", "pdsi_demo_value": "-3.4", "condition_label": "Severe drought", "source_mode": "demo_placeholder", "note": "Draft point highlights the 2016 fire-risk context; verify exact value"}, {"year": "2020", "pdsi_demo_value": "0.2", "condition_label": "Near normal", "source_mode": "demo_placeholder", "note": "Replace with NOAA Climate Division 1 PDSI before publication"}, {"year": "2023", "pdsi_demo_value": "-1.5", "condition_label": "Mild drought", "source_mode": "demo_placeholder", "note": "Replace with NOAA Climate Division 1 PDSI before publication"}, {"year": "2026", "pdsi_demo_value": "-2.6", "condition_label": "Moderate drought", "source_mode": "demo_placeholder", "note": "Draft report references increasing drought concern; verify exact value"}], "fireEvents": [{"event_name": "Great Smoky Mountains and Gatlinburg wildfire", "year": "2016", "location": "Gatlinburg and nearby Sevier County communities", "reported_acres": "17000", "reported_impacts": "Draft report cites 14 deaths, about 2400 damaged or destroyed structures, and major tourism disruption", "source_note": "From Smokeywood draft report; replace with verified incident source before publication", "verification_status": "Needs verification", "longitude": "-83.5102", "latitude": "35.7143"}, {"event_name": "Wears Valley Fire", "year": "2022", "location": "Wears Valley and Sevier County", "reported_acres": "3000", "reported_impacts": "Draft report cites about 100 homes destroyed or damaged", "source_note": "From Smokeywood draft report; replace with verified incident source before publication", "verification_status": "Needs verification", "longitude": "-83.642", "latitude": "35.723"}, {"event_name": "Cherokee National Forest fire context", "year": "2022", "location": "Cocke County and Cherokee National Forest", "reported_acres": "2400", "reported_impacts": "Draft report cites regional wildfire activity and burned acreage", "source_note": "From Smokeywood draft report; replace with verified incident source before publication", "verification_status": "Needs verification", "longitude": "-83.17", "latitude": "35.93"}, {"event_name": "Tennessee 2016 fire season", "year": "2016", "location": "Tennessee statewide", "reported_acres": "44027", "reported_impacts": "Draft report cites 1417 fires statewide during the 2016 fire season", "source_note": "From Smokeywood draft report; replace with state or federal fire statistics before publication", "verification_status": "Needs verification", "longitude": "-83.48", "latitude": "35.76"}], "riskGrid": {"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"cell_id": "R001", "lon": -83.7025, "lat": 35.5975, "fire_density_score": 25.6, "wind_score": 46.3, "road_access_score": 0.0, "runoff_score": 70.6, "evaporation_score": 72.0, "combined_risk_score": 38.7}, "geometry": {"type": "Polygon", "coordinates": [[[-83.72, 35.58], [-83.685, 35.58], [-83.685, 35.615], [-83.72, 35.615], [-83.72, 35.58]]]}}, {"type": "Feature", "properties": {"cell_id": "R002", "lon": -83.6675, "lat": 35.5975, "fire_density_score": 27.4, "wind_score": 47.4, "road_access_score": 0.0, "runoff_score": 72.0, "evaporation_score": 70.9, "combined_risk_score": 39.5}, "geometry": {"type": "Polygon", "coordinates": [[[-83.685, 35.58], [-83.65, 35.58], [-83.65, 35.615], [-83.685, 35.615], [-83.685, 35.58]]]}}, {"type": "Feature", "properties": {"cell_id": "R003", "lon": -83.6325, "lat": 35.5975, "fire_density_score": 27.7, "wind_score": 48.5, "road_access_score": 0.0, "runoff_score": 73.3, "evaporation_score": 69.8, "combined_risk_score": 39.9}, "geometry": {"type": "Polygon", "coordinates": [[[-83.65, 35.58], [-83.615, 35.58], [-83.615, 35.615], [-83.65, 35.615], [-83.65, 35.58]]]}}, {"type": "Feature", "properties": {"cell_id": "R004", "lon": -83.5975, "lat": 35.5975, "fire_density_score": 30.8, "wind_score": 49.7, "road_access_score": 0.0, "runoff_score": 74.6, "evaporation_score": 68.6, "combined_risk_score": 41.1}, "geometry": {"type": "Polygon", "coordinates": [[[-83.615, 35.58], [-83.58, 35.58], [-83.58, 35.615], [-83.615, 35.615], [-83.615, 35.58]]]}}, {"type": "Feature", "properties": {"cell_id": "R005", "lon": -83.5625, "lat": 35.5975, "fire_density_score": 34.2, "wind_score": 50.8, "road_access_score": 0.0, "runoff_score": 76.0, "evaporation_score": 67.5, "combined_risk_score": 42.4}, "geometry": {"type": "Polygon", "coordinates": [[[-83.58, 35.58], [-83.545, 35.58], [-83.545, 35.615], [-83.58, 35.615], [-83.58, 35.58]]]}}, {"type": "Feature", "properties": {"cell_id": "R006", "lon": -83.5275, "lat": 35.5975, "fire_density_score": 36.3, "wind_score": 51.9, "road_access_score": 0.0, "runoff_score": 77.3, "evaporation_score": 66.4, "combined_risk_score": 43.2}, "geometry": {"type": "Polygon", "coordinates": [[[-83.545, 35.58], [-83.51, 35.58], [-83.51, 35.615], [-83.545, 35.615], [-83.545, 35.58]]]}}, {"type": "Feature", "properties": {"cell_id": "R007", "lon": -83.4925, "lat": 35.5975, "fire_density_score": 36.2, "wind_score": 53.0, "road_access_score": 4.2, "runoff_score": 78.7, "evaporation_score": 67.2, "combined_risk_score": 44.6}, "geometry": {"type": "Polygon", "coordinates": [[[-83.51, 35.58], [-83.475, 35.58], [-83.475, 35.615], [-83.51, 35.615], [-83.51, 35.58]]]}}, {"type": "Feature", "properties": {"cell_id": "R008", "lon": -83.4575, "lat": 35.5975, "fire_density_score": 34.2, "wind_score": 54.1, "road_access_score": 12.9, "runoff_score": 80.0, "evaporation_score": 68.3, "combined_risk_score": 46.4}, "geometry": {"type": "Polygon", "coordinates": [[[-83.475, 35.58], [-83.44, 35.58], [-83.44, 35.615], [-83.475, 35.615], [-83.475, 35.58]]]}}, {"type": "Feature", "properties": {"cell_id": "R009", "lon": -83.4225, "lat": 35.5975, "fire_density_score": 30.7, "wind_score": 55.2, "road_access_score": 21.4, "runoff_score": 81.3, "evaporation_score": 69.4, "combined_risk_score": 47.8}, "geometry": {"type": "Polygon", "coordinates": [[[-83.44, 35.58], [-83.405, 35.58], [-83.405, 35.615], [-83.44, 35.615], [-83.44, 35.58]]]}}, {"type": "Feature", "properties": {"cell_id": "R010", "lon": -83.3875, "lat": 35.5975, "fire_density_score": 26.6, "wind_score": 56.4, "road_access_score": 19.1, "runoff_score": 82.7, "evaporation_score": 70.6, "combined_risk_score": 46.8}, "geometry": {"type": "Polygon", "coordinates": [[[-83.405, 35.58], [-83.37, 35.58], [-83.37, 35.615], [-83.405, 35.615], [-83.405, 35.58]]]}}, {"type": "Feature", "properties": {"cell_id": "R011", "lon": -83.3525, "lat": 35.5975, "fire_density_score": 22.4, "wind_score": 57.5, "road_access_score": 3.1, "runoff_score": 84.0, "evaporation_score": 71.7, "combined_risk_score": 43.0}, "geometry": {"type": "Polygon", "coordinates": [[[-83.37, 35.58], [-83.335, 35.58], [-83.335, 35.615], [-83.37, 35.615], [-83.37, 35.58]]]}}, {"type": "Feature", "properties": {"cell_id": "R012", "lon": -83.3175, "lat": 35.5975, "fire_density_score": 18.5, "wind_score": 58.6, "road_access_score": 0.0, "runoff_score": 85.4, "evaporation_score": 72.8, "combined_risk_score": 41.9}, "geometry": {"type": "Polygon", "coordinates": [[[-83.335, 35.58], [-83.3, 35.58], [-83.3, 35.615], [-83.335, 35.615], [-83.335, 35.58]]]}}, {"type": "Feature", "properties": {"cell_id": "R013", "lon": -83.2825, "lat": 35.5975, "fire_density_score": 15.2, "wind_score": 59.7, "road_access_score": 0.0, "runoff_score": 86.7, "evaporation_score": 73.9, "combined_risk_score": 41.6}, "geometry": {"type": "Polygon", "coordinates": [[[-83.3, 35.58], [-83.265, 35.58], [-83.265, 35.615], [-83.3, 35.615], [-83.3, 35.58]]]}}, {"type": "Feature", "properties": {"cell_id": "R014", "lon": -83.2475, "lat": 35.5975, "fire_density_score": 12.3, "wind_score": 60.8, "road_access_score": 0.0, "runoff_score": 88.0, "evaporation_score": 75.0, "combined_risk_score": 41.4}, "geometry": {"type": "Polygon", "coordinates": [[[-83.265, 35.58], [-83.25, 35.58], [-83.25, 35.615], [-83.265, 35.615], [-83.265, 35.58]]]}}, {"type": "Feature", "properties": {"cell_id": "R015", "lon": -83.7025, "lat": 35.6325, "fire_density_score": 33.7, "wind_score": 51.1, "road_access_score": 0.0, "runoff_score": 68.5, "evaporation_score": 68.5, "combined_risk_score": 41.2}, "geometry": {"type": "Polygon", "coordinates": [[[-83.72, 35.615], [-83.685, 35.615], [-83.685, 35.65], [-83.72, 35.65], [-83.72, 35.615]]]}}, {"type": "Feature", "properties": {"cell_id": "R016", "lon": -83.6675, "lat": 35.6325, "fire_density_score": 36.8, "wind_score": 52.2, "road_access_score": 0.0, "runoff_score": 69.8, "evaporation_score": 67.4, "combined_risk_score": 42.4}, "geometry": {"type": "Polygon", "coordinates": [[[-83.685, 35.615], [-83.65, 35.615], [-83.65, 35.65], [-83.685, 35.65], [-83.685, 35.615]]]}}, {"type": "Feature", "properties": {"cell_id": "R017", "lon": -83.6325, "lat": 35.6325, "fire_density_score": 37.5, "wind_score": 53.3, "road_access_score": 0.0, "runoff_score": 71.1, "evaporation_score": 66.3, "combined_risk_score": 42.9}, "geometry": {"type": "Polygon", "coordinates": [[[-83.65, 35.615], [-83.615, 35.615], [-83.615, 35.65], [-83.65, 35.65], [-83.65, 35.615]]]}}, {"type": "Feature", "properties": {"cell_id": "R018", "lon": -83.5975, "lat": 35.6325, "fire_density_score": 39.3, "wind_score": 54.5, "road_access_score": 3.4, "runoff_score": 72.5, "evaporation_score": 65.1, "combined_risk_score": 44.4}, "geometry": {"type": "Polygon", "coordinates": [[[-83.615, 35.615], [-83.58, 35.615], [-83.58, 35.65], [-83.615, 35.65], [-83.615, 35.615]]]}}, {"type": "Feature", "properties": {"cell_id": "R019", "lon": -83.5625, "lat": 35.6325, "fire_density_score": 45.2, "wind_score": 55.6, "road_access_score": 18.4, "runoff_score": 73.8, "evaporation_score": 64.0, "combined_risk_score": 49.3}, "geometry": {"type": "Polygon", "coordinates": [[[-83.58, 35.615], [-83.545, 35.615], [-83.545, 35.65], [-83.58, 35.65], [-83.58, 35.615]]]}}, {"type": "Feature", "properties": {"cell_id": "R020", "lon": -83.5275, "lat": 35.6325, "fire_density_score": 48.9, "wind_score": 56.7, "road_access_score": 34.8, "runoff_score": 75.2, "evaporation_score": 62.9, "combined_risk_score": 54.0}, "geometry": {"type": "Polygon", "coordinates": [[[-83.545, 35.615], [-83.51, 35.615], [-83.51, 35.65], [-83.545, 35.65], [-83.545, 35.615]]]}}, {"type": "Feature", "properties": {"cell_id": "R021", "lon": -83.4925, "lat": 35.6325, "fire_density_score": 48.9, "wind_score": 57.8, "road_access_score": 45.6, "runoff_score": 76.5, "evaporation_score": 63.7, "combined_risk_score": 56.7}, "geometry": {"type": "Polygon", "coordinates": [[[-83.51, 35.615], [-83.475, 35.615], [-83.475, 35.65], [-83.51, 35.65], [-83.51, 35.615]]]}}, {"type": "Feature", "properties": {"cell_id": "R022", "lon": -83.4575, "lat": 35.6325, "fire_density_score": 45.1, "wind_score": 58.9, "road_access_score": 55.2, "runoff_score": 77.9, "evaporation_score": 64.8, "combined_risk_score": 58.2}, "geometry": {"type": "Polygon", "coordinates": [[[-83.475, 35.615], [-83.44, 35.615], [-83.44, 35.65], [-83.475, 35.65], [-83.475, 35.615]]]}}, {"type": "Feature", "properties": {"cell_id": "R023", "lon": -83.4225, "lat": 35.6325, "fire_density_score": 39.2, "wind_score": 60.1, "road_access_score": 63.7, "runoff_score": 79.2, "evaporation_score": 65.9, "combined_risk_score": 58.8}, "geometry": {"type": "Polygon", "coordinates": [[[-83.44, 35.615], [-83.405, 35.615], [-83.405, 35.65], [-83.44, 35.65], [-83.44, 35.615]]]}}, {"type": "Feature", "properties": {"cell_id": "R024", "lon": -83.3875, "lat": 35.6325, "fire_density_score": 32.9, "wind_score": 61.2, "road_access_score": 59.0, "runoff_score": 80.5, "evaporation_score": 67.1, "combined_risk_score": 56.7}, "geometry": {"type": "Polygon", "coordinates": [[[-83.405, 35.615], [-83.37, 35.615], [-83.37, 35.65], [-83.405, 35.65], [-83.405, 35.615]]]}}, {"type": "Feature", "properties": {"cell_id": "R025", "lon": -83.3525, "lat": 35.6325, "fire_density_score": 27.0, "wind_score": 62.3, "road_access_score": 32.7, "runoff_score": 81.9, "evaporation_score": 68.2, "combined_risk_score": 50.4}, "geometry": {"type": "Polygon", "coordinates": [[[-83.37, 35.615], [-83.335, 35.615], [-83.335, 35.65], [-83.37, 35.65], [-83.37, 35.615]]]}}, {"type": "Feature", "properties": {"cell_id": "R026", "lon": -83.3175, "lat": 35.6325, "fire_density_score": 21.8, "wind_score": 63.4, "road_access_score": 0.6, "runoff_score": 83.2, "evaporation_score": 69.3, "combined_risk_score": 43.2}, "geometry": {"type": "Polygon", "coordinates": [[[-83.335, 35.615], [-83.3, 35.615], [-83.3, 35.65], [-83.335, 35.65], [-83.335, 35.615]]]}}, {"type": "Feature", "properties": {"cell_id": "R027", "lon": -83.2825, "lat": 35.6325, "fire_density_score": 17.5, "wind_score": 64.5, "road_access_score": 0.0, "runoff_score": 84.6, "evaporation_score": 70.4, "combined_risk_score": 42.5}, "geometry": {"type": "Polygon", "coordinates": [[[-83.3, 35.615], [-83.265, 35.615], [-83.265, 35.65], [-83.3, 35.65], [-83.3, 35.615]]]}}, {"type": "Feature", "properties": {"cell_id": "R028", "lon": -83.2475, "lat": 35.6325, "fire_density_score": 13.9, "wind_score": 65.6, "road_access_score": 0.0, "runoff_score": 85.9, "evaporation_score": 71.5, "combined_risk_score": 42.1}, "geometry": {"type": "Polygon", "coordinates": [[[-83.265, 35.615], [-83.25, 35.615], [-83.25, 35.65], [-83.265, 35.65], [-83.265, 35.615]]]}}, {"type": "Feature", "properties": {"cell_id": "R029", "lon": -83.7025, "lat": 35.6675, "fire_density_score": 43.3, "wind_score": 58.9, "road_access_score": 0.0, "runoff_score": 66.9, "evaporation_score": 65.0, "combined_risk_score": 44.9}, "geometry": {"type": "Polygon", "coordinates": [[[-83.72, 35.65], [-83.685, 35.65], [-83.685, 35.685], [-83.72, 35.685], [-83.72, 35.65]]]}}, {"type": "Feature", "properties": {"cell_id": "R030", "lon": -83.6675, "lat": 35.6675, "fire_density_score": 49.2, "wind_score": 60.0, "road_access_score": 0.0, "runoff_score": 68.2, "evaporation_score": 63.9, "combined_risk_score": 46.8}, "geometry": {"type": "Polygon", "coordinates": [[[-83.685, 35.65], [-83.65, 35.65], [-83.65, 35.685], [-83.685, 35.685], [-83.685, 35.65]]]}}, {"type": "Feature", "properties": {"cell_id": "R031", "lon": -83.6325, "lat": 35.6675, "fire_density_score": 50.6, "wind_score": 61.1, "road_access_score": 7.5, "runoff_score": 69.6, "evaporation_score": 62.8, "combined_risk_score": 49.0}, "geometry": {"type": "Polygon", "coordinates": [[[-83.65, 35.65], [-83.615, 35.65], [-83.615, 35.685], [-83.65, 35.685], [-83.65, 35.65]]]}}, {"type": "Feature", "properties": {"cell_id": "R032", "lon": -83.5975, "lat": 35.6675, "fire_density_score": 48.1, "wind_score": 62.3, "road_access_score": 37.3, "runoff_score": 70.9, "evaporation_score": 61.6, "combined_risk_score": 54.6}, "geometry": {"type": "Polygon", "coordinates": [[[-83.615, 35.65], [-83.58, 35.65], [-83.58, 35.685], [-83.615, 35.685], [-83.615, 35.65]]]}}, {"type": "Feature", "properties": {"cell_id": "R033", "lon": -83.5625, "lat": 35.6675, "fire_density_score": 58.0, "wind_score": 63.4, "road_access_score": 57.8, "runoff_score": 72.3, "evaporation_score": 60.5, "combined_risk_score": 61.8}, "geometry": {"type": "Polygon", "coordinates": [[[-83.58, 35.65], [-83.545, 35.65], [-83.545, 35.685], [-83.58, 35.685], [-83.58, 35.65]]]}}, {"type": "Feature", "properties": {"cell_id": "R034", "lon": -83.5275, "lat": 35.6675, "fire_density_score": 65.6, "wind_score": 64.5, "road_access_score": 73.5, "runoff_score": 73.6, "evaporation_score": 59.4, "combined_risk_score": 67.4}, "geometry": {"type": "Polygon", "coordinates": [[[-83.545, 35.65], [-83.51, 35.65], [-83.51, 35.685], [-83.545, 35.685], [-83.545, 35.65]]]}}, {"type": "Feature", "properties": {"cell_id": "R035", "lon": -83.4925, "lat": 35.6675, "fire_density_score": 65.6, "wind_score": 65.6, "road_access_score": 87.3, "runoff_score": 74.9, "evaporation_score": 60.2, "combined_risk_score": 70.7}, "geometry": {"type": "Polygon", "coordinates": [[[-83.51, 35.65], [-83.475, 35.65], [-83.475, 35.685], [-83.51, 35.685], [-83.51, 35.65]]]}}, {"type": "Feature", "properties": {"cell_id": "R036", "lon": -83.4575, "lat": 35.6675, "fire_density_score": 57.9, "wind_score": 66.7, "road_access_score": 97.6, "runoff_score": 76.3, "evaporation_score": 61.3, "combined_risk_score": 71.2}, "geometry": {"type": "Polygon", "coordinates": [[[-83.475, 35.65], [-83.44, 35.65], [-83.44, 35.685], [-83.475, 35.685], [-83.475, 35.65]]]}}, {"type": "Feature", "properties": {"cell_id": "R037", "lon": -83.4225, "lat": 35.6675, "fire_density_score": 47.9, "wind_score": 67.8, "road_access_score": 94.0, "runoff_score": 77.6, "evaporation_score": 62.4, "combined_risk_score": 68.3}, "geometry": {"type": "Polygon", "coordinates": [[[-83.44, 35.65], [-83.405, 35.65], [-83.405, 35.685], [-83.44, 35.685], [-83.44, 35.65]]]}}, {"type": "Feature", "properties": {"cell_id": "R038", "lon": -83.3875, "lat": 35.6675, "fire_density_score": 38.7, "wind_score": 69.0, "road_access_score": 75.5, "runoff_score": 79.0, "evaporation_score": 63.6, "combined_risk_score": 62.6}, "geometry": {"type": "Polygon", "coordinates": [[[-83.405, 35.65], [-83.37, 35.65], [-83.37, 35.685], [-83.405, 35.685], [-83.405, 35.65]]]}}, {"type": "Feature", "properties": {"cell_id": "R039", "lon": -83.3525, "lat": 35.6675, "fire_density_score": 30.8, "wind_score": 70.1, "road_access_score": 41.2, "runoff_score": 80.3, "evaporation_score": 64.7, "combined_risk_score": 54.2}, "geometry": {"type": "Polygon", "coordinates": [[[-83.37, 35.65], [-83.335, 35.65], [-83.335, 35.685], [-83.37, 35.685], [-83.37, 35.65]]]}}, {"type": "Feature", "properties": {"cell_id": "R040", "lon": -83.3175, "lat": 35.6675, "fire_density_score": 24.4, "wind_score": 71.2, "road_access_score": 6.2, "runoff_score": 81.6, "evaporation_score": 65.8, "combined_risk_score": 46.0}, "geometry": {"type": "Polygon", "coordinates": [[[-83.335, 35.65], [-83.3, 35.65], [-83.3, 35.685], [-83.335, 35.685], [-83.335, 35.65]]]}}, {"type": "Feature", "properties": {"cell_id": "R041", "lon": -83.2825, "lat": 35.6675, "fire_density_score": 19.3, "wind_score": 72.3, "road_access_score": 0.0, "runoff_score": 83.0, "evaporation_score": 66.9, "combined_risk_score": 44.0}, "geometry": {"type": "Polygon", "coordinates": [[[-83.3, 35.65], [-83.265, 35.65], [-83.265, 35.685], [-83.3, 35.685], [-83.3, 35.65]]]}}, {"type": "Feature", "properties": {"cell_id": "R042", "lon": -83.2475, "lat": 35.6675, "fire_density_score": 15.2, "wind_score": 73.4, "road_access_score": 0.0, "runoff_score": 84.3, "evaporation_score": 68.0, "combined_risk_score": 43.4}, "geometry": {"type": "Polygon", "coordinates": [[[-83.265, 35.65], [-83.25, 35.65], [-83.25, 35.685], [-83.265, 35.685], [-83.265, 35.65]]]}}, {"type": "Feature", "properties": {"cell_id": "R043", "lon": -83.7025, "lat": 35.7025, "fire_density_score": 51.8, "wind_score": 71.5, "road_access_score": 0.0, "runoff_score": 66.2, "evaporation_score": 61.5, "combined_risk_score": 49.5}, "geometry": {"type": "Polygon", "coordinates": [[[-83.72, 35.685], [-83.685, 35.685], [-83.685, 35.72], [-83.72, 35.72], [-83.72, 35.685]]]}}, {"type": "Feature", "properties": {"cell_id": "R044", "lon": -83.6675, "lat": 35.7025, "fire_density_score": 63.8, "wind_score": 72.7, "road_access_score": 0.0, "runoff_score": 67.6, "evaporation_score": 60.4, "combined_risk_score": 53.1}, "geometry": {"type": "Polygon", "coordinates": [[[-83.685, 35.685], [-83.65, 35.685], [-83.65, 35.72], [-83.685, 35.72], [-83.685, 35.685]]]}}, {"type": "Feature", "properties": {"cell_id": "R045", "lon": -83.6325, "lat": 35.7025, "fire_density_score": 67.9, "wind_score": 73.8, "road_access_score": 16.7, "runoff_score": 68.9, "evaporation_score": 59.3, "combined_risk_score": 57.9}, "geometry": {"type": "Polygon", "coordinates": [[[-83.65, 35.685], [-83.615, 35.685], [-83.615, 35.72], [-83.65, 35.72], [-83.65, 35.685]]]}}, {"type": "Feature", "properties": {"cell_id": "R046", "lon": -83.5975, "lat": 35.7025, "fire_density_score": 57.3, "wind_score": 74.9, "road_access_score": 52.0, "runoff_score": 70.3, "evaporation_score": 58.1, "combined_risk_score": 62.3}, "geometry": {"type": "Polygon", "coordinates": [[[-83.615, 35.685], [-83.58, 35.685], [-83.58, 35.72], [-83.615, 35.72], [-83.615, 35.685]]]}}, {"type": "Feature", "properties": {"cell_id": "R047", "lon": -83.5625, "lat": 35.7025, "fire_density_score": 68.4, "wind_score": 76.0, "road_access_score": 87.0, "runoff_score": 71.6, "evaporation_score": 57.0, "combined_risk_score": 72.7}, "geometry": {"type": "Polygon", "coordinates": [[[-83.58, 35.685], [-83.545, 35.685], [-83.545, 35.72], [-83.58, 35.72], [-83.58, 35.685]]]}}, {"type": "Feature", "properties": {"cell_id": "R048", "lon": -83.5275, "lat": 35.7025, "fire_density_score": 85.4, "wind_score": 77.1, "road_access_score": 87.1, "runoff_score": 72.9, "evaporation_score": 55.9, "combined_risk_score": 77.8}, "geometry": {"type": "Polygon", "coordinates": [[[-83.545, 35.685], [-83.51, 35.685], [-83.51, 35.72], [-83.545, 35.72], [-83.545, 35.685]]]}}, {"type": "Feature", "properties": {"cell_id": "R049", "lon": -83.4925, "lat": 35.7025, "fire_density_score": 85.2, "wind_score": 78.2, "road_access_score": 88.0, "runoff_score": 74.3, "evaporation_score": 56.7, "combined_risk_score": 78.5}, "geometry": {"type": "Polygon", "coordinates": [[[-83.51, 35.685], [-83.475, 35.685], [-83.475, 35.72], [-83.51, 35.72], [-83.51, 35.685]]]}}, {"type": "Feature", "properties": {"cell_id": "R050", "lon": -83.4575, "lat": 35.7025, "fire_density_score": 68.2, "wind_score": 79.4, "road_access_score": 72.1, "runoff_score": 75.6, "evaporation_score": 57.8, "combined_risk_score": 71.2}, "geometry": {"type": "Polygon", "coordinates": [[[-83.475, 35.685], [-83.44, 35.685], [-83.44, 35.72], [-83.475, 35.72], [-83.475, 35.685]]]}}, {"type": "Feature", "properties": {"cell_id": "R051", "lon": -83.4225, "lat": 35.7025, "fire_density_score": 53.7, "wind_score": 80.5, "road_access_score": 65.8, "runoff_score": 77.0, "evaporation_score": 58.9, "combined_risk_score": 66.5}, "geometry": {"type": "Polygon", "coordinates": [[[-83.44, 35.685], [-83.405, 35.685], [-83.405, 35.72], [-83.44, 35.72], [-83.44, 35.685]]]}}, {"type": "Feature", "properties": {"cell_id": "R052", "lon": -83.3875, "lat": 35.7025, "fire_density_score": 42.1, "wind_score": 81.6, "road_access_score": 65.8, "runoff_score": 78.3, "evaporation_score": 60.1, "combined_risk_score": 63.8}, "geometry": {"type": "Polygon", "coordinates": [[[-83.405, 35.685], [-83.37, 35.685], [-83.37, 35.72], [-83.405, 35.72], [-83.405, 35.685]]]}}, {"type": "Feature", "properties": {"cell_id": "R053", "lon": -83.3525, "lat": 35.7025, "fire_density_score": 33.0, "wind_score": 82.7, "road_access_score": 56.0, "runoff_score": 79.6, "evaporation_score": 61.2, "combined_risk_score": 59.9}, "geometry": {"type": "Polygon", "coordinates": [[[-83.37, 35.685], [-83.335, 35.685], [-83.335, 35.72], [-83.37, 35.72], [-83.37, 35.685]]]}}, {"type": "Feature", "properties": {"cell_id": "R054", "lon": -83.3175, "lat": 35.7025, "fire_density_score": 25.8, "wind_score": 83.8, "road_access_score": 34.8, "runoff_score": 81.0, "evaporation_score": 62.3, "combined_risk_score": 54.3}, "geometry": {"type": "Polygon", "coordinates": [[[-83.335, 35.685], [-83.3, 35.685], [-83.3, 35.72], [-83.335, 35.72], [-83.335, 35.685]]]}}, {"type": "Feature", "properties": {"cell_id": "R055", "lon": -83.2825, "lat": 35.7025, "fire_density_score": 20.2, "wind_score": 85.0, "road_access_score": 14.1, "runoff_score": 82.3, "evaporation_score": 63.4, "combined_risk_score": 49.2}, "geometry": {"type": "Polygon", "coordinates": [[[-83.3, 35.685], [-83.265, 35.685], [-83.265, 35.72], [-83.3, 35.72], [-83.3, 35.685]]]}}, {"type": "Feature", "properties": {"cell_id": "R056", "lon": -83.2475, "lat": 35.7025, "fire_density_score": 15.8, "wind_score": 86.1, "road_access_score": 0.0, "runoff_score": 83.7, "evaporation_score": 64.5, "combined_risk_score": 45.8}, "geometry": {"type": "Polygon", "coordinates": [[[-83.265, 35.685], [-83.25, 35.685], [-83.25, 35.72], [-83.265, 35.72], [-83.265, 35.685]]]}}, {"type": "Feature", "properties": {"cell_id": "R057", "lon": -83.7025, "lat": 35.7375, "fire_density_score": 52.7, "wind_score": 71.5, "road_access_score": 0.0, "runoff_score": 63.2, "evaporation_score": 58.0, "combined_risk_score": 48.7}, "geometry": {"type": "Polygon", "coordinates": [[[-83.72, 35.72], [-83.685, 35.72], [-83.685, 35.755], [-83.72, 35.755], [-83.72, 35.72]]]}}, {"type": "Feature", "properties": {"cell_id": "R058", "lon": -83.6675, "lat": 35.7375, "fire_density_score": 65.9, "wind_score": 72.7, "road_access_score": 0.0, "runoff_score": 64.5, "evaporation_score": 56.9, "combined_risk_score": 52.7}, "geometry": {"type": "Polygon", "coordinates": [[[-83.685, 35.72], [-83.65, 35.72], [-83.65, 35.755], [-83.685, 35.755], [-83.685, 35.72]]]}}, {"type": "Feature", "properties": {"cell_id": "R059", "lon": -83.6325, "lat": 35.7375, "fire_density_score": 71.2, "wind_score": 73.8, "road_access_score": 15.9, "runoff_score": 65.9, "evaporation_score": 55.8, "combined_risk_score": 57.7}, "geometry": {"type": "Polygon", "coordinates": [[[-83.65, 35.72], [-83.615, 35.72], [-83.615, 35.755], [-83.65, 35.755], [-83.65, 35.72]]]}}, {"type": "Feature", "properties": {"cell_id": "R060", "lon": -83.5975, "lat": 35.7375, "fire_density_score": 58.6, "wind_score": 74.9, "road_access_score": 49.7, "runoff_score": 67.2, "evaporation_score": 54.6, "combined_risk_score": 61.2}, "geometry": {"type": "Polygon", "coordinates": [[[-83.615, 35.72], [-83.58, 35.72], [-83.58, 35.755], [-83.615, 35.755], [-83.615, 35.72]]]}}, {"type": "Feature", "properties": {"cell_id": "R061", "lon": -83.5625, "lat": 35.7375, "fire_density_score": 65.9, "wind_score": 76.0, "road_access_score": 80.0, "runoff_score": 68.5, "evaporation_score": 53.5, "combined_risk_score": 69.6}, "geometry": {"type": "Polygon", "coordinates": [[[-83.58, 35.72], [-83.545, 35.72], [-83.545, 35.755], [-83.58, 35.755], [-83.58, 35.72]]]}}, {"type": "Feature", "properties": {"cell_id": "R062", "lon": -83.5275, "lat": 35.7375, "fire_density_score": 79.1, "wind_score": 77.1, "road_access_score": 92.0, "runoff_score": 69.9, "evaporation_score": 52.4, "combined_risk_score": 76.0}, "geometry": {"type": "Polygon", "coordinates": [[[-83.545, 35.72], [-83.51, 35.72], [-83.51, 35.755], [-83.545, 35.755], [-83.545, 35.72]]]}}, {"type": "Feature", "properties": {"cell_id": "R063", "lon": -83.4925, "lat": 35.7375, "fire_density_score": 79.0, "wind_score": 78.2, "road_access_score": 78.2, "runoff_score": 71.2, "evaporation_score": 53.2, "combined_risk_score": 73.8}, "geometry": {"type": "Polygon", "coordinates": [[[-83.51, 35.72], [-83.475, 35.72], [-83.475, 35.755], [-83.51, 35.755], [-83.51, 35.72]]]}}, {"type": "Feature", "properties": {"cell_id": "R064", "lon": -83.4575, "lat": 35.7375, "fire_density_score": 65.7, "wind_score": 79.4, "road_access_score": 85.3, "runoff_score": 72.6, "evaporation_score": 54.3, "combined_risk_score": 72.1}, "geometry": {"type": "Polygon", "coordinates": [[[-83.475, 35.72], [-83.44, 35.72], [-83.44, 35.755], [-83.475, 35.755], [-83.475, 35.72]]]}}, {"type": "Feature", "properties": {"cell_id": "R065", "lon": -83.4225, "lat": 35.7375, "fire_density_score": 52.4, "wind_score": 80.5, "road_access_score": 90.7, "runoff_score": 73.9, "evaporation_score": 55.4, "combined_risk_score": 70.1}, "geometry": {"type": "Polygon", "coordinates": [[[-83.44, 35.72], [-83.405, 35.72], [-83.405, 35.755], [-83.44, 35.755], [-83.44, 35.72]]]}}, {"type": "Feature", "properties": {"cell_id": "R066", "lon": -83.3875, "lat": 35.7375, "fire_density_score": 41.4, "wind_score": 81.6, "road_access_score": 90.7, "runoff_score": 75.2, "evaporation_score": 56.6, "combined_risk_score": 67.6}, "geometry": {"type": "Polygon", "coordinates": [[[-83.405, 35.72], [-83.37, 35.72], [-83.37, 35.755], [-83.405, 35.755], [-83.405, 35.72]]]}}, {"type": "Feature", "properties": {"cell_id": "R067", "lon": -83.3525, "lat": 35.7375, "fire_density_score": 32.6, "wind_score": 82.7, "road_access_score": 91.5, "runoff_score": 76.6, "evaporation_score": 57.7, "combined_risk_score": 65.9}, "geometry": {"type": "Polygon", "coordinates": [[[-83.37, 35.72], [-83.335, 35.72], [-83.335, 35.755], [-83.37, 35.755], [-83.37, 35.72]]]}}, {"type": "Feature", "properties": {"cell_id": "R068", "lon": -83.3175, "lat": 35.7375, "fire_density_score": 25.6, "wind_score": 83.8, "road_access_score": 70.9, "runoff_score": 77.9, "evaporation_score": 58.8, "combined_risk_score": 60.5}, "geometry": {"type": "Polygon", "coordinates": [[[-83.335, 35.72], [-83.3, 35.72], [-83.3, 35.755], [-83.335, 35.755], [-83.335, 35.72]]]}}, {"type": "Feature", "properties": {"cell_id": "R069", "lon": -83.2825, "lat": 35.7375, "fire_density_score": 20.1, "wind_score": 85.0, "road_access_score": 51.0, "runoff_score": 79.3, "evaporation_score": 59.9, "combined_risk_score": 55.6}, "geometry": {"type": "Polygon", "coordinates": [[[-83.3, 35.72], [-83.265, 35.72], [-83.265, 35.755], [-83.3, 35.755], [-83.3, 35.72]]]}}, {"type": "Feature", "properties": {"cell_id": "R070", "lon": -83.2475, "lat": 35.7375, "fire_density_score": 15.7, "wind_score": 86.1, "road_access_score": 25.2, "runoff_score": 80.6, "evaporation_score": 61.0, "combined_risk_score": 49.8}, "geometry": {"type": "Polygon", "coordinates": [[[-83.265, 35.72], [-83.25, 35.72], [-83.25, 35.755], [-83.265, 35.755], [-83.265, 35.72]]]}}, {"type": "Feature", "properties": {"cell_id": "R071", "lon": -83.7025, "lat": 35.7725, "fire_density_score": 44.9, "wind_score": 58.9, "road_access_score": 0.0, "runoff_score": 57.7, "evaporation_score": 54.5, "combined_risk_score": 42.4}, "geometry": {"type": "Polygon", "coordinates": [[[-83.72, 35.755], [-83.685, 35.755], [-83.685, 35.79], [-83.72, 35.79], [-83.72, 35.755]]]}}, {"type": "Feature", "properties": {"cell_id": "R072", "lon": -83.6675, "lat": 35.7725, "fire_density_score": 51.6, "wind_score": 60.0, "road_access_score": 0.0, "runoff_score": 59.0, "evaporation_score": 53.4, "combined_risk_score": 44.6}, "geometry": {"type": "Polygon", "coordinates": [[[-83.685, 35.755], [-83.65, 35.755], [-83.65, 35.79], [-83.685, 35.79], [-83.685, 35.755]]]}}, {"type": "Feature", "properties": {"cell_id": "R073", "lon": -83.6325, "lat": 35.7725, "fire_density_score": 53.2, "wind_score": 61.1, "road_access_score": 33.4, "runoff_score": 60.4, "evaporation_score": 52.3, "combined_risk_score": 52.0}, "geometry": {"type": "Polygon", "coordinates": [[[-83.65, 35.755], [-83.615, 35.755], [-83.615, 35.79], [-83.65, 35.79], [-83.65, 35.755]]]}}, {"type": "Feature", "properties": {"cell_id": "R074", "lon": -83.5975, "lat": 35.7725, "fire_density_score": 48.3, "wind_score": 62.3, "road_access_score": 65.7, "runoff_score": 61.7, "evaporation_score": 51.1, "combined_risk_score": 57.4}, "geometry": {"type": "Polygon", "coordinates": [[[-83.615, 35.755], [-83.58, 35.755], [-83.58, 35.79], [-83.615, 35.79], [-83.615, 35.755]]]}}, {"type": "Feature", "properties": {"cell_id": "R075", "lon": -83.5625, "lat": 35.7725, "fire_density_score": 53.7, "wind_score": 63.4, "road_access_score": 98.8, "runoff_score": 63.1, "evaporation_score": 50.0, "combined_risk_score": 65.8}, "geometry": {"type": "Polygon", "coordinates": [[[-83.58, 35.755], [-83.545, 35.755], [-83.545, 35.79], [-83.58, 35.79], [-83.58, 35.755]]]}}, {"type": "Feature", "properties": {"cell_id": "R076", "lon": -83.5275, "lat": 35.7725, "fire_density_score": 59.7, "wind_score": 64.5, "road_access_score": 68.0, "runoff_score": 64.4, "evaporation_score": 48.9, "combined_risk_score": 61.7}, "geometry": {"type": "Polygon", "coordinates": [[[-83.545, 35.755], [-83.51, 35.755], [-83.51, 35.79], [-83.545, 35.79], [-83.545, 35.755]]]}}, {"type": "Feature", "properties": {"cell_id": "R077", "lon": -83.4925, "lat": 35.7725, "fire_density_score": 59.6, "wind_score": 65.6, "road_access_score": 36.0, "runoff_score": 65.7, "evaporation_score": 49.7, "combined_risk_score": 55.8}, "geometry": {"type": "Polygon", "coordinates": [[[-83.51, 35.755], [-83.475, 35.755], [-83.475, 35.79], [-83.51, 35.79], [-83.51, 35.755]]]}}, {"type": "Feature", "properties": {"cell_id": "R078", "lon": -83.4575, "lat": 35.7725, "fire_density_score": 56.2, "wind_score": 66.7, "road_access_score": 42.6, "runoff_score": 67.1, "evaporation_score": 50.8, "combined_risk_score": 56.8}, "geometry": {"type": "Polygon", "coordinates": [[[-83.475, 35.755], [-83.44, 35.755], [-83.44, 35.79], [-83.475, 35.79], [-83.475, 35.755]]]}}, {"type": "Feature", "properties": {"cell_id": "R079", "lon": -83.4225, "lat": 35.7725, "fire_density_score": 45.2, "wind_score": 67.8, "road_access_score": 47.2, "runoff_score": 68.4, "evaporation_score": 51.9, "combined_risk_score": 55.3}, "geometry": {"type": "Polygon", "coordinates": [[[-83.44, 35.755], [-83.405, 35.755], [-83.405, 35.79], [-83.44, 35.79], [-83.44, 35.755]]]}}, {"type": "Feature", "properties": {"cell_id": "R080", "lon": -83.3875, "lat": 35.7725, "fire_density_score": 37.0, "wind_score": 69.0, "road_access_score": 51.7, "runoff_score": 69.8, "evaporation_score": 53.1, "combined_risk_score": 54.5}, "geometry": {"type": "Polygon", "coordinates": [[[-83.405, 35.755], [-83.37, 35.755], [-83.37, 35.79], [-83.405, 35.79], [-83.405, 35.755]]]}}, {"type": "Feature", "properties": {"cell_id": "R081", "lon": -83.3525, "lat": 35.7725, "fire_density_score": 29.7, "wind_score": 70.1, "road_access_score": 72.4, "runoff_score": 71.1, "evaporation_score": 54.2, "combined_risk_score": 57.2}, "geometry": {"type": "Polygon", "coordinates": [[[-83.37, 35.755], [-83.335, 35.755], [-83.335, 35.79], [-83.37, 35.79], [-83.37, 35.755]]]}}, {"type": "Feature", "properties": {"cell_id": "R082", "lon": -83.3175, "lat": 35.7725, "fire_density_score": 23.7, "wind_score": 71.2, "road_access_score": 93.0, "runoff_score": 72.4, "evaporation_score": 55.3, "combined_risk_score": 60.2}, "geometry": {"type": "Polygon", "coordinates": [[[-83.335, 35.755], [-83.3, 35.755], [-83.3, 35.79], [-83.335, 35.79], [-83.335, 35.755]]]}}, {"type": "Feature", "properties": {"cell_id": "R083", "lon": -83.2825, "lat": 35.7725, "fire_density_score": 18.8, "wind_score": 72.3, "road_access_score": 72.1, "runoff_score": 73.8, "evaporation_score": 56.4, "combined_risk_score": 55.3}, "geometry": {"type": "Polygon", "coordinates": [[[-83.3, 35.755], [-83.265, 35.755], [-83.265, 35.79], [-83.3, 35.79], [-83.3, 35.755]]]}}, {"type": "Feature", "properties": {"cell_id": "R084", "lon": -83.2475, "lat": 35.7725, "fire_density_score": 14.9, "wind_score": 73.4, "road_access_score": 36.9, "runoff_score": 75.1, "evaporation_score": 57.5, "combined_risk_score": 47.8}, "geometry": {"type": "Polygon", "coordinates": [[[-83.265, 35.755], [-83.25, 35.755], [-83.25, 35.79], [-83.265, 35.79], [-83.265, 35.755]]]}}, {"type": "Feature", "properties": {"cell_id": "R085", "lon": -83.7025, "lat": 35.8075, "fire_density_score": 35.3, "wind_score": 51.1, "road_access_score": 0.0, "runoff_score": 53.2, "evaporation_score": 51.0, "combined_risk_score": 36.8}, "geometry": {"type": "Polygon", "coordinates": [[[-83.72, 35.79], [-83.685, 35.79], [-83.685, 35.825], [-83.72, 35.825], [-83.72, 35.79]]]}}, {"type": "Feature", "properties": {"cell_id": "R086", "lon": -83.6675, "lat": 35.8075, "fire_density_score": 38.7, "wind_score": 52.2, "road_access_score": 0.0, "runoff_score": 54.5, "evaporation_score": 49.9, "combined_risk_score": 38.0}, "geometry": {"type": "Polygon", "coordinates": [[[-83.685, 35.79], [-83.65, 35.79], [-83.65, 35.825], [-83.685, 35.825], [-83.685, 35.79]]]}}, {"type": "Feature", "properties": {"cell_id": "R087", "lon": -83.6325, "lat": 35.8075, "fire_density_score": 39.4, "wind_score": 53.3, "road_access_score": 33.4, "runoff_score": 55.8, "evaporation_score": 48.8, "combined_risk_score": 45.2}, "geometry": {"type": "Polygon", "coordinates": [[[-83.65, 35.79], [-83.615, 35.79], [-83.615, 35.825], [-83.65, 35.825], [-83.65, 35.79]]]}}, {"type": "Feature", "properties": {"cell_id": "R088", "lon": -83.5975, "lat": 35.8075, "fire_density_score": 37.1, "wind_score": 54.5, "road_access_score": 64.8, "runoff_score": 57.2, "evaporation_score": 47.6, "combined_risk_score": 51.2}, "geometry": {"type": "Polygon", "coordinates": [[[-83.615, 35.79], [-83.58, 35.79], [-83.58, 35.825], [-83.615, 35.825], [-83.615, 35.79]]]}}, {"type": "Feature", "properties": {"cell_id": "R089", "lon": -83.5625, "lat": 35.8075, "fire_density_score": 41.3, "wind_score": 55.6, "road_access_score": 77.0, "runoff_score": 58.5, "evaporation_score": 46.5, "combined_risk_score": 55.1}, "geometry": {"type": "Polygon", "coordinates": [[[-83.58, 35.79], [-83.545, 35.79], [-83.545, 35.825], [-83.58, 35.825], [-83.58, 35.79]]]}}, {"type": "Feature", "properties": {"cell_id": "R090", "lon": -83.5275, "lat": 35.8075, "fire_density_score": 44.4, "wind_score": 56.7, "road_access_score": 51.5, "runoff_score": 59.9, "evaporation_score": 45.4, "combined_risk_score": 51.1}, "geometry": {"type": "Polygon", "coordinates": [[[-83.545, 35.79], [-83.51, 35.79], [-83.51, 35.825], [-83.545, 35.825], [-83.545, 35.79]]]}}, {"type": "Feature", "properties": {"cell_id": "R091", "lon": -83.4925, "lat": 35.8075, "fire_density_score": 44.7, "wind_score": 57.8, "road_access_score": 18.3, "runoff_score": 61.2, "evaporation_score": 46.2, "combined_risk_score": 45.2}, "geometry": {"type": "Polygon", "coordinates": [[[-83.51, 35.79], [-83.475, 35.79], [-83.475, 35.825], [-83.51, 35.825], [-83.51, 35.79]]]}}, {"type": "Feature", "properties": {"cell_id": "R092", "lon": -83.4575, "lat": 35.8075, "fire_density_score": 43.8, "wind_score": 58.9, "road_access_score": 0.0, "runoff_score": 62.5, "evaporation_score": 47.3, "combined_risk_score": 41.9}, "geometry": {"type": "Polygon", "coordinates": [[[-83.475, 35.79], [-83.44, 35.79], [-83.44, 35.825], [-83.475, 35.825], [-83.475, 35.79]]]}}, {"type": "Feature", "properties": {"cell_id": "R093", "lon": -83.4225, "lat": 35.8075, "fire_density_score": 38.3, "wind_score": 60.1, "road_access_score": 3.7, "runoff_score": 63.9, "evaporation_score": 48.4, "combined_risk_score": 41.7}, "geometry": {"type": "Polygon", "coordinates": [[[-83.44, 35.79], [-83.405, 35.79], [-83.405, 35.825], [-83.44, 35.825], [-83.44, 35.79]]]}}, {"type": "Feature", "properties": {"cell_id": "R094", "lon": -83.3875, "lat": 35.8075, "fire_density_score": 31.6, "wind_score": 61.2, "road_access_score": 15.6, "runoff_score": 65.2, "evaporation_score": 49.6, "combined_risk_score": 42.8}, "geometry": {"type": "Polygon", "coordinates": [[[-83.405, 35.79], [-83.37, 35.79], [-83.37, 35.825], [-83.405, 35.825], [-83.405, 35.79]]]}}, {"type": "Feature", "properties": {"cell_id": "R095", "lon": -83.3525, "lat": 35.8075, "fire_density_score": 25.5, "wind_score": 62.3, "road_access_score": 36.2, "runoff_score": 66.6, "evaporation_score": 50.7, "combined_risk_score": 45.8}, "geometry": {"type": "Polygon", "coordinates": [[[-83.37, 35.79], [-83.335, 35.79], [-83.335, 35.825], [-83.37, 35.825], [-83.37, 35.79]]]}}, {"type": "Feature", "properties": {"cell_id": "R096", "lon": -83.3175, "lat": 35.8075, "fire_density_score": 20.8, "wind_score": 63.4, "road_access_score": 52.8, "runoff_score": 67.9, "evaporation_score": 51.8, "combined_risk_score": 48.5}, "geometry": {"type": "Polygon", "coordinates": [[[-83.335, 35.79], [-83.3, 35.79], [-83.3, 35.825], [-83.335, 35.825], [-83.335, 35.79]]]}}, {"type": "Feature", "properties": {"cell_id": "R097", "lon": -83.2825, "lat": 35.8075, "fire_density_score": 16.8, "wind_score": 64.5, "road_access_score": 45.8, "runoff_score": 69.2, "evaporation_score": 52.9, "combined_risk_score": 46.5}, "geometry": {"type": "Polygon", "coordinates": [[[-83.3, 35.79], [-83.265, 35.79], [-83.265, 35.825], [-83.3, 35.825], [-83.3, 35.79]]]}}, {"type": "Feature", "properties": {"cell_id": "R098", "lon": -83.2475, "lat": 35.8075, "fire_density_score": 16.8, "wind_score": 65.6, "road_access_score": 21.7, "runoff_score": 70.6, "evaporation_score": 54.0, "combined_risk_score": 42.3}, "geometry": {"type": "Polygon", "coordinates": [[[-83.265, 35.79], [-83.25, 35.79], [-83.25, 35.825], [-83.265, 35.825], [-83.265, 35.79]]]}}, {"type": "Feature", "properties": {"cell_id": "R099", "lon": -83.7025, "lat": 35.8425, "fire_density_score": 26.9, "wind_score": 46.3, "road_access_score": 0.0, "runoff_score": 49.2, "evaporation_score": 47.5, "combined_risk_score": 32.2}, "geometry": {"type": "Polygon", "coordinates": [[[-83.72, 35.825], [-83.685, 35.825], [-83.685, 35.86], [-83.72, 35.86], [-83.72, 35.825]]]}}, {"type": "Feature", "properties": {"cell_id": "R100", "lon": -83.6675, "lat": 35.8425, "fire_density_score": 28.8, "wind_score": 47.4, "road_access_score": 0.0, "runoff_score": 50.5, "evaporation_score": 46.4, "combined_risk_score": 33.1}, "geometry": {"type": "Polygon", "coordinates": [[[-83.685, 35.825], [-83.65, 35.825], [-83.65, 35.86], [-83.685, 35.86], [-83.685, 35.825]]]}}, {"type": "Feature", "properties": {"cell_id": "R101", "lon": -83.6325, "lat": 35.8425, "fire_density_score": 29.2, "wind_score": 48.5, "road_access_score": 9.4, "runoff_score": 51.9, "evaporation_score": 45.3, "combined_risk_score": 35.4}, "geometry": {"type": "Polygon", "coordinates": [[[-83.65, 35.825], [-83.615, 35.825], [-83.615, 35.86], [-83.65, 35.86], [-83.65, 35.825]]]}}, {"type": "Feature", "properties": {"cell_id": "R102", "lon": -83.5975, "lat": 35.8425, "fire_density_score": 28.3, "wind_score": 49.7, "road_access_score": 29.2, "runoff_score": 53.2, "evaporation_score": 44.1, "combined_risk_score": 39.4}, "geometry": {"type": "Polygon", "coordinates": [[[-83.615, 35.825], [-83.58, 35.825], [-83.58, 35.86], [-83.615, 35.86], [-83.615, 35.825]]]}}, {"type": "Feature", "properties": {"cell_id": "R103", "lon": -83.5625, "lat": 35.8425, "fire_density_score": 31.2, "wind_score": 50.8, "road_access_score": 34.4, "runoff_score": 54.5, "evaporation_score": 43.0, "combined_risk_score": 41.5}, "geometry": {"type": "Polygon", "coordinates": [[[-83.58, 35.825], [-83.545, 35.825], [-83.545, 35.86], [-83.58, 35.86], [-83.58, 35.825]]]}}, {"type": "Feature", "properties": {"cell_id": "R104", "lon": -83.5275, "lat": 35.8425, "fire_density_score": 32.9, "wind_score": 51.9, "road_access_score": 22.0, "runoff_score": 55.9, "evaporation_score": 41.9, "combined_risk_score": 39.8}, "geometry": {"type": "Polygon", "coordinates": [[[-83.545, 35.825], [-83.51, 35.825], [-83.51, 35.86], [-83.545, 35.86], [-83.545, 35.825]]]}}, {"type": "Feature", "properties": {"cell_id": "R105", "lon": -83.4925, "lat": 35.8425, "fire_density_score": 33.2, "wind_score": 53.0, "road_access_score": 0.0, "runoff_score": 57.2, "evaporation_score": 42.7, "combined_risk_score": 36.1}, "geometry": {"type": "Polygon", "coordinates": [[[-83.51, 35.825], [-83.475, 35.825], [-83.475, 35.86], [-83.51, 35.86], [-83.51, 35.825]]]}}, {"type": "Feature", "properties": {"cell_id": "R106", "lon": -83.4575, "lat": 35.8425, "fire_density_score": 32.8, "wind_score": 54.1, "road_access_score": 0.0, "runoff_score": 58.6, "evaporation_score": 43.8, "combined_risk_score": 36.6}, "geometry": {"type": "Polygon", "coordinates": [[[-83.475, 35.825], [-83.44, 35.825], [-83.44, 35.86], [-83.475, 35.86], [-83.475, 35.825]]]}}, {"type": "Feature", "properties": {"cell_id": "R107", "lon": -83.4225, "lat": 35.8425, "fire_density_score": 30.0, "wind_score": 55.2, "road_access_score": 0.0, "runoff_score": 59.9, "evaporation_score": 44.9, "combined_risk_score": 36.4}, "geometry": {"type": "Polygon", "coordinates": [[[-83.44, 35.825], [-83.405, 35.825], [-83.405, 35.86], [-83.44, 35.86], [-83.44, 35.825]]]}}, {"type": "Feature", "properties": {"cell_id": "R108", "lon": -83.3875, "lat": 35.8425, "fire_density_score": 26.0, "wind_score": 56.4, "road_access_score": 0.0, "runoff_score": 61.2, "evaporation_score": 46.1, "combined_risk_score": 35.9}, "geometry": {"type": "Polygon", "coordinates": [[[-83.405, 35.825], [-83.37, 35.825], [-83.37, 35.86], [-83.405, 35.86], [-83.405, 35.825]]]}}, {"type": "Feature", "properties": {"cell_id": "R109", "lon": -83.3525, "lat": 35.8425, "fire_density_score": 21.7, "wind_score": 57.5, "road_access_score": 0.1, "runoff_score": 62.6, "evaporation_score": 47.2, "combined_risk_score": 35.4}, "geometry": {"type": "Polygon", "coordinates": [[[-83.37, 35.825], [-83.335, 35.825], [-83.335, 35.86], [-83.37, 35.86], [-83.37, 35.825]]]}}, {"type": "Feature", "properties": {"cell_id": "R110", "lon": -83.3175, "lat": 35.8425, "fire_density_score": 17.8, "wind_score": 58.6, "road_access_score": 9.6, "runoff_score": 63.9, "evaporation_score": 48.3, "combined_risk_score": 36.8}, "geometry": {"type": "Polygon", "coordinates": [[[-83.335, 35.825], [-83.3, 35.825], [-83.3, 35.86], [-83.335, 35.86], [-83.335, 35.825]]]}}, {"type": "Feature", "properties": {"cell_id": "R111", "lon": -83.2825, "lat": 35.8425, "fire_density_score": 18.5, "wind_score": 59.7, "road_access_score": 5.8, "runoff_score": 65.3, "evaporation_score": 49.4, "combined_risk_score": 36.8}, "geometry": {"type": "Polygon", "coordinates": [[[-83.3, 35.825], [-83.265, 35.825], [-83.265, 35.86], [-83.3, 35.86], [-83.3, 35.825]]]}}, {"type": "Feature", "properties": {"cell_id": "R112", "lon": -83.2475, "lat": 35.8425, "fire_density_score": 21.7, "wind_score": 60.8, "road_access_score": 0.0, "runoff_score": 66.6, "evaporation_score": 50.5, "combined_risk_score": 37.2}, "geometry": {"type": "Polygon", "coordinates": [[[-83.265, 35.825], [-83.25, 35.825], [-83.25, 35.86], [-83.265, 35.86], [-83.265, 35.825]]]}}, {"type": "Feature", "properties": {"cell_id": "R113", "lon": -83.7025, "lat": 35.8775, "fire_density_score": 20.3, "wind_score": 43.3, "road_access_score": 0.0, "runoff_score": 45.5, "evaporation_score": 44.0, "combined_risk_score": 28.7}, "geometry": {"type": "Polygon", "coordinates": [[[-83.72, 35.86], [-83.685, 35.86], [-83.685, 35.895], [-83.72, 35.895], [-83.72, 35.86]]]}}, {"type": "Feature", "properties": {"cell_id": "R114", "lon": -83.6675, "lat": 35.8775, "fire_density_score": 21.4, "wind_score": 44.5, "road_access_score": 0.0, "runoff_score": 46.9, "evaporation_score": 42.9, "combined_risk_score": 29.3}, "geometry": {"type": "Polygon", "coordinates": [[[-83.685, 35.86], [-83.65, 35.86], [-83.65, 35.895], [-83.685, 35.895], [-83.685, 35.86]]]}}, {"type": "Feature", "properties": {"cell_id": "R115", "lon": -83.6325, "lat": 35.8775, "fire_density_score": 21.6, "wind_score": 45.6, "road_access_score": 0.0, "runoff_score": 48.2, "evaporation_score": 41.8, "combined_risk_score": 29.6}, "geometry": {"type": "Polygon", "coordinates": [[[-83.65, 35.86], [-83.615, 35.86], [-83.615, 35.895], [-83.65, 35.895], [-83.65, 35.86]]]}}, {"type": "Feature", "properties": {"cell_id": "R116", "lon": -83.5975, "lat": 35.8775, "fire_density_score": 21.6, "wind_score": 46.7, "road_access_score": 0.0, "runoff_score": 49.6, "evaporation_score": 40.6, "combined_risk_score": 29.9}, "geometry": {"type": "Polygon", "coordinates": [[[-83.615, 35.86], [-83.58, 35.86], [-83.58, 35.895], [-83.615, 35.895], [-83.615, 35.86]]]}}, {"type": "Feature", "properties": {"cell_id": "R117", "lon": -83.5625, "lat": 35.8775, "fire_density_score": 23.4, "wind_score": 47.8, "road_access_score": 0.0, "runoff_score": 50.9, "evaporation_score": 39.5, "combined_risk_score": 30.7}, "geometry": {"type": "Polygon", "coordinates": [[[-83.58, 35.86], [-83.545, 35.86], [-83.545, 35.895], [-83.58, 35.895], [-83.58, 35.86]]]}}, {"type": "Feature", "properties": {"cell_id": "R118", "lon": -83.5275, "lat": 35.8775, "fire_density_score": 24.3, "wind_score": 48.9, "road_access_score": 0.0, "runoff_score": 52.3, "evaporation_score": 38.4, "combined_risk_score": 31.3}, "geometry": {"type": "Polygon", "coordinates": [[[-83.545, 35.86], [-83.51, 35.86], [-83.51, 35.895], [-83.545, 35.895], [-83.545, 35.86]]]}}, {"type": "Feature", "properties": {"cell_id": "R119", "lon": -83.4925, "lat": 35.8775, "fire_density_score": 24.6, "wind_score": 50.0, "road_access_score": 0.0, "runoff_score": 53.6, "evaporation_score": 39.2, "combined_risk_score": 32.0}, "geometry": {"type": "Polygon", "coordinates": [[[-83.51, 35.86], [-83.475, 35.86], [-83.475, 35.895], [-83.51, 35.895], [-83.51, 35.86]]]}}, {"type": "Feature", "properties": {"cell_id": "R120", "lon": -83.4575, "lat": 35.8775, "fire_density_score": 24.4, "wind_score": 51.2, "road_access_score": 0.0, "runoff_score": 54.9, "evaporation_score": 40.3, "combined_risk_score": 32.5}, "geometry": {"type": "Polygon", "coordinates": [[[-83.475, 35.86], [-83.44, 35.86], [-83.44, 35.895], [-83.475, 35.895], [-83.475, 35.86]]]}}, {"type": "Feature", "properties": {"cell_id": "R121", "lon": -83.4225, "lat": 35.8775, "fire_density_score": 22.9, "wind_score": 52.3, "road_access_score": 0.0, "runoff_score": 56.3, "evaporation_score": 41.4, "combined_risk_score": 32.7}, "geometry": {"type": "Polygon", "coordinates": [[[-83.44, 35.86], [-83.405, 35.86], [-83.405, 35.895], [-83.44, 35.895], [-83.44, 35.86]]]}}, {"type": "Feature", "properties": {"cell_id": "R122", "lon": -83.3875, "lat": 35.8775, "fire_density_score": 20.4, "wind_score": 53.4, "road_access_score": 0.0, "runoff_score": 57.6, "evaporation_score": 42.6, "combined_risk_score": 32.6}, "geometry": {"type": "Polygon", "coordinates": [[[-83.405, 35.86], [-83.37, 35.86], [-83.37, 35.895], [-83.405, 35.895], [-83.405, 35.86]]]}}, {"type": "Feature", "properties": {"cell_id": "R123", "lon": -83.3525, "lat": 35.8775, "fire_density_score": 17.6, "wind_score": 54.5, "road_access_score": 0.0, "runoff_score": 59.0, "evaporation_score": 43.7, "combined_risk_score": 32.5}, "geometry": {"type": "Polygon", "coordinates": [[[-83.37, 35.86], [-83.335, 35.86], [-83.335, 35.895], [-83.37, 35.895], [-83.37, 35.86]]]}}, {"type": "Feature", "properties": {"cell_id": "R124", "lon": -83.3175, "lat": 35.8775, "fire_density_score": 17.8, "wind_score": 55.6, "road_access_score": 0.0, "runoff_score": 60.3, "evaporation_score": 44.8, "combined_risk_score": 33.2}, "geometry": {"type": "Polygon", "coordinates": [[[-83.335, 35.86], [-83.3, 35.86], [-83.3, 35.895], [-83.335, 35.895], [-83.335, 35.86]]]}}, {"type": "Feature", "properties": {"cell_id": "R125", "lon": -83.2825, "lat": 35.8775, "fire_density_score": 22.2, "wind_score": 56.7, "road_access_score": 0.0, "runoff_score": 61.6, "evaporation_score": 45.9, "combined_risk_score": 35.0}, "geometry": {"type": "Polygon", "coordinates": [[[-83.3, 35.86], [-83.265, 35.86], [-83.265, 35.895], [-83.3, 35.895], [-83.3, 35.86]]]}}, {"type": "Feature", "properties": {"cell_id": "R126", "lon": -83.2475, "lat": 35.8775, "fire_density_score": 27.2, "wind_score": 57.9, "road_access_score": 0.0, "runoff_score": 63.0, "evaporation_score": 47.0, "combined_risk_score": 37.0}, "geometry": {"type": "Polygon", "coordinates": [[[-83.265, 35.86], [-83.25, 35.86], [-83.25, 35.895], [-83.265, 35.895], [-83.265, 35.86]]]}}, {"type": "Feature", "properties": {"cell_id": "R127", "lon": -83.7025, "lat": 35.9125, "fire_density_score": 15.2, "wind_score": 41.5, "road_access_score": 0.0, "runoff_score": 42.1, "evaporation_score": 40.5, "combined_risk_score": 25.8}, "geometry": {"type": "Polygon", "coordinates": [[[-83.72, 35.895], [-83.685, 35.895], [-83.685, 35.9], [-83.72, 35.9], [-83.72, 35.895]]]}}, {"type": "Feature", "properties": {"cell_id": "R128", "lon": -83.6675, "lat": 35.9125, "fire_density_score": 15.8, "wind_score": 42.6, "road_access_score": 0.0, "runoff_score": 43.5, "evaporation_score": 39.4, "combined_risk_score": 26.3}, "geometry": {"type": "Polygon", "coordinates": [[[-83.685, 35.895], [-83.65, 35.895], [-83.65, 35.9], [-83.685, 35.9], [-83.685, 35.895]]]}}, {"type": "Feature", "properties": {"cell_id": "R129", "lon": -83.6325, "lat": 35.9125, "fire_density_score": 16.0, "wind_score": 43.7, "road_access_score": 0.0, "runoff_score": 44.8, "evaporation_score": 38.3, "combined_risk_score": 26.6}, "geometry": {"type": "Polygon", "coordinates": [[[-83.65, 35.895], [-83.615, 35.895], [-83.615, 35.9], [-83.65, 35.9], [-83.65, 35.895]]]}}, {"type": "Feature", "properties": {"cell_id": "R130", "lon": -83.5975, "lat": 35.9125, "fire_density_score": 16.3, "wind_score": 44.9, "road_access_score": 0.0, "runoff_score": 46.2, "evaporation_score": 37.1, "combined_risk_score": 27.0}, "geometry": {"type": "Polygon", "coordinates": [[[-83.615, 35.895], [-83.58, 35.895], [-83.58, 35.9], [-83.615, 35.9], [-83.615, 35.895]]]}}, {"type": "Feature", "properties": {"cell_id": "R131", "lon": -83.5625, "lat": 35.9125, "fire_density_score": 17.4, "wind_score": 46.0, "road_access_score": 0.0, "runoff_score": 47.5, "evaporation_score": 36.0, "combined_risk_score": 27.6}, "geometry": {"type": "Polygon", "coordinates": [[[-83.58, 35.895], [-83.545, 35.895], [-83.545, 35.9], [-83.58, 35.9], [-83.58, 35.895]]]}}, {"type": "Feature", "properties": {"cell_id": "R132", "lon": -83.5275, "lat": 35.9125, "fire_density_score": 18.0, "wind_score": 47.1, "road_access_score": 0.0, "runoff_score": 48.8, "evaporation_score": 34.9, "combined_risk_score": 28.1}, "geometry": {"type": "Polygon", "coordinates": [[[-83.545, 35.895], [-83.51, 35.895], [-83.51, 35.9], [-83.545, 35.9], [-83.545, 35.895]]]}}, {"type": "Feature", "properties": {"cell_id": "R133", "lon": -83.4925, "lat": 35.9125, "fire_density_score": 18.2, "wind_score": 48.2, "road_access_score": 0.0, "runoff_score": 50.2, "evaporation_score": 35.7, "combined_risk_score": 28.7}, "geometry": {"type": "Polygon", "coordinates": [[[-83.51, 35.895], [-83.475, 35.895], [-83.475, 35.9], [-83.51, 35.9], [-83.51, 35.895]]]}}, {"type": "Feature", "properties": {"cell_id": "R134", "lon": -83.4575, "lat": 35.9125, "fire_density_score": 18.1, "wind_score": 49.3, "road_access_score": 0.0, "runoff_score": 51.5, "evaporation_score": 36.8, "combined_risk_score": 29.3}, "geometry": {"type": "Polygon", "coordinates": [[[-83.475, 35.895], [-83.44, 35.895], [-83.44, 35.9], [-83.475, 35.9], [-83.475, 35.895]]]}}, {"type": "Feature", "properties": {"cell_id": "R135", "lon": -83.4225, "lat": 35.9125, "fire_density_score": 17.2, "wind_score": 50.4, "road_access_score": 0.0, "runoff_score": 52.9, "evaporation_score": 37.9, "combined_risk_score": 29.7}, "geometry": {"type": "Polygon", "coordinates": [[[-83.44, 35.895], [-83.405, 35.895], [-83.405, 35.9], [-83.44, 35.9], [-83.44, 35.895]]]}}, {"type": "Feature", "properties": {"cell_id": "R136", "lon": -83.3875, "lat": 35.9125, "fire_density_score": 15.7, "wind_score": 51.6, "road_access_score": 0.0, "runoff_score": 54.2, "evaporation_score": 39.1, "combined_risk_score": 29.9}, "geometry": {"type": "Polygon", "coordinates": [[[-83.405, 35.895], [-83.37, 35.895], [-83.37, 35.9], [-83.405, 35.9], [-83.405, 35.895]]]}}, {"type": "Feature", "properties": {"cell_id": "R137", "lon": -83.3525, "lat": 35.9125, "fire_density_score": 15.2, "wind_score": 52.7, "road_access_score": 0.0, "runoff_score": 55.5, "evaporation_score": 40.2, "combined_risk_score": 30.4}, "geometry": {"type": "Polygon", "coordinates": [[[-83.37, 35.895], [-83.335, 35.895], [-83.335, 35.9], [-83.37, 35.9], [-83.37, 35.895]]]}}, {"type": "Feature", "properties": {"cell_id": "R138", "lon": -83.3175, "lat": 35.9125, "fire_density_score": 19.4, "wind_score": 53.8, "road_access_score": 0.0, "runoff_score": 56.9, "evaporation_score": 41.3, "combined_risk_score": 32.2}, "geometry": {"type": "Polygon", "coordinates": [[[-83.335, 35.895], [-83.3, 35.895], [-83.3, 35.9], [-83.335, 35.9], [-83.335, 35.895]]]}}, {"type": "Feature", "properties": {"cell_id": "R139", "lon": -83.2825, "lat": 35.9125, "fire_density_score": 24.7, "wind_score": 54.9, "road_access_score": 0.0, "runoff_score": 58.2, "evaporation_score": 42.4, "combined_risk_score": 34.3}, "geometry": {"type": "Polygon", "coordinates": [[[-83.3, 35.895], [-83.265, 35.895], [-83.265, 35.9], [-83.3, 35.9], [-83.3, 35.895]]]}}, {"type": "Feature", "properties": {"cell_id": "R140", "lon": -83.2475, "lat": 35.9125, "fire_density_score": 31.4, "wind_score": 56.0, "road_access_score": 0.0, "runoff_score": 59.6, "evaporation_score": 43.5, "combined_risk_score": 36.7}, "geometry": {"type": "Polygon", "coordinates": [[[-83.265, 35.895], [-83.25, 35.895], [-83.25, 35.9], [-83.265, 35.9], [-83.265, 35.895]]]}}]}, "mapSpecs": [{"id": "locator_context", "title": "Locator: Gatlinburg, Dollywood, Pigeon Forge, and the Great Smoky Mountains", "status": "demo_ready_with_public_basemap", "source_mode": "verified_public_basemap_plus_manual_points", "story_section_ids": ["title", "why_it_matters"], "data_inputs": [{"name": "Project focus points", "path": "data/smokeywood/tank_sites.csv", "source": "Demo point data created for the Smokeywood automation package"}, {"name": "County and state context", "source": "U.S. Census TIGERweb county boundaries"}], "layer_plan": ["World Topographic basemap", "Sevier County boundary", "Gatlinburg, Pigeon Forge, Dollywood, and Great Smoky Mountains context labels"], "caption": "Locator map for the Gatlinburg and Dollywood wildfire-prevention study area.", "alt_text": "Map of eastern Tennessee showing Gatlinburg, Pigeon Forge, Dollywood, Sevier County, and the nearby Great Smoky Mountains National Park study area.", "manual_review": ["Confirm labels do not overlap at mobile width.", "Confirm Dollywood is shown only as context unless permission or client preference says otherwise."]}, {"id": "historical_wildfires", "title": "Historical Wildfire Context", "status": "requires_verified_layer", "source_mode": "hybrid_report_narrative_plus_public_fire_data", "story_section_ids": ["why_it_matters"], "data_inputs": [{"name": "Report fire-history events", "path": "data/smokeywood/fire_history_demo.csv", "source": "Smokeywood report draft"}, {"name": "Federal fire perimeters or incident data", "source": "NIFC, USFS, or Monitoring Trends in Burn Severity candidate source"}], "layer_plan": ["Fire incident/perimeter layer", "Study area boundary", "Major tourism corridor reference labels"], "caption": "Historical fire context around Gatlinburg and the surrounding southern Appalachian region.", "alt_text": "Map showing known wildfire history and the Gatlinburg study area, emphasizing that the 2016 wildfire is the key historical event motivating the prevention strategy.", "manual_review": ["Replace demo rows with verified fire perimeters or incidents.", "Confirm dates, acreages, and impacts before publication."]}, {"id": "drought_trend", "title": "Drought Risk Over Time", "status": "chart_map_hybrid", "source_mode": "verified_public_noaa_for_final", "story_section_ids": ["risk_over_time"], "data_inputs": [{"name": "PDSI trend demo rows", "path": "data/smokeywood/drought_index_demo.csv", "source": "NOAA Climate at a Glance should be used for final values"}], "layer_plan": ["Drought trend chart", "Tennessee Climate Division 1 context map"], "caption": "Drought conditions are a fire-risk input because dry vegetation can increase ignition and spread potential.", "alt_text": "Chart and context map for Tennessee Climate Division 1 drought conditions, intended to show periods when dryness increased wildfire concern around Gatlinburg.", "manual_review": ["Download final NOAA values before publication.", "Explain the drought index scale in the chart caption."]}, {"id": "wind_spread_risk", "title": "Wind And Fire Spread Risk", "status": "requires_verified_layer", "source_mode": "method_slot_needs_weather_data", "story_section_ids": ["risk_over_time"], "data_inputs": [{"name": "Weather station or modeled wind data", "source": "NOAA, NWS, or local station export to be selected"}], "layer_plan": ["Interpolated wind-speed surface", "Valley and ridge context", "Study area boundary"], "caption": "Wind is one of the risk inputs because high wind can accelerate fire spread through valleys and developed corridors.", "alt_text": "Map slot for wind-speed risk around Gatlinburg, showing where stronger wind corridors could increase wildfire spread potential once verified weather data is added.", "manual_review": ["Select an official or documented wind dataset.", "State whether the map uses average wind, gusts, or modeled fire-weather conditions."]}, {"id": "road_access", "title": "Road Access And Maintenance Feasibility", "status": "demo_ready_with_public_roads", "source_mode": "verified_public_roads_for_final", "story_section_ids": ["gis_method"], "data_inputs": [{"name": "Road proximity layer", "source": "TIGER roads, OpenStreetMap, TDOT, or local road centerline candidate source"}], "layer_plan": ["Road network", "Distance-to-road buffer", "Potential tank access areas"], "caption": "Tank locations need to be close enough to roads for installation, maintenance, and emergency access.", "alt_text": "Map showing road access around Gatlinburg and the proposed tank planning area, highlighting that closer road access improves feasibility for maintenance and firefighting use.", "manual_review": ["Confirm whether the client prefers TDOT/local road data over open data.", "Check that private roads are not treated as public access."]}, {"id": "runoff_dryness", "title": "Surface Runoff And Dryness Proxy", "status": "requires_modeled_layer", "source_mode": "method_slot_needs_hydrology_inputs", "story_section_ids": ["gis_method"], "data_inputs": [{"name": "Runoff or curve-number inputs", "source": "USDA curve number method, soil data, land cover, and local hydrology inputs"}], "layer_plan": ["Estimated runoff surface", "Higher dryness or runoff zones", "Study area boundary"], "caption": "Runoff is used as a proxy for areas where water may leave the surface quickly instead of remaining available to vegetation and soils.", "alt_text": "Map slot for surface runoff and dryness around Gatlinburg, intended to identify places where hydrology conditions may contribute to wildfire susceptibility.", "manual_review": ["Document every hydrology input before publication.", "Use careful language because this is a modeled proxy, not direct observed fire risk."]}, {"id": "evaporation_dryness", "title": "Evaporation And Dry-Fuel Potential", "status": "requires_verified_layer", "source_mode": "method_slot_needs_weather_or_climate_data", "story_section_ids": ["gis_method"], "data_inputs": [{"name": "Evaporation or evapotranspiration data", "source": "NOAA, local weather stations, or documented climate surface candidate source"}], "layer_plan": ["Evaporation or evapotranspiration surface", "Dryness interpretation categories", "Study area boundary"], "caption": "Evaporation is used as a dryness input because higher water loss can contribute to drier vegetation and fuels.", "alt_text": "Map slot showing estimated evaporation or dry-fuel potential around Gatlinburg, with higher values marking places that may dry faster during fire season.", "manual_review": ["Choose a defensible evaporation or evapotranspiration dataset.", "Avoid claiming direct ignition risk unless supported by the final data."]}, {"id": "combined_risk_index", "title": "Combined Wildfire Risk Index", "status": "demo_model_needs_final_weights", "source_mode": "modeled_overlay", "story_section_ids": ["risk_results"], "data_inputs": [{"name": "Weighted overlay inputs", "source": "Wind, fire density, road proximity, runoff, and evaporation inputs"}], "layer_plan": ["Weighted wildfire-risk index", "Low, medium, and high risk classes", "Study area boundary"], "caption": "Combined risk index created from the five mapped inputs; final weights should be documented before publication.", "alt_text": "Map showing a combined wildfire-risk index around Gatlinburg, with higher-risk areas concentrated near the forested edge and access corridors once the weighted model is finalized.", "manual_review": ["Document the weighting formula.", "Confirm the final map does not imply precise prediction beyond the input data."]}, {"id": "tank_recommendations", "title": "Recommended Rainwater Harvesting Tank Sites", "status": "demo_ready_with_proposed_points", "source_mode": "demo_proposed_points_needing_field_review", "story_section_ids": ["recommendation"], "data_inputs": [{"name": "Proposed tank site demo points", "path": "data/smokeywood/tank_sites.csv", "source": "Draft planning points for automation demo"}], "layer_plan": ["12 proposed tank sites", "Road access context", "Combined risk index underlay"], "caption": "Draft locations for 12 rainwater harvesting tanks that could support firefighting access and dry-season prevention.", "alt_text": "Map showing 12 proposed rainwater harvesting tank locations southeast of Dollywood and around Gatlinburg, forming a draft protective ring near high-risk and accessible areas.", "manual_review": ["Replace draft coordinates with final GIS-selected sites.", "Confirm access, ownership, grade, and environmental constraints before any recommendation is treated as real."]}], "sections": [{"id": "title", "heading": "The Smokeywood Initiative", "body": "This StoryMap draft introduces a wildfire prevention concept for the Gatlinburg and Dollywood tourism corridor. The goal is to show how map automation can turn a repeatable template into a project-specific story with maps, charts, narrative text, alt text, and review tasks already organized.", "map_ids": ["locator_context"], "accessibility_note": "Hero imagery should include short alt text that names Gatlinburg, Dollywood, and the surrounding mountain setting without overstating conditions shown in the image."}, {"id": "why_it_matters", "heading": "Why Wildfire Risk Matters Here", "body": "The Gatlinburg area combines steep terrain, forested land, heavy tourism activity, employee housing, lodging, roads, and major visitor destinations. The 2016 wildfire showed that a fast-moving fire can damage communities, interrupt tourism, and strain emergency response. This section frames the issue as a resilience and access problem, not only an environmental problem.", "map_ids": ["locator_context", "historical_wildfires"], "table_ids": ["wildfire_context_table"], "accessibility_note": "Use plain language for fire history and avoid relying only on red symbols to show severe impacts."}, {"id": "risk_over_time", "heading": "Risk Over Time", "body": "Drought and wind conditions shape how fire risk changes over time. The demo uses the report narrative with public-source placeholders so the final version can connect to NOAA drought indicators and verified fire-weather data before publication.", "map_ids": ["drought_trend", "wind_spread_risk"], "chart_ids": ["pdsi_trend_chart"], "accessibility_note": "The drought chart needs a text summary that explains whether values are above or below normal and what that means for fire risk."}, {"id": "gis_method", "heading": "GIS Method", "body": "The report evaluates five major risk inputs: wind speed, fire density, road proximity, surface runoff, and evaporation. In the reusable framework, each input is represented as a map slot with a source, status, caption, alt text, and manual review task.", "map_ids": ["road_access", "runoff_dryness", "evaporation_dryness"], "accessibility_note": "Each method map needs a short caption explaining the variable and a longer alt-text description for readers who cannot inspect the map visually."}, {"id": "risk_results", "heading": "Where Risk Concentrates", "body": "The combined risk index brings the GIS inputs together to show where wildfire risk and response constraints overlap. For the demo, the index is labeled as a modeled planning layer until every input is replaced with verified public or local data.", "map_ids": ["combined_risk_index"], "accessibility_note": "The combined index should use a color ramp with enough contrast and labels that explain low, medium, and high risk."}, {"id": "recommendation", "heading": "Recommended Tank Locations", "body": "The Smokeywood recommendation is to place 12 rainwater harvesting tanks in locations that can support suppression, irrigation, and emergency water access. The demo tank sites are draft planning points and must be replaced or confirmed before professional use.", "map_ids": ["tank_recommendations"], "table_ids": ["tank_site_table"], "accessibility_note": "Tank sites need clear labels, not just point colors, and the table must repeat the same information visible on the map."}, {"id": "economic_case", "heading": "The Economic Case For Prevention", "body": "Wildfire prevention can protect visitor activity, employee housing, lodging assets, local businesses, and insurance stability. The economic section explains why mitigation can be less costly than response and recovery.", "chart_ids": ["cost_comparison_chart"], "accessibility_note": "Any dollar estimates must be labeled as draft, estimated, or sourced, and chart values must also appear in text or table form."}, {"id": "accessibility_and_review", "heading": "Accessibility And Review", "body": "The final step is a human review pass. The automation prepares alt text, source notes, captions, and a checklist, but a person still needs to verify ADA compliance, data caveats, map readability, and final publishing settings.", "map_ids": [], "accessibility_note": "This section should state that automation supports ADA review but does not replace final compliance review."}], "sources": [{"source_id": "noaa_pdsi", "source_name": "NOAA Climate at a Glance PDSI", "source_type": "public data", "use_in_storymap": "Drought trend chart and drought-risk context", "publication_status": "Needed before publication", "notes": "Download Tennessee Climate Division 1 final values before presenting as verified data"}, {"source_id": "census_tiger", "source_name": "Census TIGERweb boundaries", "source_type": "public GIS", "use_in_storymap": "County and state context layers", "publication_status": "Ready for context", "notes": "Appropriate for county boundaries but not site-level ownership decisions"}, {"source_id": "nifc_fire", "source_name": "NIFC or USFS fire incident/perimeter data", "source_type": "public GIS", "use_in_storymap": "Historical wildfire map", "publication_status": "Needed before publication", "notes": "Use to replace draft fire-history rows and verify incident extents"}, {"source_id": "tdot_roads", "source_name": "TDOT or local road centerlines", "source_type": "public or local GIS", "use_in_storymap": "Road access and tank feasibility map", "publication_status": "Preferred before publication", "notes": "Use over open roads if available from client or agency"}, {"source_id": "usda_method", "source_name": "USDA curve number method and soil/land-cover inputs", "source_type": "method source", "use_in_storymap": "Surface runoff and dryness proxy", "publication_status": "Needed before publication", "notes": "Document all inputs if runoff layer is modeled"}, {"source_id": "report_pdf", "source_name": "Smokeywood draft report", "source_type": "local report", "use_in_storymap": "Narrative structure and draft recommendations", "publication_status": "Draft only", "notes": "Report includes AI-assisted/simulated figure content that must be labeled or replaced"}, {"source_id": "nps_chimney_tops", "source_name": "NPS Chimney Tops 2 Fire page", "source_type": "official web source", "use_in_storymap": "Fire history facts and visual media context", "publication_status": "Ready for cited context", "notes": "Official NPS page documents the 2016 fire summary and park-area burned acreage"}, {"source_id": "esri_storymaps_accessibility", "source_name": "Esri ArcGIS StoryMaps accessibility guidance", "source_type": "official documentation", "use_in_storymap": "StoryMap alt text and accessibility checklist reference", "publication_status": "Ready for workflow guidance", "notes": "Use for map alt text expectations and StoryMap accessibility review"}, {"source_id": "webaim_wave", "source_name": "WebAIM WAVE accessibility evaluation tool", "source_type": "online checker", "use_in_storymap": "External ADA review target", "publication_status": "Requires public URL or browser extension", "notes": "Use after publishing a reviewable URL or with the browser extension for local/private drafts"}]};
+    </script>
+    <script>
+      require([
+        "esri/WebMap",
+        "esri/Map",
+        "esri/views/MapView",
+        "esri/Graphic",
+        "esri/layers/GraphicsLayer",
+        "esri/layers/FeatureLayer",
+        "esri/widgets/Legend",
+        "esri/widgets/Expand",
+        "esri/widgets/Search",
+        "esri/widgets/Home",
+        "esri/widgets/LayerList",
+        "esri/geometry/Extent"
+      ], (WebMap, Map, MapView, Graphic, GraphicsLayer, FeatureLayer, Legend, Expand, Search, Home, LayerList, Extent) => {
+        const preview = window.SMOKEYWOOD_PREVIEW_DATA;
+        const mapStatus = document.getElementById("mapStatus");
+        const unifiedItemId = "";
+        const unifiedItemUrl = "https://www.arcgis.com/home/item.html?id=1f99eee9ad1c418483bf5e16909b8b5f";
+        let riskLayer;
+        let accessLayer;
+        let contextLayer;
+        let tankLayer;
+        let fireLayer;
+        let fallbackActivated = false;
+        let map = unifiedItemId ? new WebMap({ portalItem: { id: unifiedItemId } }) : createGeneratedMap();
+        const view = new MapView({
+          container: "viewDiv",
+          map,
+          center: [-83.49, 35.73],
+          zoom: 10,
+          padding: { left: 480, top: 24, right: 24, bottom: 24 },
+          constraints: { minZoom: 7, maxZoom: 17 },
+          popup: {
+            dockEnabled: true,
+            dockOptions: { buttonEnabled: true, breakpoint: false, position: "bottom-right" }
+          }
+        });
+        view.ui.move("zoom", "bottom-right");
+
+        view.when(() => {
+          const mapReady = unifiedItemId ? map.when() : Promise.resolve(map);
+          mapReady
+            .then(() => {
+              if (unifiedItemId) {
+                wirePublishedLayers();
+                mapStatus.innerHTML = `<strong>Unified ArcGIS Web Map loaded.</strong><br />All five planning layers are in one published map. <a href="${unifiedItemUrl}" target="_blank" rel="noreferrer">Open item details</a>.`;
+              }
+              addMapWidgets();
+              goToStudyArea();
+              setMode("overview");
+            })
+            .catch((error) => {
+              console.warn("Unified ArcGIS map failed to load; using generated local fallback.", error);
+              activateGeneratedFallback();
+            });
+        });
+
+        if (unifiedItemId) {
+          window.setTimeout(() => {
+            if (!tankLayer) activateGeneratedFallback();
+          }, 4200);
+        }
+
+        document.querySelectorAll(".mode-button").forEach((button) => {
+          button.addEventListener("click", () => setMode(button.dataset.mode));
+        });
+
+        function createGeneratedMap() {
+          const generatedMap = new Map({ basemap: "gray-vector" });
+          riskLayer = new GraphicsLayer({ title: "Draft wildfire risk surface", opacity: 0.88 });
+          accessLayer = new GraphicsLayer({ title: "Conceptual response access corridors" });
+          contextLayer = new GraphicsLayer({ title: "Key places and tourism anchors" });
+          generatedMap.addMany([riskLayer, accessLayer, contextLayer]);
+
+          riskLayer.addMany(riskGridGraphics(preview.riskGrid));
+          accessLayer.addMany([
+            lineGraphic("The Spur and Pigeon Forge access corridor", [[-83.57,35.79],[-83.55,35.75],[-83.52,35.72],[-83.50,35.71]], "#2f6f9f"),
+            lineGraphic("Park-edge access route concept", [[-83.55,35.70],[-83.50,35.68],[-83.46,35.67],[-83.41,35.66]], "#2f6f9f"),
+            lineGraphic("East-side staging corridor concept", [[-83.49,35.72],[-83.43,35.73],[-83.38,35.73],[-83.31,35.77]], "#2f6f9f")
+          ]);
+          contextLayer.addMany(placeGraphics().concat([
+            polygonGraphic("Dollywood and Pigeon Forge context corridor", [[[-83.61,35.74],[-83.49,35.75],[-83.45,35.83],[-83.58,35.84],[-83.64,35.79],[-83.61,35.74]]], [47,111,159,0.09], [47,111,159,0.45])
+          ]));
+
+          tankLayer = new FeatureLayer({
+            title: "Proposed rainwater harvesting tank sites",
+            source: tankGraphics(preview.tankSites),
+            objectIdField: "ObjectID",
+            geometryType: "point",
+            spatialReference: { wkid: 4326 },
+            fields: [
+              { name: "ObjectID", alias: "ObjectID", type: "oid" },
+              { name: "site_id", alias: "Site ID", type: "string" },
+              { name: "site_name", alias: "Site name", type: "string" },
+              { name: "priority", alias: "Priority", type: "string" },
+              { name: "risk_score", alias: "Risk score", type: "double" },
+              { name: "access_score", alias: "Access score", type: "double" },
+              { name: "suitability_score", alias: "Suitability score", type: "double" },
+              { name: "rationale", alias: "Rationale", type: "string" },
+              { name: "purpose", alias: "Purpose", type: "string" },
+              { name: "access_note", alias: "Access note", type: "string" },
+              { name: "review_status", alias: "Review status", type: "string" }
+            ],
+            renderer: {
+              type: "unique-value",
+              field: "priority",
+              defaultSymbol: siteSymbol("#6f629b", 11, "triangle"),
+              uniqueValueInfos: [
+                { value: "High", label: "High priority", symbol: siteSymbol("#d45b3f", 16, "circle") },
+                { value: "Medium", label: "Medium priority", symbol: siteSymbol("#2f6f9f", 13, "diamond") },
+                { value: "Low", label: "Low priority", symbol: siteSymbol("#6f629b", 11, "triangle") }
+              ]
+            },
+            labelingInfo: [{
+              labelExpressionInfo: { expression: "$feature.site_id" },
+              symbol: { type: "text", color: "#111815", haloColor: "#fffaf2", haloSize: 1.4, font: { family: "Avenir Next", size: 10, weight: "bold" } },
+              labelPlacement: "above-right"
+            }],
+            popupTemplate: {
+              title: "{site_id}: {site_name}",
+              content: [{
+                type: "fields",
+                fieldInfos: [
+                  { fieldName: "priority", label: "Priority" },
+                  { fieldName: "suitability_score", label: "Suitability score" },
+                  { fieldName: "risk_score", label: "Risk score" },
+                  { fieldName: "access_score", label: "Access score" },
+                  { fieldName: "rationale", label: "Rationale" },
+                  { fieldName: "purpose", label: "Purpose" },
+                  { fieldName: "review_status", label: "Review status" }
+                ]
+              }]
+            }
+          });
+
+          fireLayer = new FeatureLayer({
+            title: "Wildfire history context",
+            source: fireGraphics(preview.fireEvents),
+            objectIdField: "ObjectID",
+            geometryType: "point",
+            spatialReference: { wkid: 4326 },
+            fields: [
+              { name: "ObjectID", alias: "ObjectID", type: "oid" },
+              { name: "event_name", alias: "Event", type: "string" },
+              { name: "year", alias: "Year", type: "string" },
+              { name: "reported_acres", alias: "Reported acres", type: "string" },
+              { name: "verification_status", alias: "Verification", type: "string" }
+            ],
+            renderer: { type: "simple", symbol: { type: "simple-marker", style: "diamond", color: "#d39a3a", size: 11, outline: { color: "#fffaf2", width: 1.4 } } },
+            popupTemplate: { title: "{event_name}", content: "Year: {year}<br>Reported acres: {reported_acres}<br>Verification: {verification_status}" }
+          });
+
+          generatedMap.addMany([fireLayer, tankLayer]);
+          return generatedMap;
+        }
+
+        function activateGeneratedFallback() {
+          if (fallbackActivated) return;
+          fallbackActivated = true;
+          map = createGeneratedMap();
+          view.map = map;
+          addMapWidgets();
+          goToStudyArea();
+          setMode("overview");
+          mapStatus.innerHTML = `<strong>Generated fallback loaded.</strong><br />The published ArcGIS item may be private in this browser, so this preview is showing the same professional layer hierarchy from local generated data.`;
+        }
+
+        function wirePublishedLayers() {
+          const layers = map.layers.toArray();
+          riskLayer = findLayer(layers, "Draft wildfire risk surface");
+          accessLayer = findLayer(layers, "Conceptual response access corridors");
+          fireLayer = findLayer(layers, "Wildfire history context");
+          contextLayer = findLayer(layers, "Key places and tourism anchors");
+          tankLayer = findLayer(layers, "Proposed rainwater harvesting tank sites");
+        }
+
+        function findLayer(layers, title) {
+          return layers.find((layer) => layer.title === title || String(layer.title || "").includes(title)) || null;
+        }
+
+        function addMapWidgets() {
+          if (view.__smokeywoodWidgetsAdded) return;
+          view.__smokeywoodWidgetsAdded = true;
+          view.ui.add(new Home({ view }), "top-right");
+          view.ui.add(new Search({ view }), "top-right");
+          view.ui.add(new Expand({ view, content: new Legend({ view }), expanded: false, group: "top-right" }), "top-right");
+          view.ui.add(new Expand({ view, content: new LayerList({ view }), expanded: false, group: "top-right" }), "top-right");
+        }
+
+        function goToStudyArea() {
+          view.goTo({
+            target: new Extent({ xmin: -83.72, ymin: 35.58, xmax: -83.25, ymax: 35.9, spatialReference: { wkid: 4326 } }),
+            padding: { top: 54, left: 500, right: 42, bottom: 42 }
+          }).catch(() => {});
+        }
+
+        function setMode(mode) {
+          const states = {
+            overview: { risk: true, access: true, fire: true, tanks: true, context: true, text: "All layers are visible: tank recommendations lead, risk supports, and context stays quiet." },
+            tanks: { risk: true, access: true, fire: false, tanks: true, context: true, text: "Tank priority view keeps the recommended sites dominant while leaving risk and access visible for justification." },
+            risk: { risk: true, access: false, fire: false, tanks: false, context: true, text: "Risk surface view isolates the modeled planning surface. Final weights and public datasets still need review." },
+            access: { risk: false, access: true, fire: false, tanks: true, context: true, text: "Access plan view pairs corridors with tank locations so maintenance and response feasibility are readable." }
+          };
+          const state = states[mode] || states.overview;
+          setLayerVisible(riskLayer, state.risk);
+          setLayerVisible(accessLayer, state.access);
+          setLayerVisible(fireLayer, state.fire);
+          setLayerVisible(tankLayer, state.tanks);
+          setLayerVisible(contextLayer, state.context);
+          document.querySelectorAll(".mode-button").forEach((button) => {
+            button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
+          });
+          mapStatus.innerHTML = `<strong>${modeLabel(mode)} ready.</strong><br />${state.text}`;
+        }
+
+        function setLayerVisible(layer, visible) {
+          if (layer) layer.visible = visible;
+        }
+
+        function modeLabel(mode) {
+          return { overview: "All layers", risk: "Risk surface", access: "Access plan", tanks: "Tank priority" }[mode] || "All layers";
+        }
+
+        function siteSymbol(color, size, style = "circle") {
+          return { type: "simple-marker", style, color, size, outline: { color: "#fffaf2", width: 1.7 } };
+        }
+
+        function tankGraphics(rows) {
+          return rows.map((site, index) => new Graphic({
+            geometry: { type: "point", longitude: Number(site.longitude), latitude: Number(site.latitude) },
+            attributes: {
+              ObjectID: index + 1,
+              site_id: site.site_id,
+              site_name: site.site_name,
+              priority: site.priority,
+              risk_score: site.risk_score,
+              access_score: site.access_score,
+              suitability_score: site.suitability_score,
+              rationale: site.rationale,
+              purpose: site.purpose,
+              access_note: site.access_note,
+              review_status: site.review_status
+            }
+          }));
+        }
+
+        function fireGraphics(rows) {
+          return rows.map((event, index) => new Graphic({
+            geometry: { type: "point", longitude: Number(event.longitude), latitude: Number(event.latitude) },
+            attributes: {
+              ObjectID: index + 1,
+              event_name: event.event_name,
+              year: event.year,
+              reported_acres: event.reported_acres,
+              verification_status: event.verification_status
+            }
+          }));
+        }
+
+        function riskGridGraphics(collection) {
+          const features = (collection && collection.features) || [];
+          return features.map((feature) => {
+            const properties = feature.properties || {};
+            const score = Number(properties.combined_risk_score || 0);
+            const fill = score >= 74 ? [212, 91, 63, 0.26] : score >= 64 ? [211, 154, 58, 0.17] : [47, 116, 106, 0.07];
+            const outline = [17, 24, 21, 0.14];
+            return new Graphic({
+              geometry: { type: "polygon", rings: feature.geometry.coordinates[0], spatialReference: { wkid: 4326 } },
+              symbol: { type: "simple-fill", color: fill, outline: { color: outline, width: 0.25 } },
+              attributes: properties,
+              popupTemplate: {
+                title: `Risk cell ${properties.cell_id}`,
+                content: `Combined risk: ${properties.combined_risk_score}<br>Fire density: ${properties.fire_density_score}<br>Wind: ${properties.wind_score}<br>Road access: ${properties.road_access_score}<br>Runoff: ${properties.runoff_score}<br>Evaporation: ${properties.evaporation_score}`
+              }
+            });
+          });
+        }
+
+        function placeGraphics() {
+          const places = [
+            { name: "Gatlinburg", type: "City context", latitude: 35.7143, longitude: -83.5102 },
+            { name: "Pigeon Forge", type: "Tourism corridor", latitude: 35.7884, longitude: -83.5543 },
+            { name: "Dollywood", type: "Tourism asset context", latitude: 35.7947, longitude: -83.5305 },
+            { name: "Great Smoky Mountains", type: "Park context", latitude: 35.6118, longitude: -83.4895 }
+          ];
+          return places.map((place) => new Graphic({
+            geometry: { type: "point", longitude: place.longitude, latitude: place.latitude },
+            symbol: { type: "simple-marker", style: "square", color: "#18211f", size: 9, outline: { color: "#ffffff", width: 1.4 } },
+            attributes: place,
+            popupTemplate: { title: "{name}", content: "{type}" }
+          }));
+        }
+
+        function polygonGraphic(title, rings, color, outlineColor) {
+          return new Graphic({
+            geometry: { type: "polygon", rings, spatialReference: { wkid: 4326 } },
+            symbol: { type: "simple-fill", color, outline: { color: outlineColor, width: 1.2 } },
+            attributes: { title },
+            popupTemplate: { title, content: "Draft planning layer generated for StoryMap preview." }
+          });
+        }
+
+        function lineGraphic(title, paths, color) {
+          return new Graphic({
+            geometry: { type: "polyline", paths: [paths], spatialReference: { wkid: 4326 } },
+            symbol: { type: "simple-line", color, width: 3, style: "short-dot" },
+            attributes: { title },
+            popupTemplate: { title, content: "Conceptual access corridor for demo review." }
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

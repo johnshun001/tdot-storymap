@@ -1,0 +1,784 @@
+2026-05-28 13:24:45 [INFO] Starting TDOT StoryMap run for 1 county/counties.
+2026-05-28 13:24:45 [INFO] Data file: /Users/hunterjohnson/tdot_storymap/data/sample_counties.csv
+2026-05-28 13:24:45 [INFO] --skip-storymap set: ArcGIS login, Feature Layer refresh, maps, and StoryMaps are skipped.
+2026-05-28 13:24:46 [ERROR] Claude narrative generation failed for Bedford
+Traceback (most recent call last):
+  File "/Users/hunterjohnson/tdot_storymap/tdot_storymap/narrative.py", line 237, in generate_narrative
+    response = client.messages.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hunterjohnson/.pyenv/versions/3.11.9/lib/python3.11/site-packages/anthropic/_utils/_utils.py", line 275, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hunterjohnson/.pyenv/versions/3.11.9/lib/python3.11/site-packages/anthropic/resources/messages/messages.py", line 904, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/Users/hunterjohnson/.pyenv/versions/3.11.9/lib/python3.11/site-packages/anthropic/_base_client.py", line 1289, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hunterjohnson/.pyenv/versions/3.11.9/lib/python3.11/site-packages/anthropic/_base_client.py", line 966, in request
+    return self._request(
+           ^^^^^^^^^^^^^^
+  File "/Users/hunterjohnson/.pyenv/versions/3.11.9/lib/python3.11/site-packages/anthropic/_base_client.py", line 1070, in _request
+    raise self._make_status_error_from_response(err.response) from None
+anthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CbVSD28Z5tSxSDueqhs8s'}
+2026-05-28 13:24:46 [ERROR] Failed while processing Bedford. Continuing with the next county.
+Traceback (most recent call last):
+  File "/Users/hunterjohnson/tdot_storymap/main.py", line 132, in main
+    narrative_text = generate_narrative(
+                     ^^^^^^^^^^^^^^^^^^^
+  File "/Users/hunterjohnson/tdot_storymap/tdot_storymap/narrative.py", line 237, in generate_narrative
+    response = client.messages.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hunterjohnson/.pyenv/versions/3.11.9/lib/python3.11/site-packages/anthropic/_utils/_utils.py", line 275, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hunterjohnson/.pyenv/versions/3.11.9/lib/python3.11/site-packages/anthropic/resources/messages/messages.py", line 904, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/Users/hunterjohnson/.pyenv/versions/3.11.9/lib/python3.11/site-packages/anthropic/_base_client.py", line 1289, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hunterjohnson/.pyenv/versions/3.11.9/lib/python3.11/site-packages/anthropic/_base_client.py", line 966, in request
+    return self._request(
+           ^^^^^^^^^^^^^^
+  File "/Users/hunterjohnson/.pyenv/versions/3.11.9/lib/python3.11/site-packages/anthropic/_base_client.py", line 1070, in _request
+    raise self._make_status_error_from_response(err.response) from None
+anthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CbVSD28Z5tSxSDueqhs8s'}
+2026-05-28 13:24:46 [INFO] Final summary: succeeded=0 skipped=0 failed=1
+2026-05-28 13:24:46 [ERROR] Failed counties: Bedford
+2026-05-28 13:24:46 [INFO] Starting TDOT StoryMap run for 1 county/counties.
+2026-05-28 13:24:46 [INFO] Data file: /Users/hunterjohnson/tdot_storymap/data/sample_counties.csv
+2026-05-28 13:24:48 [INFO] Starting TDOT StoryMap run for 3 county/counties.
+2026-05-28 13:24:48 [INFO] Data file: /Users/hunterjohnson/tdot_storymap/data/sample_counties.csv
+2026-05-28 13:24:49 [INFO] Starting TDOT StoryMap run for 3 county/counties.
+2026-05-28 13:24:49 [INFO] Data file: /Users/hunterjohnson/tdot_storymap/data/sample_counties.csv
+2026-05-28 13:27:16 [INFO] Starting TDOT StoryMap run for 1 county/counties.
+2026-05-28 13:27:16 [INFO] Data file: /Users/hunterjohnson/tdot_storymap/data/sample_counties.csv
+2026-05-28 13:27:16 [INFO] --skip-storymap set: ArcGIS login, Feature Layer refresh, maps, and StoryMaps are skipped.
+2026-05-28 13:27:17 [ERROR] Claude narrative generation failed for Bedford
+Traceback (most recent call last):
+  File "/Users/hunterjohnson/tdot_storymap/tdot_storymap/narrative.py", line 237, in generate_narrative
+    response = client.messages.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hunterjohnson/.pyenv/versions/3.11.9/lib/python3.11/site-packages/anthropic/_utils/_utils.py", line 275, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hunterjohnson/.pyenv/versions/3.11.9/lib/python3.11/site-packages/anthropic/resources/messages/messages.py", line 904, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/Users/hunterjohnson/.pyenv/versions/3.11.9/lib/python3.11/site-packages/anthropic/_base_client.py", line 1289, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hunterjohnson/.pyenv/versions/3.11.9/lib/python3.11/site-packages/anthropic/_base_client.py", line 966, in request
+    return self._request(
+           ^^^^^^^^^^^^^^
+  File "/Users/hunterjohnson/.pyenv/versions/3.11.9/lib/python3.11/site-packages/anthropic/_base_client.py", line 1070, in _request
+    raise self._make_status_error_from_response(err.response) from None
+anthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CbVSQ8LRd5dGMmpHFaNu1'}
+2026-05-28 13:27:17 [ERROR] Failed while processing Bedford. Continuing with the next county.
+Traceback (most recent call last):
+  File "/Users/hunterjohnson/tdot_storymap/main.py", line 132, in main
+    narrative_text = generate_narrative(
+                     ^^^^^^^^^^^^^^^^^^^
+  File "/Users/hunterjohnson/tdot_storymap/tdot_storymap/narrative.py", line 237, in generate_narrative
+    response = client.messages.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hunterjohnson/.pyenv/versions/3.11.9/lib/python3.11/site-packages/anthropic/_utils/_utils.py", line 275, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hunterjohnson/.pyenv/versions/3.11.9/lib/python3.11/site-packages/anthropic/resources/messages/messages.py", line 904, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/Users/hunterjohnson/.pyenv/versions/3.11.9/lib/python3.11/site-packages/anthropic/_base_client.py", line 1289, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hunterjohnson/.pyenv/versions/3.11.9/lib/python3.11/site-packages/anthropic/_base_client.py", line 966, in request
+    return self._request(
+           ^^^^^^^^^^^^^^
+  File "/Users/hunterjohnson/.pyenv/versions/3.11.9/lib/python3.11/site-packages/anthropic/_base_client.py", line 1070, in _request
+    raise self._make_status_error_from_response(err.response) from None
+anthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CbVSQ8LRd5dGMmpHFaNu1'}
+2026-05-28 13:27:17 [INFO] Final summary: succeeded=0 skipped=0 failed=1
+2026-05-28 13:27:17 [ERROR] Failed counties: Bedford
+2026-05-28 13:38:50 [INFO] Starting TDOT StoryMap run for 1 county/counties.
+2026-05-28 13:38:50 [INFO] Data file: /Users/hunterjohnson/tdot_storymap/data/sample_counties.csv
+2026-05-28 13:38:50 [INFO] --skip-storymap set: ArcGIS login, Feature Layer refresh, maps, and StoryMaps are skipped.
+2026-05-28 13:38:50 [INFO] Saved local draft narrative for Bedford: /Users/hunterjohnson/tdot_storymap/output/narratives/Bedford.txt
+2026-05-28 13:38:50 [INFO] Final summary: succeeded=1 skipped=0 failed=0
+2026-05-28 13:38:50 [INFO] Succeeded counties: Bedford
+2026-05-28 13:51:25 [INFO] Starting TDOT StoryMap run for 1 county/counties.
+2026-05-28 13:51:25 [INFO] Data file: /Users/hunterjohnson/tdot_storymap/data/sample_counties.csv
+2026-05-28 13:51:25 [INFO] --skip-storymap set: ArcGIS login, Feature Layer refresh, maps, and StoryMaps are skipped.
+2026-05-28 13:51:43 [INFO] Claude usage: input=200 output=660 cache_read=0 cache_created=1237
+2026-05-28 13:51:43 [INFO] Saved narrative for Bedford: /Users/hunterjohnson/tdot_storymap/output/narratives/Bedford.txt
+2026-05-28 13:51:43 [INFO] Final summary: succeeded=1 skipped=0 failed=0
+2026-05-28 13:51:43 [INFO] Succeeded counties: Bedford
+2026-05-28 13:51:56 [INFO] Starting TDOT StoryMap run for 3 county/counties.
+2026-05-28 13:51:56 [INFO] Data file: /Users/hunterjohnson/tdot_storymap/data/sample_counties.csv
+2026-05-28 13:51:56 [INFO] --skip-storymap set: ArcGIS login, Feature Layer refresh, maps, and StoryMaps are skipped.
+2026-05-28 13:51:56 [INFO] Skipping Bedford: outputs already exist. Use --force to rebuild.
+2026-05-28 13:52:12 [INFO] Claude usage: input=202 output=614 cache_read=1237 cache_created=0
+2026-05-28 13:52:12 [INFO] Saved narrative for Hickman: /Users/hunterjohnson/tdot_storymap/output/narratives/Hickman.txt
+2026-05-28 13:52:32 [INFO] Claude usage: input=197 output=722 cache_read=1237 cache_created=0
+2026-05-28 13:52:32 [INFO] Saved narrative for Van Buren: /Users/hunterjohnson/tdot_storymap/output/narratives/Van_Buren.txt
+2026-05-28 13:52:32 [INFO] Final summary: succeeded=2 skipped=1 failed=0
+2026-05-28 13:52:32 [INFO] Skipped counties: Bedford
+2026-05-28 13:52:32 [INFO] Succeeded counties: Hickman, Van Buren
+2026-05-28 14:12:06 [INFO] Starting TDOT StoryMap run for 1 county/counties.
+2026-05-28 14:12:06 [INFO] Data file: /Users/hunterjohnson/tdot_storymap/data/sample_counties.csv
+2026-05-28 14:12:07 [INFO] Connected to ArcGIS Online at https://www.arcgis.com as johnshun
+2026-05-28 14:12:07 [INFO] --skip-data-refresh set: hosted Feature Layer overwrite is skipped.
+2026-05-28 14:12:08 [INFO] Reusing existing narrative for Bedford: /Users/hunterjohnson/tdot_storymap/output/narratives/Bedford.txt
+2026-05-28 14:12:08 [WARNING] template.copy_item failed for County_Profile_Bedford (Item.copy_item() got an unexpected keyword argument 'snippet'); trying clone_items.
+2026-05-28 14:12:12 [INFO] Created web map item County_Profile_Bedford (68f6de439dcc43da9c84165d229bb31d).
+2026-05-28 14:12:13 [INFO] Boundary query matched Bedford with where=GEOID = '47003'
+2026-05-28 14:12:13 [WARNING] Layer transportation is still a placeholder; skipping.
+2026-05-28 14:12:13 [WARNING] Layer demographic is still a placeholder; skipping.
+2026-05-28 14:12:13 [WARNING] Layer land_use is still a placeholder; skipping.
+2026-05-28 14:12:14 [INFO] Saved web map County_Profile_Bedford with county extent.
+2026-05-28 14:12:14 [WARNING] template.copy_item failed for County_Profile_Bedford (Item.copy_item() got an unexpected keyword argument 'snippet'); trying clone_items.
+2026-05-28 14:12:21 [INFO] Created StoryMap item County_Profile_Bedford (8d48633de8294a63a8c4f139fdb7efee).
+2026-05-28 14:12:21 [WARNING] StoryMap item 8d48633de8294a63a8c4f139fdb7efee returned no editable JSON data. Manual StoryMap touch-up may be required.
+2026-05-28 14:12:23 [WARNING] StoryMap API save was not available for County_Profile_Bedford ('id'). Review the item manually.
+2026-05-28 14:12:23 [INFO] StoryMap replacements for Bedford: placeholders=0 webmap_refs=0
+2026-05-28 14:12:23 [WARNING] No embedded web map reference was replaced for Bedford. The template may need a {{WEBMAP_ITEM_ID}} placeholder or manual map swap.
+2026-05-28 14:12:23 [INFO] Finished Bedford: web map=68f6de439dcc43da9c84165d229bb31d StoryMap=8d48633de8294a63a8c4f139fdb7efee
+2026-05-28 14:12:23 [INFO] Final summary: succeeded=1 skipped=0 failed=0
+2026-05-28 14:12:23 [INFO] Succeeded counties: Bedford
+2026-05-28 14:13:04 [INFO] Starting TDOT StoryMap run for 1 county/counties.
+2026-05-28 14:13:04 [INFO] Data file: /Users/hunterjohnson/tdot_storymap/data/sample_counties.csv
+2026-05-28 14:13:06 [INFO] Connected to ArcGIS Online at https://www.arcgis.com as johnshun
+2026-05-28 14:13:06 [INFO] --skip-data-refresh set: hosted Feature Layer overwrite is skipped.
+2026-05-28 14:13:06 [INFO] Reusing existing narrative for Hickman: /Users/hunterjohnson/tdot_storymap/output/narratives/Hickman.txt
+2026-05-28 14:13:08 [INFO] Created web map item County_Profile_Hickman (fb4b61f8dc044f8a81af92cdfa88d0e7).
+2026-05-28 14:13:09 [INFO] Boundary query matched Hickman with where=GEOID = '47081'
+2026-05-28 14:13:09 [WARNING] Layer transportation is still a placeholder; skipping.
+2026-05-28 14:13:09 [WARNING] Layer demographic is still a placeholder; skipping.
+2026-05-28 14:13:09 [WARNING] Layer land_use is still a placeholder; skipping.
+2026-05-28 14:13:10 [INFO] Saved web map County_Profile_Hickman with county extent.
+2026-05-28 14:13:13 [INFO] Created StoryMap item County_Profile_Hickman (8d2a31b508d84515bb17239f605361d9).
+2026-05-28 14:13:13 [WARNING] StoryMap item 8d2a31b508d84515bb17239f605361d9 returned no editable JSON data. Manual StoryMap touch-up may be required.
+2026-05-28 14:13:14 [WARNING] StoryMap API save was not available for County_Profile_Hickman ({"error":{"code":404,"message":"Resource does not exist or is inaccessible.","details":[]}}). Review the item manually.
+2026-05-28 14:13:14 [INFO] StoryMap replacements for Hickman: placeholders=0 webmap_refs=0
+2026-05-28 14:13:14 [WARNING] No embedded web map reference was replaced for Hickman. The template may need a {{WEBMAP_ITEM_ID}} placeholder or manual map swap.
+2026-05-28 14:13:14 [INFO] Finished Hickman: web map=fb4b61f8dc044f8a81af92cdfa88d0e7 StoryMap=8d2a31b508d84515bb17239f605361d9
+2026-05-28 14:13:14 [INFO] Final summary: succeeded=1 skipped=0 failed=0
+2026-05-28 14:13:14 [INFO] Succeeded counties: Hickman
+2026-05-28 14:13:20 [INFO] Starting TDOT StoryMap run for 3 county/counties.
+2026-05-28 14:13:20 [INFO] Data file: /Users/hunterjohnson/tdot_storymap/data/sample_counties.csv
+2026-05-28 14:13:21 [INFO] Connected to ArcGIS Online at https://www.arcgis.com as johnshun
+2026-05-28 14:13:21 [INFO] --skip-data-refresh set: hosted Feature Layer overwrite is skipped.
+2026-05-28 14:13:21 [INFO] Skipping Bedford: outputs already exist. Use --force to rebuild.
+2026-05-28 14:13:22 [INFO] Skipping Hickman: outputs already exist. Use --force to rebuild.
+2026-05-28 14:13:22 [INFO] Reusing existing narrative for Van Buren: /Users/hunterjohnson/tdot_storymap/output/narratives/Van_Buren.txt
+2026-05-28 14:13:24 [INFO] Created web map item County_Profile_Van_Buren (f63a7d8959f347949242ef74f816224a).
+2026-05-28 14:13:24 [INFO] Boundary query matched Van Buren with where=GEOID = '47175'
+2026-05-28 14:13:25 [WARNING] Layer transportation is still a placeholder; skipping.
+2026-05-28 14:13:25 [WARNING] Layer demographic is still a placeholder; skipping.
+2026-05-28 14:13:25 [WARNING] Layer land_use is still a placeholder; skipping.
+2026-05-28 14:13:26 [INFO] Saved web map County_Profile_Van_Buren with county extent.
+2026-05-28 14:13:28 [INFO] Created StoryMap item County_Profile_Van_Buren (2ca754932d8342f998eac92ef072823b).
+2026-05-28 14:13:28 [WARNING] StoryMap item 2ca754932d8342f998eac92ef072823b returned no editable JSON data. Manual StoryMap touch-up may be required.
+2026-05-28 14:13:30 [WARNING] StoryMap API save was not available for County_Profile_Van_Buren ({"error":{"code":404,"message":"Resource does not exist or is inaccessible.","details":[]}}). Review the item manually.
+2026-05-28 14:13:30 [INFO] StoryMap replacements for Van Buren: placeholders=0 webmap_refs=0
+2026-05-28 14:13:30 [WARNING] No embedded web map reference was replaced for Van Buren. The template may need a {{WEBMAP_ITEM_ID}} placeholder or manual map swap.
+2026-05-28 14:13:30 [INFO] Finished Van Buren: web map=f63a7d8959f347949242ef74f816224a StoryMap=2ca754932d8342f998eac92ef072823b
+2026-05-28 14:13:30 [INFO] Final summary: succeeded=1 skipped=2 failed=0
+2026-05-28 14:13:30 [INFO] Skipped counties: Bedford, Hickman
+2026-05-28 14:13:30 [INFO] Succeeded counties: Van Buren
+2026-05-28 14:14:28 [INFO] Starting TDOT StoryMap run for 3 county/counties.
+2026-05-28 14:14:28 [INFO] Data file: /Users/hunterjohnson/tdot_storymap/data/sample_counties.csv
+2026-05-28 14:14:30 [INFO] Connected to ArcGIS Online at https://www.arcgis.com as johnshun
+2026-05-28 14:14:30 [INFO] --skip-data-refresh set: hosted Feature Layer overwrite is skipped.
+2026-05-28 14:14:30 [INFO] Skipping Bedford: outputs already exist. Use --force to rebuild.
+2026-05-28 14:14:30 [INFO] Skipping Hickman: outputs already exist. Use --force to rebuild.
+2026-05-28 14:14:30 [INFO] Skipping Van Buren: outputs already exist. Use --force to rebuild.
+2026-05-28 14:14:30 [INFO] Final summary: succeeded=0 skipped=3 failed=0
+2026-05-28 14:14:30 [INFO] Skipped counties: Bedford, Hickman, Van Buren
+2026-05-28 14:40:06 [INFO] Starting TDOT StoryMap run for 1 county/counties.
+2026-05-28 14:40:06 [INFO] Data file: /Users/hunterjohnson/tdot_storymap/data/sample_counties.csv
+2026-05-28 15:03:44 [INFO] Connected to ArcGIS Online at https://www.arcgis.com as johnshun
+2026-05-28 15:03:44 [INFO] Updating existing web map item in place because --force was used: 68f6de439dcc43da9c84165d229bb31d
+2026-05-28 15:03:45 [INFO] Boundary query matched Bedford with where=GEOID = '47003'
+2026-05-28 15:03:45 [WARNING] Layer transportation is still a placeholder; skipping.
+2026-05-28 15:03:45 [WARNING] Layer demographic is still a placeholder; skipping.
+2026-05-28 15:03:45 [WARNING] Layer land_use is still a placeholder; skipping.
+2026-05-28 15:03:45 [INFO] Added ArcGIS county boundary controls for Bedford.
+2026-05-28 15:03:47 [INFO] Saved web map County_Profile_Bedford with county extent.
+2026-05-28 15:03:47 [INFO] Updating existing web map item in place because --force was used: fb4b61f8dc044f8a81af92cdfa88d0e7
+2026-05-28 15:03:48 [INFO] Boundary query matched Hickman with where=GEOID = '47081'
+2026-05-28 15:03:48 [WARNING] Layer transportation is still a placeholder; skipping.
+2026-05-28 15:03:48 [WARNING] Layer demographic is still a placeholder; skipping.
+2026-05-28 15:03:48 [WARNING] Layer land_use is still a placeholder; skipping.
+2026-05-28 15:03:48 [INFO] Added ArcGIS county boundary controls for Hickman.
+2026-05-28 15:03:50 [INFO] Saved web map County_Profile_Hickman with county extent.
+2026-05-28 15:03:50 [INFO] Updating existing web map item in place because --force was used: f63a7d8959f347949242ef74f816224a
+2026-05-28 15:03:50 [INFO] Boundary query matched Van Buren with where=GEOID = '47175'
+2026-05-28 15:03:50 [WARNING] Layer transportation is still a placeholder; skipping.
+2026-05-28 15:03:50 [WARNING] Layer demographic is still a placeholder; skipping.
+2026-05-28 15:03:50 [WARNING] Layer land_use is still a placeholder; skipping.
+2026-05-28 15:03:50 [INFO] Added ArcGIS county boundary controls for Van Buren.
+2026-05-28 15:03:53 [INFO] Saved web map County_Profile_Van_Buren with county extent.
+2026-05-29 15:00:21 [INFO] Starting TDOT StoryMap run for 95 county/counties.
+2026-05-29 15:00:21 [INFO] Data file: /Users/hunterjohnson/tdot_storymap/data/tennessee_counties.csv
+2026-05-29 15:00:21 [INFO] --skip-storymap set: ArcGIS login, Feature Layer refresh, maps, and StoryMaps are skipped.
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Anderson: /Users/hunterjohnson/tdot_storymap/output/narratives/Anderson.txt
+2026-05-29 15:00:21 [INFO] Skipping Bedford: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Benton: /Users/hunterjohnson/tdot_storymap/output/narratives/Benton.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Bledsoe: /Users/hunterjohnson/tdot_storymap/output/narratives/Bledsoe.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Blount: /Users/hunterjohnson/tdot_storymap/output/narratives/Blount.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Bradley: /Users/hunterjohnson/tdot_storymap/output/narratives/Bradley.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Campbell: /Users/hunterjohnson/tdot_storymap/output/narratives/Campbell.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Cannon: /Users/hunterjohnson/tdot_storymap/output/narratives/Cannon.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Carroll: /Users/hunterjohnson/tdot_storymap/output/narratives/Carroll.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Carter: /Users/hunterjohnson/tdot_storymap/output/narratives/Carter.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Cheatham: /Users/hunterjohnson/tdot_storymap/output/narratives/Cheatham.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Chester: /Users/hunterjohnson/tdot_storymap/output/narratives/Chester.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Claiborne: /Users/hunterjohnson/tdot_storymap/output/narratives/Claiborne.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Clay: /Users/hunterjohnson/tdot_storymap/output/narratives/Clay.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Cocke: /Users/hunterjohnson/tdot_storymap/output/narratives/Cocke.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Coffee: /Users/hunterjohnson/tdot_storymap/output/narratives/Coffee.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Crockett: /Users/hunterjohnson/tdot_storymap/output/narratives/Crockett.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Cumberland: /Users/hunterjohnson/tdot_storymap/output/narratives/Cumberland.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Davidson: /Users/hunterjohnson/tdot_storymap/output/narratives/Davidson.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Dekalb: /Users/hunterjohnson/tdot_storymap/output/narratives/Dekalb.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Decatur: /Users/hunterjohnson/tdot_storymap/output/narratives/Decatur.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Dickson: /Users/hunterjohnson/tdot_storymap/output/narratives/Dickson.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Dyer: /Users/hunterjohnson/tdot_storymap/output/narratives/Dyer.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Fayette: /Users/hunterjohnson/tdot_storymap/output/narratives/Fayette.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Fentress: /Users/hunterjohnson/tdot_storymap/output/narratives/Fentress.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Franklin: /Users/hunterjohnson/tdot_storymap/output/narratives/Franklin.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Gibson: /Users/hunterjohnson/tdot_storymap/output/narratives/Gibson.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Giles: /Users/hunterjohnson/tdot_storymap/output/narratives/Giles.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Grainger: /Users/hunterjohnson/tdot_storymap/output/narratives/Grainger.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Greene: /Users/hunterjohnson/tdot_storymap/output/narratives/Greene.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Grundy: /Users/hunterjohnson/tdot_storymap/output/narratives/Grundy.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Hamblen: /Users/hunterjohnson/tdot_storymap/output/narratives/Hamblen.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Hamilton: /Users/hunterjohnson/tdot_storymap/output/narratives/Hamilton.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Hancock: /Users/hunterjohnson/tdot_storymap/output/narratives/Hancock.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Hardeman: /Users/hunterjohnson/tdot_storymap/output/narratives/Hardeman.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Hardin: /Users/hunterjohnson/tdot_storymap/output/narratives/Hardin.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Hawkins: /Users/hunterjohnson/tdot_storymap/output/narratives/Hawkins.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Haywood: /Users/hunterjohnson/tdot_storymap/output/narratives/Haywood.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Henderson: /Users/hunterjohnson/tdot_storymap/output/narratives/Henderson.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Henry: /Users/hunterjohnson/tdot_storymap/output/narratives/Henry.txt
+2026-05-29 15:00:21 [INFO] Skipping Hickman: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Houston: /Users/hunterjohnson/tdot_storymap/output/narratives/Houston.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Humphreys: /Users/hunterjohnson/tdot_storymap/output/narratives/Humphreys.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Jackson: /Users/hunterjohnson/tdot_storymap/output/narratives/Jackson.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Jefferson: /Users/hunterjohnson/tdot_storymap/output/narratives/Jefferson.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Johnson: /Users/hunterjohnson/tdot_storymap/output/narratives/Johnson.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Knox: /Users/hunterjohnson/tdot_storymap/output/narratives/Knox.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Lake: /Users/hunterjohnson/tdot_storymap/output/narratives/Lake.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Lauderdale: /Users/hunterjohnson/tdot_storymap/output/narratives/Lauderdale.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Lawrence: /Users/hunterjohnson/tdot_storymap/output/narratives/Lawrence.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Lewis: /Users/hunterjohnson/tdot_storymap/output/narratives/Lewis.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Lincoln: /Users/hunterjohnson/tdot_storymap/output/narratives/Lincoln.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Loudon: /Users/hunterjohnson/tdot_storymap/output/narratives/Loudon.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Macon: /Users/hunterjohnson/tdot_storymap/output/narratives/Macon.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Madison: /Users/hunterjohnson/tdot_storymap/output/narratives/Madison.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Marion: /Users/hunterjohnson/tdot_storymap/output/narratives/Marion.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Marshall: /Users/hunterjohnson/tdot_storymap/output/narratives/Marshall.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Maury: /Users/hunterjohnson/tdot_storymap/output/narratives/Maury.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Mcminn: /Users/hunterjohnson/tdot_storymap/output/narratives/Mcminn.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Mcnairy: /Users/hunterjohnson/tdot_storymap/output/narratives/Mcnairy.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Meigs: /Users/hunterjohnson/tdot_storymap/output/narratives/Meigs.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Monroe: /Users/hunterjohnson/tdot_storymap/output/narratives/Monroe.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Montgomery: /Users/hunterjohnson/tdot_storymap/output/narratives/Montgomery.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Moore: /Users/hunterjohnson/tdot_storymap/output/narratives/Moore.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Morgan: /Users/hunterjohnson/tdot_storymap/output/narratives/Morgan.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Obion: /Users/hunterjohnson/tdot_storymap/output/narratives/Obion.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Overton: /Users/hunterjohnson/tdot_storymap/output/narratives/Overton.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Perry: /Users/hunterjohnson/tdot_storymap/output/narratives/Perry.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Pickett: /Users/hunterjohnson/tdot_storymap/output/narratives/Pickett.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Polk: /Users/hunterjohnson/tdot_storymap/output/narratives/Polk.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Putnam: /Users/hunterjohnson/tdot_storymap/output/narratives/Putnam.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Rhea: /Users/hunterjohnson/tdot_storymap/output/narratives/Rhea.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Roane: /Users/hunterjohnson/tdot_storymap/output/narratives/Roane.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Robertson: /Users/hunterjohnson/tdot_storymap/output/narratives/Robertson.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Rutherford: /Users/hunterjohnson/tdot_storymap/output/narratives/Rutherford.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Scott: /Users/hunterjohnson/tdot_storymap/output/narratives/Scott.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Sequatchie: /Users/hunterjohnson/tdot_storymap/output/narratives/Sequatchie.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Sevier: /Users/hunterjohnson/tdot_storymap/output/narratives/Sevier.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Shelby: /Users/hunterjohnson/tdot_storymap/output/narratives/Shelby.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Smith: /Users/hunterjohnson/tdot_storymap/output/narratives/Smith.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Stewart: /Users/hunterjohnson/tdot_storymap/output/narratives/Stewart.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Sullivan: /Users/hunterjohnson/tdot_storymap/output/narratives/Sullivan.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Sumner: /Users/hunterjohnson/tdot_storymap/output/narratives/Sumner.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Tipton: /Users/hunterjohnson/tdot_storymap/output/narratives/Tipton.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Trousdale: /Users/hunterjohnson/tdot_storymap/output/narratives/Trousdale.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Unicoi: /Users/hunterjohnson/tdot_storymap/output/narratives/Unicoi.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Union: /Users/hunterjohnson/tdot_storymap/output/narratives/Union.txt
+2026-05-29 15:00:21 [INFO] Skipping Van Buren: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Warren: /Users/hunterjohnson/tdot_storymap/output/narratives/Warren.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Washington: /Users/hunterjohnson/tdot_storymap/output/narratives/Washington.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Wayne: /Users/hunterjohnson/tdot_storymap/output/narratives/Wayne.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Weakley: /Users/hunterjohnson/tdot_storymap/output/narratives/Weakley.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for White: /Users/hunterjohnson/tdot_storymap/output/narratives/White.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Williamson: /Users/hunterjohnson/tdot_storymap/output/narratives/Williamson.txt
+2026-05-29 15:00:21 [INFO] Saved local draft narrative for Wilson: /Users/hunterjohnson/tdot_storymap/output/narratives/Wilson.txt
+2026-05-29 15:00:21 [INFO] Final summary: succeeded=92 skipped=3 failed=0
+2026-05-29 15:00:21 [INFO] Skipped counties: Bedford, Hickman, Van Buren
+2026-05-29 15:00:21 [INFO] Succeeded counties: Anderson, Benton, Bledsoe, Blount, Bradley, Campbell, Cannon, Carroll, Carter, Cheatham, Chester, Claiborne, Clay, Cocke, Coffee, Crockett, Cumberland, Davidson, Dekalb, Decatur, Dickson, Dyer, Fayette, Fentress, Franklin, Gibson, Giles, Grainger, Greene, Grundy, Hamblen, Hamilton, Hancock, Hardeman, Hardin, Hawkins, Haywood, Henderson, Henry, Houston, Humphreys, Jackson, Jefferson, Johnson, Knox, Lake, Lauderdale, Lawrence, Lewis, Lincoln, Loudon, Macon, Madison, Marion, Marshall, Maury, Mcminn, Mcnairy, Meigs, Monroe, Montgomery, Moore, Morgan, Obion, Overton, Perry, Pickett, Polk, Putnam, Rhea, Roane, Robertson, Rutherford, Scott, Sequatchie, Sevier, Shelby, Smith, Stewart, Sullivan, Sumner, Tipton, Trousdale, Unicoi, Union, Warren, Washington, Wayne, Weakley, White, Williamson, Wilson
+2026-05-29 15:00:49 [INFO] Starting TDOT StoryMap run for 95 county/counties.
+2026-05-29 15:00:49 [INFO] Data file: /Users/hunterjohnson/tdot_storymap/data/tennessee_counties.csv
+2026-05-29 15:00:49 [INFO] --skip-storymap set: ArcGIS login, Feature Layer refresh, maps, and StoryMaps are skipped.
+2026-05-29 15:00:49 [INFO] Skipping Anderson: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Bedford: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Benton: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Bledsoe: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Blount: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Bradley: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Campbell: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Cannon: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Carroll: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Carter: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Cheatham: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Chester: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Claiborne: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Clay: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Cocke: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Coffee: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Crockett: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Cumberland: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Davidson: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Saved local draft narrative for DeKalb: /Users/hunterjohnson/tdot_storymap/output/narratives/DeKalb.txt
+2026-05-29 15:00:49 [INFO] Skipping Decatur: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Dickson: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Dyer: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Fayette: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Fentress: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Franklin: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Gibson: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Giles: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Grainger: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Greene: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Grundy: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Hamblen: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Hamilton: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Hancock: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Hardeman: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Hardin: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Hawkins: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Haywood: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Henderson: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Henry: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Hickman: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Houston: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Humphreys: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Jackson: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Jefferson: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Johnson: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Knox: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Lake: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Lauderdale: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Lawrence: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Lewis: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Lincoln: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Loudon: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Macon: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Madison: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Marion: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Marshall: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Maury: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Saved local draft narrative for McMinn: /Users/hunterjohnson/tdot_storymap/output/narratives/McMinn.txt
+2026-05-29 15:00:49 [INFO] Saved local draft narrative for McNairy: /Users/hunterjohnson/tdot_storymap/output/narratives/McNairy.txt
+2026-05-29 15:00:49 [INFO] Skipping Meigs: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Monroe: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Montgomery: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Moore: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Morgan: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Obion: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Overton: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Perry: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Pickett: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Polk: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Putnam: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Rhea: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Roane: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Robertson: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Rutherford: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Scott: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Sequatchie: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Sevier: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Shelby: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Smith: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Stewart: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Sullivan: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Sumner: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Tipton: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Trousdale: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Unicoi: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Union: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Van Buren: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Warren: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Washington: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Wayne: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Weakley: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping White: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Williamson: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Skipping Wilson: outputs already exist. Use --force to rebuild.
+2026-05-29 15:00:49 [INFO] Final summary: succeeded=3 skipped=92 failed=0
+2026-05-29 15:00:49 [INFO] Skipped counties: Anderson, Bedford, Benton, Bledsoe, Blount, Bradley, Campbell, Cannon, Carroll, Carter, Cheatham, Chester, Claiborne, Clay, Cocke, Coffee, Crockett, Cumberland, Davidson, Decatur, Dickson, Dyer, Fayette, Fentress, Franklin, Gibson, Giles, Grainger, Greene, Grundy, Hamblen, Hamilton, Hancock, Hardeman, Hardin, Hawkins, Haywood, Henderson, Henry, Hickman, Houston, Humphreys, Jackson, Jefferson, Johnson, Knox, Lake, Lauderdale, Lawrence, Lewis, Lincoln, Loudon, Macon, Madison, Marion, Marshall, Maury, Meigs, Monroe, Montgomery, Moore, Morgan, Obion, Overton, Perry, Pickett, Polk, Putnam, Rhea, Roane, Robertson, Rutherford, Scott, Sequatchie, Sevier, Shelby, Smith, Stewart, Sullivan, Sumner, Tipton, Trousdale, Unicoi, Union, Van Buren, Warren, Washington, Wayne, Weakley, White, Williamson, Wilson
+2026-05-29 15:00:49 [INFO] Succeeded counties: DeKalb, McMinn, McNairy
+2026-05-29 15:05:15 [INFO] Starting TDOT StoryMap run for 95 county/counties.
+2026-05-29 15:05:15 [INFO] Data file: /Users/hunterjohnson/tdot_storymap/data/tennessee_counties.csv
+2026-05-29 15:05:15 [INFO] --skip-storymap set: ArcGIS login, Feature Layer refresh, maps, and StoryMaps are skipped.
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Anderson: /Users/hunterjohnson/tdot_storymap/output/narratives/Anderson.txt
+2026-05-29 15:05:15 [INFO] Skipping Bedford: outputs already exist. Use --force to rebuild.
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Benton: /Users/hunterjohnson/tdot_storymap/output/narratives/Benton.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Bledsoe: /Users/hunterjohnson/tdot_storymap/output/narratives/Bledsoe.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Blount: /Users/hunterjohnson/tdot_storymap/output/narratives/Blount.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Bradley: /Users/hunterjohnson/tdot_storymap/output/narratives/Bradley.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Campbell: /Users/hunterjohnson/tdot_storymap/output/narratives/Campbell.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Cannon: /Users/hunterjohnson/tdot_storymap/output/narratives/Cannon.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Carroll: /Users/hunterjohnson/tdot_storymap/output/narratives/Carroll.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Carter: /Users/hunterjohnson/tdot_storymap/output/narratives/Carter.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Cheatham: /Users/hunterjohnson/tdot_storymap/output/narratives/Cheatham.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Chester: /Users/hunterjohnson/tdot_storymap/output/narratives/Chester.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Claiborne: /Users/hunterjohnson/tdot_storymap/output/narratives/Claiborne.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Clay: /Users/hunterjohnson/tdot_storymap/output/narratives/Clay.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Cocke: /Users/hunterjohnson/tdot_storymap/output/narratives/Cocke.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Coffee: /Users/hunterjohnson/tdot_storymap/output/narratives/Coffee.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Crockett: /Users/hunterjohnson/tdot_storymap/output/narratives/Crockett.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Cumberland: /Users/hunterjohnson/tdot_storymap/output/narratives/Cumberland.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Davidson: /Users/hunterjohnson/tdot_storymap/output/narratives/Davidson.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for DeKalb: /Users/hunterjohnson/tdot_storymap/output/narratives/DeKalb.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Decatur: /Users/hunterjohnson/tdot_storymap/output/narratives/Decatur.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Dickson: /Users/hunterjohnson/tdot_storymap/output/narratives/Dickson.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Dyer: /Users/hunterjohnson/tdot_storymap/output/narratives/Dyer.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Fayette: /Users/hunterjohnson/tdot_storymap/output/narratives/Fayette.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Fentress: /Users/hunterjohnson/tdot_storymap/output/narratives/Fentress.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Franklin: /Users/hunterjohnson/tdot_storymap/output/narratives/Franklin.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Gibson: /Users/hunterjohnson/tdot_storymap/output/narratives/Gibson.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Giles: /Users/hunterjohnson/tdot_storymap/output/narratives/Giles.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Grainger: /Users/hunterjohnson/tdot_storymap/output/narratives/Grainger.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Greene: /Users/hunterjohnson/tdot_storymap/output/narratives/Greene.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Grundy: /Users/hunterjohnson/tdot_storymap/output/narratives/Grundy.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Hamblen: /Users/hunterjohnson/tdot_storymap/output/narratives/Hamblen.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Hamilton: /Users/hunterjohnson/tdot_storymap/output/narratives/Hamilton.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Hancock: /Users/hunterjohnson/tdot_storymap/output/narratives/Hancock.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Hardeman: /Users/hunterjohnson/tdot_storymap/output/narratives/Hardeman.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Hardin: /Users/hunterjohnson/tdot_storymap/output/narratives/Hardin.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Hawkins: /Users/hunterjohnson/tdot_storymap/output/narratives/Hawkins.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Haywood: /Users/hunterjohnson/tdot_storymap/output/narratives/Haywood.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Henderson: /Users/hunterjohnson/tdot_storymap/output/narratives/Henderson.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Henry: /Users/hunterjohnson/tdot_storymap/output/narratives/Henry.txt
+2026-05-29 15:05:15 [INFO] Skipping Hickman: outputs already exist. Use --force to rebuild.
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Houston: /Users/hunterjohnson/tdot_storymap/output/narratives/Houston.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Humphreys: /Users/hunterjohnson/tdot_storymap/output/narratives/Humphreys.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Jackson: /Users/hunterjohnson/tdot_storymap/output/narratives/Jackson.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Jefferson: /Users/hunterjohnson/tdot_storymap/output/narratives/Jefferson.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Johnson: /Users/hunterjohnson/tdot_storymap/output/narratives/Johnson.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Knox: /Users/hunterjohnson/tdot_storymap/output/narratives/Knox.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Lake: /Users/hunterjohnson/tdot_storymap/output/narratives/Lake.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Lauderdale: /Users/hunterjohnson/tdot_storymap/output/narratives/Lauderdale.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Lawrence: /Users/hunterjohnson/tdot_storymap/output/narratives/Lawrence.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Lewis: /Users/hunterjohnson/tdot_storymap/output/narratives/Lewis.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Lincoln: /Users/hunterjohnson/tdot_storymap/output/narratives/Lincoln.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Loudon: /Users/hunterjohnson/tdot_storymap/output/narratives/Loudon.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Macon: /Users/hunterjohnson/tdot_storymap/output/narratives/Macon.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Madison: /Users/hunterjohnson/tdot_storymap/output/narratives/Madison.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Marion: /Users/hunterjohnson/tdot_storymap/output/narratives/Marion.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Marshall: /Users/hunterjohnson/tdot_storymap/output/narratives/Marshall.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Maury: /Users/hunterjohnson/tdot_storymap/output/narratives/Maury.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for McMinn: /Users/hunterjohnson/tdot_storymap/output/narratives/McMinn.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for McNairy: /Users/hunterjohnson/tdot_storymap/output/narratives/McNairy.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Meigs: /Users/hunterjohnson/tdot_storymap/output/narratives/Meigs.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Monroe: /Users/hunterjohnson/tdot_storymap/output/narratives/Monroe.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Montgomery: /Users/hunterjohnson/tdot_storymap/output/narratives/Montgomery.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Moore: /Users/hunterjohnson/tdot_storymap/output/narratives/Moore.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Morgan: /Users/hunterjohnson/tdot_storymap/output/narratives/Morgan.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Obion: /Users/hunterjohnson/tdot_storymap/output/narratives/Obion.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Overton: /Users/hunterjohnson/tdot_storymap/output/narratives/Overton.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Perry: /Users/hunterjohnson/tdot_storymap/output/narratives/Perry.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Pickett: /Users/hunterjohnson/tdot_storymap/output/narratives/Pickett.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Polk: /Users/hunterjohnson/tdot_storymap/output/narratives/Polk.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Putnam: /Users/hunterjohnson/tdot_storymap/output/narratives/Putnam.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Rhea: /Users/hunterjohnson/tdot_storymap/output/narratives/Rhea.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Roane: /Users/hunterjohnson/tdot_storymap/output/narratives/Roane.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Robertson: /Users/hunterjohnson/tdot_storymap/output/narratives/Robertson.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Rutherford: /Users/hunterjohnson/tdot_storymap/output/narratives/Rutherford.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Scott: /Users/hunterjohnson/tdot_storymap/output/narratives/Scott.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Sequatchie: /Users/hunterjohnson/tdot_storymap/output/narratives/Sequatchie.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Sevier: /Users/hunterjohnson/tdot_storymap/output/narratives/Sevier.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Shelby: /Users/hunterjohnson/tdot_storymap/output/narratives/Shelby.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Smith: /Users/hunterjohnson/tdot_storymap/output/narratives/Smith.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Stewart: /Users/hunterjohnson/tdot_storymap/output/narratives/Stewart.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Sullivan: /Users/hunterjohnson/tdot_storymap/output/narratives/Sullivan.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Sumner: /Users/hunterjohnson/tdot_storymap/output/narratives/Sumner.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Tipton: /Users/hunterjohnson/tdot_storymap/output/narratives/Tipton.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Trousdale: /Users/hunterjohnson/tdot_storymap/output/narratives/Trousdale.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Unicoi: /Users/hunterjohnson/tdot_storymap/output/narratives/Unicoi.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Union: /Users/hunterjohnson/tdot_storymap/output/narratives/Union.txt
+2026-05-29 15:05:15 [INFO] Skipping Van Buren: outputs already exist. Use --force to rebuild.
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Warren: /Users/hunterjohnson/tdot_storymap/output/narratives/Warren.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Washington: /Users/hunterjohnson/tdot_storymap/output/narratives/Washington.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Wayne: /Users/hunterjohnson/tdot_storymap/output/narratives/Wayne.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Weakley: /Users/hunterjohnson/tdot_storymap/output/narratives/Weakley.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for White: /Users/hunterjohnson/tdot_storymap/output/narratives/White.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Williamson: /Users/hunterjohnson/tdot_storymap/output/narratives/Williamson.txt
+2026-05-29 15:05:15 [INFO] Saved local draft narrative for Wilson: /Users/hunterjohnson/tdot_storymap/output/narratives/Wilson.txt
+2026-05-29 15:05:15 [INFO] Final summary: succeeded=92 skipped=3 failed=0
+2026-05-29 15:05:15 [INFO] Skipped counties: Bedford, Hickman, Van Buren
+2026-05-29 15:05:15 [INFO] Succeeded counties: Anderson, Benton, Bledsoe, Blount, Bradley, Campbell, Cannon, Carroll, Carter, Cheatham, Chester, Claiborne, Clay, Cocke, Coffee, Crockett, Cumberland, Davidson, DeKalb, Decatur, Dickson, Dyer, Fayette, Fentress, Franklin, Gibson, Giles, Grainger, Greene, Grundy, Hamblen, Hamilton, Hancock, Hardeman, Hardin, Hawkins, Haywood, Henderson, Henry, Houston, Humphreys, Jackson, Jefferson, Johnson, Knox, Lake, Lauderdale, Lawrence, Lewis, Lincoln, Loudon, Macon, Madison, Marion, Marshall, Maury, McMinn, McNairy, Meigs, Monroe, Montgomery, Moore, Morgan, Obion, Overton, Perry, Pickett, Polk, Putnam, Rhea, Roane, Robertson, Rutherford, Scott, Sequatchie, Sevier, Shelby, Smith, Stewart, Sullivan, Sumner, Tipton, Trousdale, Unicoi, Union, Warren, Washington, Wayne, Weakley, White, Williamson, Wilson
+2026-05-29 15:06:19 [INFO] Starting TDOT StoryMap run for 95 county/counties.
+2026-05-29 15:06:19 [INFO] Data file: /Users/hunterjohnson/tdot_storymap/data/tennessee_counties.csv
+2026-05-29 15:06:19 [INFO] --skip-storymap set: ArcGIS login, Feature Layer refresh, maps, and StoryMaps are skipped.
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Anderson: /Users/hunterjohnson/tdot_storymap/output/narratives/Anderson.txt
+2026-05-29 15:06:19 [INFO] Skipping Bedford: outputs already exist. Use --force to rebuild.
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Benton: /Users/hunterjohnson/tdot_storymap/output/narratives/Benton.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Bledsoe: /Users/hunterjohnson/tdot_storymap/output/narratives/Bledsoe.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Blount: /Users/hunterjohnson/tdot_storymap/output/narratives/Blount.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Bradley: /Users/hunterjohnson/tdot_storymap/output/narratives/Bradley.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Campbell: /Users/hunterjohnson/tdot_storymap/output/narratives/Campbell.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Cannon: /Users/hunterjohnson/tdot_storymap/output/narratives/Cannon.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Carroll: /Users/hunterjohnson/tdot_storymap/output/narratives/Carroll.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Carter: /Users/hunterjohnson/tdot_storymap/output/narratives/Carter.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Cheatham: /Users/hunterjohnson/tdot_storymap/output/narratives/Cheatham.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Chester: /Users/hunterjohnson/tdot_storymap/output/narratives/Chester.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Claiborne: /Users/hunterjohnson/tdot_storymap/output/narratives/Claiborne.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Clay: /Users/hunterjohnson/tdot_storymap/output/narratives/Clay.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Cocke: /Users/hunterjohnson/tdot_storymap/output/narratives/Cocke.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Coffee: /Users/hunterjohnson/tdot_storymap/output/narratives/Coffee.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Crockett: /Users/hunterjohnson/tdot_storymap/output/narratives/Crockett.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Cumberland: /Users/hunterjohnson/tdot_storymap/output/narratives/Cumberland.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Davidson: /Users/hunterjohnson/tdot_storymap/output/narratives/Davidson.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for DeKalb: /Users/hunterjohnson/tdot_storymap/output/narratives/DeKalb.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Decatur: /Users/hunterjohnson/tdot_storymap/output/narratives/Decatur.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Dickson: /Users/hunterjohnson/tdot_storymap/output/narratives/Dickson.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Dyer: /Users/hunterjohnson/tdot_storymap/output/narratives/Dyer.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Fayette: /Users/hunterjohnson/tdot_storymap/output/narratives/Fayette.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Fentress: /Users/hunterjohnson/tdot_storymap/output/narratives/Fentress.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Franklin: /Users/hunterjohnson/tdot_storymap/output/narratives/Franklin.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Gibson: /Users/hunterjohnson/tdot_storymap/output/narratives/Gibson.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Giles: /Users/hunterjohnson/tdot_storymap/output/narratives/Giles.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Grainger: /Users/hunterjohnson/tdot_storymap/output/narratives/Grainger.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Greene: /Users/hunterjohnson/tdot_storymap/output/narratives/Greene.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Grundy: /Users/hunterjohnson/tdot_storymap/output/narratives/Grundy.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Hamblen: /Users/hunterjohnson/tdot_storymap/output/narratives/Hamblen.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Hamilton: /Users/hunterjohnson/tdot_storymap/output/narratives/Hamilton.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Hancock: /Users/hunterjohnson/tdot_storymap/output/narratives/Hancock.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Hardeman: /Users/hunterjohnson/tdot_storymap/output/narratives/Hardeman.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Hardin: /Users/hunterjohnson/tdot_storymap/output/narratives/Hardin.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Hawkins: /Users/hunterjohnson/tdot_storymap/output/narratives/Hawkins.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Haywood: /Users/hunterjohnson/tdot_storymap/output/narratives/Haywood.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Henderson: /Users/hunterjohnson/tdot_storymap/output/narratives/Henderson.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Henry: /Users/hunterjohnson/tdot_storymap/output/narratives/Henry.txt
+2026-05-29 15:06:19 [INFO] Skipping Hickman: outputs already exist. Use --force to rebuild.
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Houston: /Users/hunterjohnson/tdot_storymap/output/narratives/Houston.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Humphreys: /Users/hunterjohnson/tdot_storymap/output/narratives/Humphreys.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Jackson: /Users/hunterjohnson/tdot_storymap/output/narratives/Jackson.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Jefferson: /Users/hunterjohnson/tdot_storymap/output/narratives/Jefferson.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Johnson: /Users/hunterjohnson/tdot_storymap/output/narratives/Johnson.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Knox: /Users/hunterjohnson/tdot_storymap/output/narratives/Knox.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Lake: /Users/hunterjohnson/tdot_storymap/output/narratives/Lake.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Lauderdale: /Users/hunterjohnson/tdot_storymap/output/narratives/Lauderdale.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Lawrence: /Users/hunterjohnson/tdot_storymap/output/narratives/Lawrence.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Lewis: /Users/hunterjohnson/tdot_storymap/output/narratives/Lewis.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Lincoln: /Users/hunterjohnson/tdot_storymap/output/narratives/Lincoln.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Loudon: /Users/hunterjohnson/tdot_storymap/output/narratives/Loudon.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Macon: /Users/hunterjohnson/tdot_storymap/output/narratives/Macon.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Madison: /Users/hunterjohnson/tdot_storymap/output/narratives/Madison.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Marion: /Users/hunterjohnson/tdot_storymap/output/narratives/Marion.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Marshall: /Users/hunterjohnson/tdot_storymap/output/narratives/Marshall.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Maury: /Users/hunterjohnson/tdot_storymap/output/narratives/Maury.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for McMinn: /Users/hunterjohnson/tdot_storymap/output/narratives/McMinn.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for McNairy: /Users/hunterjohnson/tdot_storymap/output/narratives/McNairy.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Meigs: /Users/hunterjohnson/tdot_storymap/output/narratives/Meigs.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Monroe: /Users/hunterjohnson/tdot_storymap/output/narratives/Monroe.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Montgomery: /Users/hunterjohnson/tdot_storymap/output/narratives/Montgomery.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Moore: /Users/hunterjohnson/tdot_storymap/output/narratives/Moore.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Morgan: /Users/hunterjohnson/tdot_storymap/output/narratives/Morgan.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Obion: /Users/hunterjohnson/tdot_storymap/output/narratives/Obion.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Overton: /Users/hunterjohnson/tdot_storymap/output/narratives/Overton.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Perry: /Users/hunterjohnson/tdot_storymap/output/narratives/Perry.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Pickett: /Users/hunterjohnson/tdot_storymap/output/narratives/Pickett.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Polk: /Users/hunterjohnson/tdot_storymap/output/narratives/Polk.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Putnam: /Users/hunterjohnson/tdot_storymap/output/narratives/Putnam.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Rhea: /Users/hunterjohnson/tdot_storymap/output/narratives/Rhea.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Roane: /Users/hunterjohnson/tdot_storymap/output/narratives/Roane.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Robertson: /Users/hunterjohnson/tdot_storymap/output/narratives/Robertson.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Rutherford: /Users/hunterjohnson/tdot_storymap/output/narratives/Rutherford.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Scott: /Users/hunterjohnson/tdot_storymap/output/narratives/Scott.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Sequatchie: /Users/hunterjohnson/tdot_storymap/output/narratives/Sequatchie.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Sevier: /Users/hunterjohnson/tdot_storymap/output/narratives/Sevier.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Shelby: /Users/hunterjohnson/tdot_storymap/output/narratives/Shelby.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Smith: /Users/hunterjohnson/tdot_storymap/output/narratives/Smith.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Stewart: /Users/hunterjohnson/tdot_storymap/output/narratives/Stewart.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Sullivan: /Users/hunterjohnson/tdot_storymap/output/narratives/Sullivan.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Sumner: /Users/hunterjohnson/tdot_storymap/output/narratives/Sumner.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Tipton: /Users/hunterjohnson/tdot_storymap/output/narratives/Tipton.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Trousdale: /Users/hunterjohnson/tdot_storymap/output/narratives/Trousdale.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Unicoi: /Users/hunterjohnson/tdot_storymap/output/narratives/Unicoi.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Union: /Users/hunterjohnson/tdot_storymap/output/narratives/Union.txt
+2026-05-29 15:06:19 [INFO] Skipping Van Buren: outputs already exist. Use --force to rebuild.
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Warren: /Users/hunterjohnson/tdot_storymap/output/narratives/Warren.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Washington: /Users/hunterjohnson/tdot_storymap/output/narratives/Washington.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Wayne: /Users/hunterjohnson/tdot_storymap/output/narratives/Wayne.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Weakley: /Users/hunterjohnson/tdot_storymap/output/narratives/Weakley.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for White: /Users/hunterjohnson/tdot_storymap/output/narratives/White.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Williamson: /Users/hunterjohnson/tdot_storymap/output/narratives/Williamson.txt
+2026-05-29 15:06:19 [INFO] Saved local draft narrative for Wilson: /Users/hunterjohnson/tdot_storymap/output/narratives/Wilson.txt
+2026-05-29 15:06:19 [INFO] Final summary: succeeded=92 skipped=3 failed=0
+2026-05-29 15:06:19 [INFO] Skipped counties: Bedford, Hickman, Van Buren
+2026-05-29 15:06:19 [INFO] Succeeded counties: Anderson, Benton, Bledsoe, Blount, Bradley, Campbell, Cannon, Carroll, Carter, Cheatham, Chester, Claiborne, Clay, Cocke, Coffee, Crockett, Cumberland, Davidson, DeKalb, Decatur, Dickson, Dyer, Fayette, Fentress, Franklin, Gibson, Giles, Grainger, Greene, Grundy, Hamblen, Hamilton, Hancock, Hardeman, Hardin, Hawkins, Haywood, Henderson, Henry, Houston, Humphreys, Jackson, Jefferson, Johnson, Knox, Lake, Lauderdale, Lawrence, Lewis, Lincoln, Loudon, Macon, Madison, Marion, Marshall, Maury, McMinn, McNairy, Meigs, Monroe, Montgomery, Moore, Morgan, Obion, Overton, Perry, Pickett, Polk, Putnam, Rhea, Roane, Robertson, Rutherford, Scott, Sequatchie, Sevier, Shelby, Smith, Stewart, Sullivan, Sumner, Tipton, Trousdale, Unicoi, Union, Warren, Washington, Wayne, Weakley, White, Williamson, Wilson
+2026-05-29 15:08:20 [INFO] Starting TDOT StoryMap run for 95 county/counties.
+2026-05-29 15:08:20 [INFO] Data file: /Users/hunterjohnson/tdot_storymap/data/tennessee_counties.csv
+2026-05-29 15:08:20 [INFO] --skip-storymap set: ArcGIS login, Feature Layer refresh, maps, and StoryMaps are skipped.
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Anderson: /Users/hunterjohnson/tdot_storymap/output/narratives/Anderson.txt
+2026-05-29 15:08:20 [INFO] Skipping Bedford: outputs already exist. Use --force to rebuild.
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Benton: /Users/hunterjohnson/tdot_storymap/output/narratives/Benton.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Bledsoe: /Users/hunterjohnson/tdot_storymap/output/narratives/Bledsoe.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Blount: /Users/hunterjohnson/tdot_storymap/output/narratives/Blount.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Bradley: /Users/hunterjohnson/tdot_storymap/output/narratives/Bradley.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Campbell: /Users/hunterjohnson/tdot_storymap/output/narratives/Campbell.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Cannon: /Users/hunterjohnson/tdot_storymap/output/narratives/Cannon.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Carroll: /Users/hunterjohnson/tdot_storymap/output/narratives/Carroll.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Carter: /Users/hunterjohnson/tdot_storymap/output/narratives/Carter.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Cheatham: /Users/hunterjohnson/tdot_storymap/output/narratives/Cheatham.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Chester: /Users/hunterjohnson/tdot_storymap/output/narratives/Chester.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Claiborne: /Users/hunterjohnson/tdot_storymap/output/narratives/Claiborne.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Clay: /Users/hunterjohnson/tdot_storymap/output/narratives/Clay.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Cocke: /Users/hunterjohnson/tdot_storymap/output/narratives/Cocke.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Coffee: /Users/hunterjohnson/tdot_storymap/output/narratives/Coffee.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Crockett: /Users/hunterjohnson/tdot_storymap/output/narratives/Crockett.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Cumberland: /Users/hunterjohnson/tdot_storymap/output/narratives/Cumberland.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Davidson: /Users/hunterjohnson/tdot_storymap/output/narratives/Davidson.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for DeKalb: /Users/hunterjohnson/tdot_storymap/output/narratives/DeKalb.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Decatur: /Users/hunterjohnson/tdot_storymap/output/narratives/Decatur.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Dickson: /Users/hunterjohnson/tdot_storymap/output/narratives/Dickson.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Dyer: /Users/hunterjohnson/tdot_storymap/output/narratives/Dyer.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Fayette: /Users/hunterjohnson/tdot_storymap/output/narratives/Fayette.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Fentress: /Users/hunterjohnson/tdot_storymap/output/narratives/Fentress.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Franklin: /Users/hunterjohnson/tdot_storymap/output/narratives/Franklin.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Gibson: /Users/hunterjohnson/tdot_storymap/output/narratives/Gibson.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Giles: /Users/hunterjohnson/tdot_storymap/output/narratives/Giles.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Grainger: /Users/hunterjohnson/tdot_storymap/output/narratives/Grainger.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Greene: /Users/hunterjohnson/tdot_storymap/output/narratives/Greene.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Grundy: /Users/hunterjohnson/tdot_storymap/output/narratives/Grundy.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Hamblen: /Users/hunterjohnson/tdot_storymap/output/narratives/Hamblen.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Hamilton: /Users/hunterjohnson/tdot_storymap/output/narratives/Hamilton.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Hancock: /Users/hunterjohnson/tdot_storymap/output/narratives/Hancock.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Hardeman: /Users/hunterjohnson/tdot_storymap/output/narratives/Hardeman.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Hardin: /Users/hunterjohnson/tdot_storymap/output/narratives/Hardin.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Hawkins: /Users/hunterjohnson/tdot_storymap/output/narratives/Hawkins.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Haywood: /Users/hunterjohnson/tdot_storymap/output/narratives/Haywood.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Henderson: /Users/hunterjohnson/tdot_storymap/output/narratives/Henderson.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Henry: /Users/hunterjohnson/tdot_storymap/output/narratives/Henry.txt
+2026-05-29 15:08:20 [INFO] Skipping Hickman: outputs already exist. Use --force to rebuild.
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Houston: /Users/hunterjohnson/tdot_storymap/output/narratives/Houston.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Humphreys: /Users/hunterjohnson/tdot_storymap/output/narratives/Humphreys.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Jackson: /Users/hunterjohnson/tdot_storymap/output/narratives/Jackson.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Jefferson: /Users/hunterjohnson/tdot_storymap/output/narratives/Jefferson.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Johnson: /Users/hunterjohnson/tdot_storymap/output/narratives/Johnson.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Knox: /Users/hunterjohnson/tdot_storymap/output/narratives/Knox.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Lake: /Users/hunterjohnson/tdot_storymap/output/narratives/Lake.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Lauderdale: /Users/hunterjohnson/tdot_storymap/output/narratives/Lauderdale.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Lawrence: /Users/hunterjohnson/tdot_storymap/output/narratives/Lawrence.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Lewis: /Users/hunterjohnson/tdot_storymap/output/narratives/Lewis.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Lincoln: /Users/hunterjohnson/tdot_storymap/output/narratives/Lincoln.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Loudon: /Users/hunterjohnson/tdot_storymap/output/narratives/Loudon.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Macon: /Users/hunterjohnson/tdot_storymap/output/narratives/Macon.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Madison: /Users/hunterjohnson/tdot_storymap/output/narratives/Madison.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Marion: /Users/hunterjohnson/tdot_storymap/output/narratives/Marion.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Marshall: /Users/hunterjohnson/tdot_storymap/output/narratives/Marshall.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Maury: /Users/hunterjohnson/tdot_storymap/output/narratives/Maury.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for McMinn: /Users/hunterjohnson/tdot_storymap/output/narratives/McMinn.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for McNairy: /Users/hunterjohnson/tdot_storymap/output/narratives/McNairy.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Meigs: /Users/hunterjohnson/tdot_storymap/output/narratives/Meigs.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Monroe: /Users/hunterjohnson/tdot_storymap/output/narratives/Monroe.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Montgomery: /Users/hunterjohnson/tdot_storymap/output/narratives/Montgomery.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Moore: /Users/hunterjohnson/tdot_storymap/output/narratives/Moore.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Morgan: /Users/hunterjohnson/tdot_storymap/output/narratives/Morgan.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Obion: /Users/hunterjohnson/tdot_storymap/output/narratives/Obion.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Overton: /Users/hunterjohnson/tdot_storymap/output/narratives/Overton.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Perry: /Users/hunterjohnson/tdot_storymap/output/narratives/Perry.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Pickett: /Users/hunterjohnson/tdot_storymap/output/narratives/Pickett.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Polk: /Users/hunterjohnson/tdot_storymap/output/narratives/Polk.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Putnam: /Users/hunterjohnson/tdot_storymap/output/narratives/Putnam.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Rhea: /Users/hunterjohnson/tdot_storymap/output/narratives/Rhea.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Roane: /Users/hunterjohnson/tdot_storymap/output/narratives/Roane.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Robertson: /Users/hunterjohnson/tdot_storymap/output/narratives/Robertson.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Rutherford: /Users/hunterjohnson/tdot_storymap/output/narratives/Rutherford.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Scott: /Users/hunterjohnson/tdot_storymap/output/narratives/Scott.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Sequatchie: /Users/hunterjohnson/tdot_storymap/output/narratives/Sequatchie.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Sevier: /Users/hunterjohnson/tdot_storymap/output/narratives/Sevier.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Shelby: /Users/hunterjohnson/tdot_storymap/output/narratives/Shelby.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Smith: /Users/hunterjohnson/tdot_storymap/output/narratives/Smith.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Stewart: /Users/hunterjohnson/tdot_storymap/output/narratives/Stewart.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Sullivan: /Users/hunterjohnson/tdot_storymap/output/narratives/Sullivan.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Sumner: /Users/hunterjohnson/tdot_storymap/output/narratives/Sumner.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Tipton: /Users/hunterjohnson/tdot_storymap/output/narratives/Tipton.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Trousdale: /Users/hunterjohnson/tdot_storymap/output/narratives/Trousdale.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Unicoi: /Users/hunterjohnson/tdot_storymap/output/narratives/Unicoi.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Union: /Users/hunterjohnson/tdot_storymap/output/narratives/Union.txt
+2026-05-29 15:08:20 [INFO] Skipping Van Buren: outputs already exist. Use --force to rebuild.
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Warren: /Users/hunterjohnson/tdot_storymap/output/narratives/Warren.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Washington: /Users/hunterjohnson/tdot_storymap/output/narratives/Washington.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Wayne: /Users/hunterjohnson/tdot_storymap/output/narratives/Wayne.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Weakley: /Users/hunterjohnson/tdot_storymap/output/narratives/Weakley.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for White: /Users/hunterjohnson/tdot_storymap/output/narratives/White.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Williamson: /Users/hunterjohnson/tdot_storymap/output/narratives/Williamson.txt
+2026-05-29 15:08:20 [INFO] Saved local draft narrative for Wilson: /Users/hunterjohnson/tdot_storymap/output/narratives/Wilson.txt
+2026-05-29 15:08:20 [INFO] Final summary: succeeded=92 skipped=3 failed=0
+2026-05-29 15:08:20 [INFO] Skipped counties: Bedford, Hickman, Van Buren
+2026-05-29 15:08:20 [INFO] Succeeded counties: Anderson, Benton, Bledsoe, Blount, Bradley, Campbell, Cannon, Carroll, Carter, Cheatham, Chester, Claiborne, Clay, Cocke, Coffee, Crockett, Cumberland, Davidson, DeKalb, Decatur, Dickson, Dyer, Fayette, Fentress, Franklin, Gibson, Giles, Grainger, Greene, Grundy, Hamblen, Hamilton, Hancock, Hardeman, Hardin, Hawkins, Haywood, Henderson, Henry, Houston, Humphreys, Jackson, Jefferson, Johnson, Knox, Lake, Lauderdale, Lawrence, Lewis, Lincoln, Loudon, Macon, Madison, Marion, Marshall, Maury, McMinn, McNairy, Meigs, Monroe, Montgomery, Moore, Morgan, Obion, Overton, Perry, Pickett, Polk, Putnam, Rhea, Roane, Robertson, Rutherford, Scott, Sequatchie, Sevier, Shelby, Smith, Stewart, Sullivan, Sumner, Tipton, Trousdale, Unicoi, Union, Warren, Washington, Wayne, Weakley, White, Williamson, Wilson
+2026-05-29 15:21:13 [INFO] Starting TDOT StoryMap run for 1 county/counties.
+2026-05-29 15:21:13 [INFO] Data file: /Users/hunterjohnson/tdot_storymap/data/tennessee_counties.csv
+2026-05-29 15:21:13 [INFO] --skip-storymap set: ArcGIS login, Feature Layer refresh, maps, and StoryMaps are skipped.
+2026-05-29 15:21:13 [INFO] Saved local draft narrative for Bedford: /Users/hunterjohnson/tdot_storymap/output/narratives/Bedford.txt
+2026-05-29 15:21:13 [INFO] Final summary: succeeded=1 skipped=0 failed=0
+2026-05-29 15:21:13 [INFO] Succeeded counties: Bedford
+2026-05-31 13:52:04 [INFO] Starting TDOT StoryMap run for 1 county/counties.
+2026-05-31 13:52:04 [INFO] Data file: /Users/hunterjohnson/tdot_storymap/data/smokeywood/storymap_row.csv
+2026-05-31 13:52:04 [INFO] --skip-storymap set: ArcGIS login, Feature Layer refresh, maps, and StoryMaps are skipped.
+2026-05-31 13:52:04 [INFO] Saved narrative for Sevier from data field narrative: /Users/hunterjohnson/tdot_storymap/output/narratives/Sevier.txt
+2026-05-31 13:52:04 [INFO] Final summary: succeeded=1 skipped=0 failed=0
+2026-05-31 13:52:04 [INFO] Succeeded counties: Sevier
+2026-05-31 14:32:40 [INFO] Connected to ArcGIS Online at https://www.arcgis.com as johnshun
+2026-05-31 14:32:40 [WARNING] Attempt 1/5 failed (can only concatenate str (not "NoneType") to str). Retrying in 1.0s...
+2026-05-31 14:32:42 [WARNING] Attempt 2/5 failed (can only concatenate str (not "NoneType") to str). Retrying in 2.0s...
+2026-05-31 14:32:44 [WARNING] Attempt 3/5 failed (can only concatenate str (not "NoneType") to str). Retrying in 4.0s...
+2026-05-31 14:32:48 [WARNING] Attempt 4/5 failed (can only concatenate str (not "NoneType") to str). Retrying in 8.0s...
+2026-05-31 14:32:56 [WARNING] Attempt 5/5 failed (can only concatenate str (not "NoneType") to str). Retrying in 16.0s...
+2026-05-31 14:33:22 [INFO] Connected to ArcGIS Online at https://www.arcgis.com as johnshun
+2026-05-31 14:33:25 [INFO] Published ArcGIS web map Smokeywood - Locator: Gatlinburg, Dollywood, Pigeon Forge, and the Great Smoky Mountains (bc2c324318154670a7d8fceeb2727755).
+2026-05-31 14:33:27 [INFO] Published ArcGIS web map Smokeywood - Historical Wildfire Context (fce56dca9c09463e80c6776b2e016927).
+2026-05-31 14:33:30 [INFO] Published ArcGIS web map Smokeywood - Drought Risk Over Time (ce4ffae633f94778bbd8565c2d121d8b).
+2026-05-31 14:33:32 [INFO] Published ArcGIS web map Smokeywood - Wind And Fire Spread Risk (0fe84f6a02174c4b846fb33b3ce4b581).
+2026-05-31 14:33:35 [INFO] Published ArcGIS web map Smokeywood - Road Access And Maintenance Feasibility (d8e5d761ed8443e1b8583d6a0817a243).
+2026-05-31 14:33:38 [INFO] Published ArcGIS web map Smokeywood - Surface Runoff And Dryness Proxy (ba41fae8c8024379a7cc151932b220e7).
+2026-05-31 14:33:40 [INFO] Published ArcGIS web map Smokeywood - Evaporation And Dry-Fuel Potential (8b308e7a3c22461aaaf03840a0e4a39a).
+2026-05-31 14:33:43 [INFO] Published ArcGIS web map Smokeywood - Combined Wildfire Risk Index (05e814e9cc9344cea8a5a1bed58277f1).
+2026-05-31 14:33:46 [INFO] Published ArcGIS web map Smokeywood - Recommended Rainwater Harvesting Tank Sites (014a15fb52cf4a1ab0a93307f1829db1).
+2026-05-31 14:33:48 [INFO] Created StoryMap item County_Profile_Smokeywood_Gatlinburg (bf2fb6a34c5d45338d1d5eaa9ea2aa61).
+2026-05-31 14:33:48 [WARNING] StoryMap item bf2fb6a34c5d45338d1d5eaa9ea2aa61 returned no editable JSON data. Manual StoryMap touch-up may be required.
+2026-05-31 14:33:49 [WARNING] StoryMap API save was not available for County_Profile_Smokeywood_Gatlinburg ({"error":{"code":404,"message":"Resource does not exist or is inaccessible.","details":[]}}). Review the item manually.
+2026-05-31 14:33:49 [INFO] StoryMap replacements for Smokeywood Gatlinburg: placeholders=0 webmap_refs=0
+2026-05-31 14:33:49 [WARNING] No embedded web map reference was replaced for Smokeywood Gatlinburg. The template may need a {{WEBMAP_ITEM_ID}} placeholder or manual map swap.
+2026-05-31 14:36:57 [INFO] Connected to ArcGIS Online at https://www.arcgis.com as johnshun
+2026-05-31 14:36:57 [INFO] Reusing existing ArcGIS web map Smokeywood - Locator: Gatlinburg, Dollywood, Pigeon Forge, and the Great Smoky Mountains (bc2c324318154670a7d8fceeb2727755).
+2026-05-31 14:36:57 [INFO] Reusing existing ArcGIS web map Smokeywood - Historical Wildfire Context (fce56dca9c09463e80c6776b2e016927).
+2026-05-31 14:36:57 [INFO] Reusing existing ArcGIS web map Smokeywood - Drought Risk Over Time (ce4ffae633f94778bbd8565c2d121d8b).
+2026-05-31 14:36:57 [INFO] Reusing existing ArcGIS web map Smokeywood - Wind And Fire Spread Risk (0fe84f6a02174c4b846fb33b3ce4b581).
+2026-05-31 14:36:57 [INFO] Reusing existing ArcGIS web map Smokeywood - Road Access And Maintenance Feasibility (d8e5d761ed8443e1b8583d6a0817a243).
+2026-05-31 14:36:57 [INFO] Reusing existing ArcGIS web map Smokeywood - Surface Runoff And Dryness Proxy (ba41fae8c8024379a7cc151932b220e7).
+2026-05-31 14:36:57 [INFO] Reusing existing ArcGIS web map Smokeywood - Evaporation And Dry-Fuel Potential (8b308e7a3c22461aaaf03840a0e4a39a).
+2026-05-31 14:36:57 [INFO] Reusing existing ArcGIS web map Smokeywood - Combined Wildfire Risk Index (05e814e9cc9344cea8a5a1bed58277f1).
+2026-05-31 14:36:58 [INFO] Reusing existing ArcGIS web map Smokeywood - Recommended Rainwater Harvesting Tank Sites (014a15fb52cf4a1ab0a93307f1829db1).
+2026-05-31 14:36:58 [INFO] Reusing existing StoryMap item County_Profile_Smokeywood_Gatlinburg (bf2fb6a34c5d45338d1d5eaa9ea2aa61).
+2026-05-31 14:50:17 [INFO] Connected to ArcGIS Online at https://www.arcgis.com as johnshun
+2026-05-31 14:50:17 [INFO] Reusing existing ArcGIS web map Smokeywood - Locator: Gatlinburg, Dollywood, Pigeon Forge, and the Great Smoky Mountains (bc2c324318154670a7d8fceeb2727755).
+2026-05-31 14:50:17 [INFO] Reusing existing ArcGIS web map Smokeywood - Historical Wildfire Context (fce56dca9c09463e80c6776b2e016927).
+2026-05-31 14:50:17 [INFO] Reusing existing ArcGIS web map Smokeywood - Drought Risk Over Time (ce4ffae633f94778bbd8565c2d121d8b).
+2026-05-31 14:50:17 [INFO] Reusing existing ArcGIS web map Smokeywood - Wind And Fire Spread Risk (0fe84f6a02174c4b846fb33b3ce4b581).
+2026-05-31 14:50:17 [INFO] Reusing existing ArcGIS web map Smokeywood - Road Access And Maintenance Feasibility (d8e5d761ed8443e1b8583d6a0817a243).
+2026-05-31 14:50:17 [INFO] Reusing existing ArcGIS web map Smokeywood - Surface Runoff And Dryness Proxy (ba41fae8c8024379a7cc151932b220e7).
+2026-05-31 14:50:17 [INFO] Reusing existing ArcGIS web map Smokeywood - Evaporation And Dry-Fuel Potential (8b308e7a3c22461aaaf03840a0e4a39a).
+2026-05-31 14:50:17 [INFO] Reusing existing ArcGIS web map Smokeywood - Combined Wildfire Risk Index (05e814e9cc9344cea8a5a1bed58277f1).
+2026-05-31 14:50:17 [INFO] Reusing existing ArcGIS web map Smokeywood - Recommended Rainwater Harvesting Tank Sites (014a15fb52cf4a1ab0a93307f1829db1).
+2026-05-31 14:50:20 [INFO] Published ArcGIS web map Smokeywood - Unified Wildfire Risk and Tank Infrastructure Map (1f99eee9ad1c418483bf5e16909b8b5f).
+2026-05-31 14:50:20 [INFO] Reusing existing StoryMap item County_Profile_Smokeywood_Gatlinburg (bf2fb6a34c5d45338d1d5eaa9ea2aa61).
+2026-05-31 14:50:47 [INFO] Connected to ArcGIS Online at https://www.arcgis.com as johnshun
+2026-05-31 15:12:43 [INFO] Connected to ArcGIS Online at https://www.arcgis.com as johnshun

@@ -1,0 +1,69 @@
+{
+  "county_name": "{{COUNTY_NAME}}",
+  "county_slug": "{{COUNTY_SLUG}}",
+  "subtitle": "{{COUNTY_NAME}} County modeled economic impact profile",
+  "preset": "economic_impact_storymap",
+  "text_placeholders": {
+    "COUNTY_NAME": "{{COUNTY_NAME}}",
+    "SIMULATION_NARRATIVE": "{{SIMULATION_NARRATIVE}}",
+    "IMPACT_SUMMARY": "{{IMPACT_SUMMARY}}",
+    "SHOCK_FIRM_NAME": "{{SHOCK_FIRM_NAME}}",
+    "EMPLOYMENT_MULTIPLIER": "{{EMPLOYMENT_MULTIPLIER}}",
+    "TOTAL_DIRECT_JOBS": "{{TOTAL_DIRECT_JOBS}}",
+    "TOTAL_INDUCED_JOBS": "{{TOTAL_INDUCED_JOBS}}",
+    "STATE_TAX_REVENUE_10YR": "{{STATE_TAX_REVENUE_10YR}}",
+    "JOBS_LOCATED_COUNT_DELTA": "{{JOBS_LOCATED_COUNT_DELTA}}",
+    "RESIDENT_EMPLOYED_COUNT_DELTA": "{{RESIDENT_EMPLOYED_COUNT_DELTA}}",
+    "UNEMPLOYMENT_RATE_DELTA": "{{UNEMPLOYMENT_RATE_DELTA}}",
+    "MEDIAN_HOUSEHOLD_MONEY_INCOME_DELTA": "{{MEDIAN_HOUSEHOLD_MONEY_INCOME_DELTA}}",
+    "POVERTY_RATE_PROXY_DELTA": "{{POVERTY_RATE_PROXY_DELTA}}",
+    "COUNTY_OUTPUT_DELTA": "{{COUNTY_OUTPUT_DELTA}}",
+    "RESIDENT_CONSUMPTION_DELTA": "{{RESIDENT_CONSUMPTION_DELTA}}",
+    "STATE_SALES_TAX_RECEIPTS_ESTIMATE_DELTA": "{{STATE_SALES_TAX_RECEIPTS_ESTIMATE_DELTA}}",
+    "LOCAL_SALES_TAX_RECEIPTS_ESTIMATE_DELTA": "{{LOCAL_SALES_TAX_RECEIPTS_ESTIMATE_DELTA}}",
+    "WEBMAP_ITEM_ID": "{{WEBMAP_ITEM_ID}}"
+  },
+  "map_preset": {
+    "default_renderer": "jobs_located_count_delta",
+    "alternate_renderers": [
+      "unemployment_rate_delta",
+      "county_output_delta",
+      "resident_consumption_delta",
+      "poverty_rate_proxy_delta"
+    ],
+    "popup_fields": [
+      "impact_summary",
+      "jobs_located_count_delta",
+      "resident_employed_count_delta",
+      "unemployment_rate_delta",
+      "county_output_delta",
+      "resident_consumption_delta"
+    ]
+  },
+  "dashboard_preset": {
+    "cards": [
+      "employment_multiplier",
+      "total_direct_jobs",
+      "total_induced_jobs",
+      "state_tax_revenue_10yr",
+      "jobs_located_count_delta",
+      "unemployment_rate_delta"
+    ],
+    "charts": [
+      "monthly_state_impact",
+      "shock_county_monthly_impact"
+    ],
+    "ranked_tables": [
+      "jobs_located_count_delta",
+      "county_output_delta",
+      "unemployment_rate_delta",
+      "poverty_rate_proxy_delta"
+    ]
+  },
+  "manual_touchups": [
+    "Confirm the economic-impact Feature Layer is joined on 5-digit county_fips.",
+    "Set the default map renderer to jobs_located_count_delta and add alternate renderers for unemployment, output, consumption, and poverty deltas.",
+    "Wire dashboard charts to monthly_state_impact.csv and shock_county_monthly_impact.csv if those tables are published separately.",
+    "Review narrative wording so the StoryMap clearly labels the results as modeled scenario output rather than observed outcomes."
+  ]
+}

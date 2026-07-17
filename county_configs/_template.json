@@ -1,0 +1,22 @@
+{
+  "county_name": "{{COUNTY_NAME}}",
+  "county_slug": "{{COUNTY_SLUG}}",
+  "subtitle": "{{COUNTY_NAME}} County rural transportation profile",
+  "text_placeholders": {
+    "COUNTY_NAME": "{{COUNTY_NAME}}",
+    "NARRATIVE": "{{NARRATIVE}}",
+    "POPULATION": "{{POPULATION}}",
+    "ROAD_MILES": "{{ROAD_MILES}}",
+    "MAJOR_ROUTES": "{{MAJOR_ROUTES}}",
+    "MEDIAN_INCOME": "{{MEDIAN_INCOME}}",
+    "ECONOMIC_CONTEXT": "{{ECONOMIC_CONTEXT}}",
+    "LAND_USE_NOTES": "{{LAND_USE_NOTES}}",
+    "DEMO_NOTES": "{{DEMO_NOTES}}",
+    "WEBMAP_ITEM_ID": "{{WEBMAP_ITEM_ID}}"
+  },
+  "manual_touchups": [
+    "Confirm the embedded web map swapped correctly.",
+    "Review any charts or images that the ArcGIS StoryMaps API did not expose.",
+    "Check final narrative formatting in the StoryMap editor before publishing."
+  ]
+}

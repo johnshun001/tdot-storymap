@@ -1,0 +1,45 @@
+arcgis:
+  url: https://www.arcgis.com
+  username: YOUR_ARCGIS_USERNAME
+  password: YOUR_ARCGIS_PASSWORD
+  api_key: YOUR_ARCGIS_API_KEY
+  profile: YOUR_ARCGIS_PROFILE
+
+anthropic:
+  api_key: YOUR_ANTHROPIC_API_KEY
+  model: claude-sonnet-4-6
+
+templates:
+  webmap_id: TEMPLATE_WEBMAP_ITEM_ID
+  storymap_id: TEMPLATE_STORYMAP_ITEM_ID
+  core_webmap_id: TEMPLATE_CORE_WEBMAP_ITEM_ID
+
+data:
+  feature_layer_id: HOSTED_FEATURE_LAYER_ITEM_ID
+  county_boundary_layer_url: https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1
+  county_name_field: NAME
+  county_fips_field: GEOID
+
+layers:
+  transportation: TRANSPORTATION_LAYER_ITEM_ID_OR_URL
+  demographic: DEMOGRAPHIC_LAYER_ITEM_ID_OR_URL
+  land_use: LANDUSE_LAYER_ITEM_ID_OR_URL
+
+dashboards:
+  safety: DASHBOARD_TEMPLATE_ITEM_ID
+  mobility: DASHBOARD_TEMPLATE_ITEM_ID
+  economy: DASHBOARD_TEMPLATE_ITEM_ID
+
+economic_simulation:
+  impact_report: /Users/hunterjohnson/economic-simulation/validation/impact_report.json
+  boundaries_geojson: /Users/hunterjohnson/economic-simulation/V1/data/processed/graph/tn_county_boundaries.geojson
+  output_dir: output/economic_simulation
+
+storymap_factory:
+  output_dir: output/storymap_factory
+
+website:
+  output_dir: output/site
+
+output:
+  narratives_dir: output/narratives

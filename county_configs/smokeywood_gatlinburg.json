@@ -1,0 +1,52 @@
+{
+  "project_id": "smokeywood_gatlinburg",
+  "county_name": "Sevier",
+  "county_slug": "Sevier",
+  "subtitle": "The Smokeywood Initiative wildfire-risk StoryMap demo for Gatlinburg and the Dollywood tourism corridor",
+  "placeholder_values_file": "output/storymap_factory/smokeywood_gatlinburg/arcgis_placeholders.json",
+  "text_placeholders": {
+    "PROJECT_TITLE": "{{PROJECT_TITLE}}",
+    "PROJECT_SUBTITLE": "{{PROJECT_SUBTITLE}}",
+    "PROJECT_SUMMARY": "{{PROJECT_SUMMARY}}",
+    "NARRATIVE": "{{NARRATIVE}}",
+    "WEBMAP_ITEM_ID": "{{WEBMAP_ITEM_ID}}"
+  },
+  "placeholder_values": {
+    "PROJECT_TITLE": "The Smokeywood Initiative",
+    "PROJECT_SUBTITLE": "Mapping wildfire risk and prevention around Gatlinburg, Dollywood, and the Great Smoky Mountains",
+    "PROJECT_SUMMARY": "A draft ArcGIS StoryMap package that demonstrates how county or project StoryMaps can be generated from reusable map slots, narrative sections, data tables, charts, photos, citations, alt text, and ADA review tasks.",
+    "SECTION_TITLE_HEADING": "The Smokeywood Initiative",
+    "SECTION_WHY_IT_MATTERS_HEADING": "Why Wildfire Risk Matters Here",
+    "SECTION_RISK_OVER_TIME_HEADING": "Risk Over Time",
+    "SECTION_GIS_METHOD_HEADING": "GIS Method",
+    "SECTION_RISK_RESULTS_HEADING": "Where Risk Concentrates",
+    "SECTION_RECOMMENDATION_HEADING": "Recommended Tank Locations",
+    "SECTION_ECONOMIC_CASE_HEADING": "The Economic Case For Prevention",
+    "SECTION_ACCESSIBILITY_AND_REVIEW_HEADING": "Accessibility And Review",
+    "MAP_LOCATOR_CONTEXT_ITEM_ID": "TODO_ARCGIS_ITEM_ID_LOCATOR_CONTEXT",
+    "MAP_LOCATOR_CONTEXT_ALT_TEXT": "Map of eastern Tennessee showing Gatlinburg, Pigeon Forge, Dollywood, Sevier County, and the nearby Great Smoky Mountains National Park study area.",
+    "MAP_HISTORICAL_WILDFIRES_ITEM_ID": "TODO_ARCGIS_ITEM_ID_HISTORICAL_WILDFIRES",
+    "MAP_HISTORICAL_WILDFIRES_ALT_TEXT": "Map showing known wildfire history and the Gatlinburg study area, emphasizing that the 2016 wildfire is the key historical event motivating the prevention strategy.",
+    "MAP_DROUGHT_TREND_ITEM_ID": "TODO_ARCGIS_ITEM_ID_DROUGHT_TREND",
+    "MAP_DROUGHT_TREND_ALT_TEXT": "Chart and context map for Tennessee Climate Division 1 drought conditions, intended to show periods when dryness increased wildfire concern around Gatlinburg.",
+    "MAP_WIND_SPREAD_RISK_ITEM_ID": "TODO_ARCGIS_ITEM_ID_WIND_SPREAD_RISK",
+    "MAP_WIND_SPREAD_RISK_ALT_TEXT": "Map slot for wind-speed risk around Gatlinburg, showing where stronger wind corridors could increase wildfire spread potential once verified weather data is added.",
+    "MAP_ROAD_ACCESS_ITEM_ID": "TODO_ARCGIS_ITEM_ID_ROAD_ACCESS",
+    "MAP_ROAD_ACCESS_ALT_TEXT": "Map showing road access around Gatlinburg and the proposed tank planning area, highlighting that closer road access improves feasibility for maintenance and firefighting use.",
+    "MAP_RUNOFF_DRYNESS_ITEM_ID": "TODO_ARCGIS_ITEM_ID_RUNOFF_DRYNESS",
+    "MAP_RUNOFF_DRYNESS_ALT_TEXT": "Map slot for surface runoff and dryness around Gatlinburg, intended to identify places where hydrology conditions may contribute to wildfire susceptibility.",
+    "MAP_EVAPORATION_DRYNESS_ITEM_ID": "TODO_ARCGIS_ITEM_ID_EVAPORATION_DRYNESS",
+    "MAP_EVAPORATION_DRYNESS_ALT_TEXT": "Map slot showing estimated evaporation or dry-fuel potential around Gatlinburg, with higher values marking places that may dry faster during fire season.",
+    "MAP_COMBINED_RISK_INDEX_ITEM_ID": "TODO_ARCGIS_ITEM_ID_COMBINED_RISK_INDEX",
+    "MAP_COMBINED_RISK_INDEX_ALT_TEXT": "Map showing a combined wildfire-risk index around Gatlinburg, with higher-risk areas concentrated near the forested edge and access corridors once the weighted model is finalized.",
+    "MAP_TANK_RECOMMENDATIONS_ITEM_ID": "TODO_ARCGIS_ITEM_ID_TANK_RECOMMENDATIONS",
+    "MAP_TANK_RECOMMENDATIONS_ALT_TEXT": "Map showing 12 proposed rainwater harvesting tank locations southeast of Dollywood and around Gatlinburg, forming a draft protective ring near high-risk and accessible areas."
+  },
+  "manual_touchups": [
+    "Confirm the ArcGIS StoryMap template contains placeholders from output/storymap_factory/smokeywood_gatlinburg/arcgis_placeholders.json.",
+    "Replace TODO_ARCGIS_ITEM_ID values after each web map is created.",
+    "Run the ADA checker selected by the client or instructor.",
+    "Label every simulated or AI-assisted data layer before publication.",
+    "Review Dollywood and HFE references before publishing outside the class or client team."
+  ]
+}

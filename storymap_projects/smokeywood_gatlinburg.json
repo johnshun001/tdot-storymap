@@ -1,0 +1,504 @@
+{
+  "project_id": "smokeywood_gatlinburg",
+  "title": "The Smokeywood Initiative",
+  "subtitle": "Mapping wildfire risk and prevention around Gatlinburg, Dollywood, and the Great Smoky Mountains",
+  "summary": "A reusable ArcGIS StoryMap automation demo showing how a template can be filled with project-specific maps, narrative text, charts, tables, citations, alt text, and accessibility review tasks. Smokeywood is the proof of concept for the broader county StoryMap factory.",
+  "status": "draft_demo",
+  "geography": {
+    "focus_name": "Gatlinburg and the Dollywood tourism corridor",
+    "county": "Sevier",
+    "state": "Tennessee",
+    "center_lat": 35.725,
+    "center_lon": -83.49,
+    "extent_west": -83.72,
+    "extent_south": 35.58,
+    "extent_east": -83.25,
+    "extent_north": 35.9
+  },
+  "audience": [
+    "Dollywood or Herschend Family Entertainment decision makers",
+    "local emergency management and planning staff",
+    "geography or GIS course reviewers",
+    "StoryMap automation stakeholders"
+  ],
+  "automation": {
+    "draft_only": true,
+    "data_standard": "hybrid_verified_public_and_labeled_demo",
+    "storymap_template_item_id": "TODO_STORYMAP_TEMPLATE_ITEM_ID",
+    "webmap_template_item_id": "TODO_WEBMAP_TEMPLATE_ITEM_ID",
+    "demo_html_path": "demo/smokeywood_arcgis_map.html",
+    "production_map_count": 30,
+    "demo_map_count": 9,
+    "production_map_slots": [
+      "locator_context",
+      "county_boundary",
+      "historical_wildfires",
+      "recent_fire_incidents",
+      "drought_trend",
+      "drought_current",
+      "wind_speed",
+      "wind_gust_corridors",
+      "slope",
+      "aspect",
+      "land_cover",
+      "canopy_density",
+      "fuel_load",
+      "evaporation",
+      "surface_runoff",
+      "soil_moisture",
+      "road_access",
+      "fire_station_access",
+      "hydrant_gap",
+      "water_source_access",
+      "evacuation_routes",
+      "tourism_assets",
+      "lodging_assets",
+      "population_exposure",
+      "employee_housing_exposure",
+      "critical_infrastructure",
+      "combined_risk_index",
+      "tank_site_suitability",
+      "recommended_tank_sites",
+      "implementation_phasing"
+    ]
+  },
+  "story_sections": [
+    {
+      "id": "title",
+      "heading": "The Smokeywood Initiative",
+      "body": "This StoryMap draft introduces a wildfire prevention concept for the Gatlinburg and Dollywood tourism corridor. The goal is to show how map automation can turn a repeatable template into a project-specific story with maps, charts, narrative text, alt text, and review tasks already organized.",
+      "map_ids": [
+        "locator_context"
+      ],
+      "accessibility_note": "Hero imagery should include short alt text that names Gatlinburg, Dollywood, and the surrounding mountain setting without overstating conditions shown in the image."
+    },
+    {
+      "id": "why_it_matters",
+      "heading": "Why Wildfire Risk Matters Here",
+      "body": "The Gatlinburg area combines steep terrain, forested land, heavy tourism activity, employee housing, lodging, roads, and major visitor destinations. The 2016 wildfire showed that a fast-moving fire can damage communities, interrupt tourism, and strain emergency response. This section frames the issue as a resilience and access problem, not only an environmental problem.",
+      "map_ids": [
+        "locator_context",
+        "historical_wildfires"
+      ],
+      "table_ids": [
+        "wildfire_context_table"
+      ],
+      "accessibility_note": "Use plain language for fire history and avoid relying only on red symbols to show severe impacts."
+    },
+    {
+      "id": "risk_over_time",
+      "heading": "Risk Over Time",
+      "body": "Drought and wind conditions shape how fire risk changes over time. The demo uses the report narrative with public-source placeholders so the final version can connect to NOAA drought indicators and verified fire-weather data before publication.",
+      "map_ids": [
+        "drought_trend",
+        "wind_spread_risk"
+      ],
+      "chart_ids": [
+        "pdsi_trend_chart"
+      ],
+      "accessibility_note": "The drought chart needs a text summary that explains whether values are above or below normal and what that means for fire risk."
+    },
+    {
+      "id": "gis_method",
+      "heading": "GIS Method",
+      "body": "The report evaluates five major risk inputs: wind speed, fire density, road proximity, surface runoff, and evaporation. In the reusable framework, each input is represented as a map slot with a source, status, caption, alt text, and manual review task.",
+      "map_ids": [
+        "road_access",
+        "runoff_dryness",
+        "evaporation_dryness"
+      ],
+      "accessibility_note": "Each method map needs a short caption explaining the variable and a longer alt-text description for readers who cannot inspect the map visually."
+    },
+    {
+      "id": "risk_results",
+      "heading": "Where Risk Concentrates",
+      "body": "The combined risk index brings the GIS inputs together to show where wildfire risk and response constraints overlap. For the demo, the index is labeled as a modeled planning layer until every input is replaced with verified public or local data.",
+      "map_ids": [
+        "combined_risk_index"
+      ],
+      "accessibility_note": "The combined index should use a color ramp with enough contrast and labels that explain low, medium, and high risk."
+    },
+    {
+      "id": "recommendation",
+      "heading": "Recommended Tank Locations",
+      "body": "The Smokeywood recommendation is to place 12 rainwater harvesting tanks in locations that can support suppression, irrigation, and emergency water access. The demo tank sites are draft planning points and must be replaced or confirmed before professional use.",
+      "map_ids": [
+        "tank_recommendations"
+      ],
+      "table_ids": [
+        "tank_site_table"
+      ],
+      "accessibility_note": "Tank sites need clear labels, not just point colors, and the table must repeat the same information visible on the map."
+    },
+    {
+      "id": "economic_case",
+      "heading": "The Economic Case For Prevention",
+      "body": "Wildfire prevention can protect visitor activity, employee housing, lodging assets, local businesses, and insurance stability. The economic section explains why mitigation can be less costly than response and recovery.",
+      "chart_ids": [
+        "cost_comparison_chart"
+      ],
+      "accessibility_note": "Any dollar estimates must be labeled as draft, estimated, or sourced, and chart values must also appear in text or table form."
+    },
+    {
+      "id": "accessibility_and_review",
+      "heading": "Accessibility And Review",
+      "body": "The final step is a human review pass. The automation prepares alt text, source notes, captions, and a checklist, but a person still needs to verify ADA compliance, data caveats, map readability, and final publishing settings.",
+      "map_ids": [],
+      "accessibility_note": "This section should state that automation supports ADA review but does not replace final compliance review."
+    }
+  ],
+  "maps": [
+    {
+      "id": "locator_context",
+      "title": "Locator: Gatlinburg, Dollywood, Pigeon Forge, and the Great Smoky Mountains",
+      "status": "demo_ready_with_public_basemap",
+      "source_mode": "verified_public_basemap_plus_manual_points",
+      "story_section_ids": [
+        "title",
+        "why_it_matters"
+      ],
+      "data_inputs": [
+        {
+          "name": "Project focus points",
+          "path": "data/smokeywood/tank_sites.csv",
+          "source": "Demo point data created for the Smokeywood automation package"
+        },
+        {
+          "name": "County and state context",
+          "source": "U.S. Census TIGERweb county boundaries"
+        }
+      ],
+      "layer_plan": [
+        "World Topographic basemap",
+        "Sevier County boundary",
+        "Gatlinburg, Pigeon Forge, Dollywood, and Great Smoky Mountains context labels"
+      ],
+      "caption": "Locator map for the Gatlinburg and Dollywood wildfire-prevention study area.",
+      "alt_text": "Map of eastern Tennessee showing Gatlinburg, Pigeon Forge, Dollywood, Sevier County, and the nearby Great Smoky Mountains National Park study area.",
+      "manual_review": [
+        "Confirm labels do not overlap at mobile width.",
+        "Confirm Dollywood is shown only as context unless permission or client preference says otherwise."
+      ]
+    },
+    {
+      "id": "historical_wildfires",
+      "title": "Historical Wildfire Context",
+      "status": "requires_verified_layer",
+      "source_mode": "hybrid_report_narrative_plus_public_fire_data",
+      "story_section_ids": [
+        "why_it_matters"
+      ],
+      "data_inputs": [
+        {
+          "name": "Report fire-history events",
+          "path": "data/smokeywood/fire_history_demo.csv",
+          "source": "Smokeywood report draft"
+        },
+        {
+          "name": "Federal fire perimeters or incident data",
+          "source": "NIFC, USFS, or Monitoring Trends in Burn Severity candidate source"
+        }
+      ],
+      "layer_plan": [
+        "Fire incident/perimeter layer",
+        "Study area boundary",
+        "Major tourism corridor reference labels"
+      ],
+      "caption": "Historical fire context around Gatlinburg and the surrounding southern Appalachian region.",
+      "alt_text": "Map showing known wildfire history and the Gatlinburg study area, emphasizing that the 2016 wildfire is the key historical event motivating the prevention strategy.",
+      "manual_review": [
+        "Replace demo rows with verified fire perimeters or incidents.",
+        "Confirm dates, acreages, and impacts before publication."
+      ]
+    },
+    {
+      "id": "drought_trend",
+      "title": "Drought Risk Over Time",
+      "status": "chart_map_hybrid",
+      "source_mode": "verified_public_noaa_for_final",
+      "story_section_ids": [
+        "risk_over_time"
+      ],
+      "data_inputs": [
+        {
+          "name": "PDSI trend demo rows",
+          "path": "data/smokeywood/drought_index_demo.csv",
+          "source": "NOAA Climate at a Glance should be used for final values"
+        }
+      ],
+      "layer_plan": [
+        "Drought trend chart",
+        "Tennessee Climate Division 1 context map"
+      ],
+      "caption": "Drought conditions are a fire-risk input because dry vegetation can increase ignition and spread potential.",
+      "alt_text": "Chart and context map for Tennessee Climate Division 1 drought conditions, intended to show periods when dryness increased wildfire concern around Gatlinburg.",
+      "manual_review": [
+        "Download final NOAA values before publication.",
+        "Explain the drought index scale in the chart caption."
+      ]
+    },
+    {
+      "id": "wind_spread_risk",
+      "title": "Wind And Fire Spread Risk",
+      "status": "requires_verified_layer",
+      "source_mode": "method_slot_needs_weather_data",
+      "story_section_ids": [
+        "risk_over_time"
+      ],
+      "data_inputs": [
+        {
+          "name": "Weather station or modeled wind data",
+          "source": "NOAA, NWS, or local station export to be selected"
+        }
+      ],
+      "layer_plan": [
+        "Interpolated wind-speed surface",
+        "Valley and ridge context",
+        "Study area boundary"
+      ],
+      "caption": "Wind is one of the risk inputs because high wind can accelerate fire spread through valleys and developed corridors.",
+      "alt_text": "Map slot for wind-speed risk around Gatlinburg, showing where stronger wind corridors could increase wildfire spread potential once verified weather data is added.",
+      "manual_review": [
+        "Select an official or documented wind dataset.",
+        "State whether the map uses average wind, gusts, or modeled fire-weather conditions."
+      ]
+    },
+    {
+      "id": "road_access",
+      "title": "Road Access And Maintenance Feasibility",
+      "status": "demo_ready_with_public_roads",
+      "source_mode": "verified_public_roads_for_final",
+      "story_section_ids": [
+        "gis_method"
+      ],
+      "data_inputs": [
+        {
+          "name": "Road proximity layer",
+          "source": "TIGER roads, OpenStreetMap, TDOT, or local road centerline candidate source"
+        }
+      ],
+      "layer_plan": [
+        "Road network",
+        "Distance-to-road buffer",
+        "Potential tank access areas"
+      ],
+      "caption": "Tank locations need to be close enough to roads for installation, maintenance, and emergency access.",
+      "alt_text": "Map showing road access around Gatlinburg and the proposed tank planning area, highlighting that closer road access improves feasibility for maintenance and firefighting use.",
+      "manual_review": [
+        "Confirm whether the client prefers TDOT/local road data over open data.",
+        "Check that private roads are not treated as public access."
+      ]
+    },
+    {
+      "id": "runoff_dryness",
+      "title": "Surface Runoff And Dryness Proxy",
+      "status": "requires_modeled_layer",
+      "source_mode": "method_slot_needs_hydrology_inputs",
+      "story_section_ids": [
+        "gis_method"
+      ],
+      "data_inputs": [
+        {
+          "name": "Runoff or curve-number inputs",
+          "source": "USDA curve number method, soil data, land cover, and local hydrology inputs"
+        }
+      ],
+      "layer_plan": [
+        "Estimated runoff surface",
+        "Higher dryness or runoff zones",
+        "Study area boundary"
+      ],
+      "caption": "Runoff is used as a proxy for areas where water may leave the surface quickly instead of remaining available to vegetation and soils.",
+      "alt_text": "Map slot for surface runoff and dryness around Gatlinburg, intended to identify places where hydrology conditions may contribute to wildfire susceptibility.",
+      "manual_review": [
+        "Document every hydrology input before publication.",
+        "Use careful language because this is a modeled proxy, not direct observed fire risk."
+      ]
+    },
+    {
+      "id": "evaporation_dryness",
+      "title": "Evaporation And Dry-Fuel Potential",
+      "status": "requires_verified_layer",
+      "source_mode": "method_slot_needs_weather_or_climate_data",
+      "story_section_ids": [
+        "gis_method"
+      ],
+      "data_inputs": [
+        {
+          "name": "Evaporation or evapotranspiration data",
+          "source": "NOAA, local weather stations, or documented climate surface candidate source"
+        }
+      ],
+      "layer_plan": [
+        "Evaporation or evapotranspiration surface",
+        "Dryness interpretation categories",
+        "Study area boundary"
+      ],
+      "caption": "Evaporation is used as a dryness input because higher water loss can contribute to drier vegetation and fuels.",
+      "alt_text": "Map slot showing estimated evaporation or dry-fuel potential around Gatlinburg, with higher values marking places that may dry faster during fire season.",
+      "manual_review": [
+        "Choose a defensible evaporation or evapotranspiration dataset.",
+        "Avoid claiming direct ignition risk unless supported by the final data."
+      ]
+    },
+    {
+      "id": "combined_risk_index",
+      "title": "Combined Wildfire Risk Index",
+      "status": "demo_model_needs_final_weights",
+      "source_mode": "modeled_overlay",
+      "story_section_ids": [
+        "risk_results"
+      ],
+      "data_inputs": [
+        {
+          "name": "Weighted overlay inputs",
+          "source": "Wind, fire density, road proximity, runoff, and evaporation inputs"
+        }
+      ],
+      "layer_plan": [
+        "Weighted wildfire-risk index",
+        "Low, medium, and high risk classes",
+        "Study area boundary"
+      ],
+      "caption": "Combined risk index created from the five mapped inputs; final weights should be documented before publication.",
+      "alt_text": "Map showing a combined wildfire-risk index around Gatlinburg, with higher-risk areas concentrated near the forested edge and access corridors once the weighted model is finalized.",
+      "manual_review": [
+        "Document the weighting formula.",
+        "Confirm the final map does not imply precise prediction beyond the input data."
+      ]
+    },
+    {
+      "id": "tank_recommendations",
+      "title": "Recommended Rainwater Harvesting Tank Sites",
+      "status": "demo_ready_with_proposed_points",
+      "source_mode": "demo_proposed_points_needing_field_review",
+      "story_section_ids": [
+        "recommendation"
+      ],
+      "data_inputs": [
+        {
+          "name": "Proposed tank site demo points",
+          "path": "data/smokeywood/tank_sites.csv",
+          "source": "Draft planning points for automation demo"
+        }
+      ],
+      "layer_plan": [
+        "12 proposed tank sites",
+        "Road access context",
+        "Combined risk index underlay"
+      ],
+      "caption": "Draft locations for 12 rainwater harvesting tanks that could support firefighting access and dry-season prevention.",
+      "alt_text": "Map showing 12 proposed rainwater harvesting tank locations southeast of Dollywood and around Gatlinburg, forming a draft protective ring near high-risk and accessible areas.",
+      "manual_review": [
+        "Replace draft coordinates with final GIS-selected sites.",
+        "Confirm access, ownership, grade, and environmental constraints before any recommendation is treated as real."
+      ]
+    }
+  ],
+  "charts": [
+    {
+      "id": "pdsi_trend_chart",
+      "title": "Palmer Drought Severity Index Trend",
+      "source_mode": "noaa_for_final_demo_rows_now",
+      "data_path": "data/smokeywood/drought_index_demo.csv",
+      "description": "Line chart showing demo drought index values over time for Tennessee Climate Division 1, with final values intended to come from NOAA Climate at a Glance.",
+      "caption": "Drought index values should be sourced from NOAA before publication."
+    },
+    {
+      "id": "cost_comparison_chart",
+      "title": "Prevention Cost Compared With Wildfire Loss Exposure",
+      "source_mode": "report_estimate_needs_review",
+      "data_path": "data/smokeywood/economic_estimates.csv",
+      "description": "Comparison chart showing the draft estimated tank program cost against wildfire loss figures cited in the report, labeled as a planning comparison rather than a benefit-cost calculation.",
+      "caption": "The 12-tank cost estimate is a draft planning value from the report and needs professional cost review."
+    }
+  ],
+  "tables": [
+    {
+      "id": "wildfire_context_table",
+      "title": "Wildfire Events Mentioned In The Report",
+      "source_mode": "report_rows_need_verification",
+      "data_path": "data/smokeywood/fire_history_demo.csv",
+      "summary": "Table listing wildfire events used for narrative context, including the 2016 Gatlinburg fire and 2022 Wears Valley fire, with verification notes before publication."
+    },
+    {
+      "id": "tank_site_table",
+      "title": "Draft Tank Site Work Order",
+      "source_mode": "demo_proposed_points",
+      "data_path": "data/smokeywood/tank_sites.csv",
+      "summary": "Table listing 12 draft rainwater harvesting tank sites with coordinates, purpose, access notes, and review status."
+    }
+  ],
+  "assets": [
+    {
+      "id": "hero_image",
+      "type": "photo",
+      "title": "Gatlinburg wildfire resilience hero image",
+      "path": "data/smokeywood/chimney_tops_fire_nps.jpg",
+      "required": true,
+      "source_mode": "official_nps_context_photo",
+      "caption": "NPS fire-context image from the Chimney Tops 2 Fire page; use as context and verify final licensing/credit language before publication.",
+      "alt_text": "NPS photograph of the Chimney Tops 2 wildfire area used as visual context for the Smokeywood wildfire resilience StoryMap preview."
+    },
+    {
+      "id": "report_figure_reference",
+      "type": "figure",
+      "title": "Seven-panel GIS risk figure from draft report",
+      "path": "/Users/hunterjohnson/Downloads/Untitled document (28).pdf",
+      "required": false,
+      "source_mode": "report_figure_ai_assisted",
+      "caption": "Draft report figure generated with AI assistance and simulated inputs; replace with final GIS outputs for publication.",
+      "alt_text": "Seven-panel figure concept showing five wildfire-risk inputs, a combined risk index, and recommended rainwater harvesting tank areas."
+    }
+  ],
+  "citations": [
+    {
+      "label": "National Park Service Chimney Tops 2 Fire page",
+      "url": "https://www.nps.gov/grsm/learn/chimney-tops-2-fire.htm",
+      "caveat": "Use for official fire context, park-area burned acreage, wind/drought narrative, and NPS image credit."
+    },
+    {
+      "label": "León Villalobos et al. 2013 rainwater harvesting wildfire suitability method",
+      "url": "https://www.fs.usda.gov/psw/publications/documents/psw_gtr245/psw_gtr245_304.pdf",
+      "caveat": "Use as methodology source and cite in final StoryMap."
+    },
+    {
+      "label": "NOAA Climate at a Glance PDSI candidate source",
+      "url": "https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/",
+      "caveat": "Download final values before publication."
+    },
+    {
+      "label": "Reilly et al. 2022 southern Appalachian wildfire outbreak paper",
+      "url": "https://doi.org/10.1016/j.foreco.2022.120500",
+      "caveat": "Use for background context, not as a substitute for local incident GIS data."
+    },
+    {
+      "label": "Census TIGERweb county boundaries",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1",
+      "caveat": "Good for county context, not parcel or ownership decisions."
+    },
+    {
+      "label": "Esri ArcGIS StoryMaps accessibility guidance",
+      "url": "https://doc.esri.com/en/arcgis-storymaps/latest/learn/accessibility-guidance.html",
+      "caveat": "Use for StoryMaps-specific alt text and accessibility review guidance."
+    },
+    {
+      "label": "WebAIM WAVE accessibility evaluation tool",
+      "url": "https://wave.webaim.org/",
+      "caveat": "Use online for public URLs or extension/API workflows for private local drafts."
+    }
+  ],
+  "questions": [
+    "Which ArcGIS StoryMap template item ID should receive the Smokeywood placeholders?",
+    "Which ADA checker will be used for final review?",
+    "Should Dollywood and HFE be named directly in the published StoryMap or treated as internal stakeholder context?",
+    "Who will provide final tank-site coordinates and field feasibility approval?",
+    "Which GIS datasets are required by the instructor or client before this can move from demo to publication?"
+  ],
+  "quality_gates": [
+    "Every map row has alt text, a caption, source mode, and manual review tasks.",
+    "Any simulated or AI-assisted data is labeled before publishing.",
+    "No final ArcGIS StoryMap is published before human ADA and data review.",
+    "The reusable template keeps 30 map slots for production county work."
+  ]
+}
